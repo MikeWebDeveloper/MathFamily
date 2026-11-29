@@ -554,3 +554,94 @@ montenegro|holafly|Montenegro Unlimited / 30 days (converted)|7948|8114
   - Emirates: the personal-item row is unconfirmed.
   - Lufthansa: Economy Basic/Light now has a paid first bag (EUR 35–50 online) and published excess fees (EUR 50 Europe), and the "8kg carry-on on all fares" wording is contradicted.
 - `hashes.json`: fresh hashes for the Jet2, TUI, Wizz Air and Aer Lingus pages, and `pendingSince` cleared on the first three. BA, Emirates and Virgin Atlantic stay pending.
+
+## 2026-11-29 freshness sweep (RoamMath + standing targets, rolling PR cycle from 2026-11-20)
+
+Weekly scheduled sweep on `freshness/rolling-2026-11-20`, judged on this branch. ParkMath: only parking:teesside is past 46 days (still unverifiable, see below). This run covered the eSIM re-quote (rule b), the stale/pending baggage records, and the standing targets.
+
+**eSIM (esim.json 1.0.4 -> 1.0.5).** All 40 countries and all 95 bundles re-quoted with the same bundle definitions; snapshotDate and verifiedAt are now 2026-11-29 everywhere.
+- **Airalo:** direct UK-egress `curl` (ipinfo = GB), parsed from `__NUXT_DATA__`, matched on `day` + `is_unlimited`/`data`. 40/40 pages: every matched price has `currency.code: "GBP"`, the currency picker shows GBP selected, and every matched package has `promotions: []`. Austria 5GB/30d still tracks the cheaper "Servus Austria" (£6.50 vs £9.00 "Servus Austria+"); South Africa 5GB/30d the plain tier (£10.00 vs £11.00 with minutes). **20 changed, each +50p** (list-price rise across many Unlimited/5-day tiers plus Greece and Iceland 5GB/15d); 20 unchanged.
+- **Holafly:** `esim.holafly.com/esim-<country>/` (czechia = `esim-czech-republic`, uae = `esim-dubai`), USD read from the server-rendered `pdp-table` row for the bundle's validity. 40/40 read; **every USD list price unchanged** since 2026-11-01. The page props still also carry a native GBP price per tier (e.g. Spain 30 days £54 vs USD 66.50); the dataset keeps converting from USD pending Mike's call.
+- **Saily:** r.jina.ai with `X-Engine: browser` (plain jina gets a Cloudflare 403). 15/15 read, 5 GB / 30 days; **every USD list price unchanged**. South Africa (US$12.99) and Morocco (US$21.99) still show a temporary "Save 20%" price (US$10.39 / US$17.59); the dataset keeps the list price.
+- **FX:** 1 USD = **£0.76211** (Frankfurter/ECB reference rate dated 2026-11-27, the latest before this Sunday run; previous £0.76192). Converted values rounded to the nearest penny, so Holafly/Saily values move by 1-2p (FX only).
+- Changes (country|provider|bundle|old pence|new pence):
+```
+spain|holafly|Spain Unlimited / 30 days (converted)|5067|5068
+france|holafly|France Unlimited / 30 days (converted)|5631|5632
+france|saily|France 5GB / 30 days (converted)|837|838
+italy|holafly|Italy Unlimited / 30 days (converted)|4914|4916
+portugal|holafly|Portugal Unlimited / 30 days (converted)|5631|5632
+greece|airalo|Greece 5GB / 15 days|900|950
+greece|holafly|Greece Unlimited / 30 days (converted)|5829|5830
+germany|holafly|Germany Unlimited / 30 days (converted)|5829|5830
+germany|saily|Germany 5GB / 30 days (converted)|837|838
+ireland|holafly|Ireland Unlimited / 30 days (converted)|5631|5632
+netherlands|airalo|Netherlands Unlimited / 5 days|1450|1500
+netherlands|holafly|Netherlands Unlimited / 30 days (converted)|5631|5632
+belgium|holafly|Belgium Unlimited / 30 days (converted)|5631|5632
+austria|holafly|Austria Unlimited / 30 days (converted)|5829|5830
+switzerland|airalo|Switzerland Unlimited / 5 days|1400|1450
+switzerland|holafly|Switzerland Unlimited / 30 days (converted)|5829|5830
+poland|airalo|Poland Unlimited / 5 days|1450|1500
+poland|holafly|Poland Unlimited / 30 days (converted)|5631|5632
+croatia|holafly|Croatia Unlimited / 30 days (converted)|5829|5830
+cyprus|airalo|Cyprus Unlimited / 5 days|1450|1500
+cyprus|holafly|Cyprus Unlimited / 30 days (converted)|5631|5632
+malta|airalo|Malta Unlimited / 5 days|1450|1500
+malta|holafly|Malta Unlimited / 30 days (converted)|5829|5830
+turkey|airalo|Turkey Unlimited / 5 days|1450|1500
+turkey|holafly|Turkey Unlimited / 30 days (converted)|5631|5632
+usa|airalo|United States Unlimited / 5 days|1450|1500
+usa|holafly|United States Unlimited / 30 days (converted)|5631|5632
+canada|holafly|Canada Unlimited / 30 days (converted)|7307|7309
+mexico|holafly|Mexico Unlimited / 30 days (converted)|5067|5068
+australia|airalo|Australia Unlimited / 5 days|1450|1500
+australia|holafly|Australia Unlimited / 30 days (converted)|5829|5830
+new-zealand|airalo|New Zealand Unlimited / 5 days|1450|1500
+new-zealand|holafly|New Zealand Unlimited / 30 days (converted)|5829|5830
+uae|holafly|United Arab Emirates Unlimited / 15 days (converted)|3848|3849
+thailand|holafly|Thailand Unlimited / 30 days (converted)|5631|5632
+japan|holafly|Japan Unlimited / 30 days (converted)|5631|5632
+japan|saily|Japan 5GB / 30 days (converted)|837|838
+china|holafly|China Unlimited / 30 days (converted)|5829|5830
+china|saily|China 5GB / 30 days (converted)|1218|1219
+india|airalo|India Unlimited / 5 days|2450|2500
+india|holafly|India Unlimited / 30 days (converted)|8526|8528
+south-africa|holafly|South Africa Unlimited / 30 days (converted)|8526|8528
+egypt|holafly|Egypt Unlimited / 30 days (converted)|7307|7309
+morocco|airalo|Morocco Unlimited / 5 days|1800|1850
+morocco|holafly|Morocco Unlimited / 30 days (converted)|6621|6623
+morocco|saily|Morocco 5GB / 30 days (converted)|1675|1676
+tunisia|holafly|Tunisia Unlimited / 30 days (converted)|8678|8680
+norway|airalo|Norway Unlimited / 5 days|1450|1500
+norway|holafly|Norway Unlimited / 30 days (converted)|5631|5632
+iceland|airalo|Iceland 5GB / 15 days|900|950
+iceland|holafly|Iceland Unlimited / 30 days (converted)|5829|5830
+sweden|holafly|Sweden Unlimited / 30 days (converted)|5631|5632
+denmark|airalo|Denmark Unlimited / 5 days|1450|1500
+denmark|holafly|Denmark Unlimited / 30 days (converted)|5631|5632
+czechia|airalo|Czech Republic Unlimited / 5 days|1450|1500
+czechia|holafly|Czech Republic Unlimited / 30 days (converted)|5829|5830
+hungary|airalo|Hungary Unlimited / 5 days|1450|1500
+hungary|holafly|Hungary Unlimited / 30 days (converted)|5829|5830
+romania|airalo|Romania Unlimited / 5 days|1450|1500
+romania|holafly|Romania Unlimited / 30 days (converted)|5829|5830
+bulgaria|holafly|Bulgaria Unlimited / 30 days (converted)|5829|5830
+albania|holafly|Albania Unlimited / 30 days (converted)|9593|9595
+montenegro|airalo|Montenegro Unlimited / 5 days|2150|2200
+montenegro|holafly|Montenegro Unlimited / 30 days (converted)|8114|8116
+```
+
+**Baggage (baggage.json 1.0.1 -> 1.0.2).** Read in the in-app browser (JS-rendered pages).
+- **Ryanair: CHANGED, verifiedAt -> 2026-11-29.** https://www.ryanair.com/gb/en/useful-info/help-centre/fees — the rendered table has two columns, "At the Time of Booking" and "Post Booking/ Airport" (this settles the 11-22 header question). Small Bag "Free"; Priority & 2 Cabin Bags "€/£12.49-€/£36" (post-booking €/£19.99-€/£45.50); 10kg Check-in Bag "€/£10.49 - €/£44.99" (post-booking €/£24.00-€/£75; airport bag drop €/£35.99); 20kg "€/£21.49 - €/£59.99" (post-booking €/£39.99-€/£75; airport bag drop €/£59.99); 23kg "€/£ 28.99 - €/£ 80.99" (post-booking €/£54-€/£80.99); Excess "€/£13" per kilo. Stored ranges now use the at-booking column; notes carry the post-booking/airport figures.
+- **Virgin Atlantic: re-verified unchanged, verifiedAt -> 2026-11-29.** The fees page now lives at https://www.virginatlantic.com/experience/upgrades-and-extras/optional-service-and-travel-fees (old flywith URL redirects; sourceUrl updated, watchlist regenerated). Its "Additional baggage" table: Bag 1 "80 GBP" Economy Light, Included Classic/Delight/Premium/Upper; Bag 2 "80 GBP" Light and Classic/Delight, Included Premium/Upper; Overweight "65 GBP"; Oversized "200 GBP". Hand baggage from the help article "What is my hand baggage allowance?" (dated July 30, 2026): "Hand baggage is included as part of all our tickets", 23 × 36 × 56cm on every cabin.
+- **easyJet: not re-stamped.** The fees page now says large cabin bag and hold bag "Fees vary with demand, route, flight date and time of booking", "£60 - at the boarding gate" / "£60 - at bag drop desk", excess "£12" per kilo. The "from £5.99 / £6.99" floors are no longer published anywhere, so the stored minPence values can't be confirmed (structure decision for Mike).
+- **British Airways: not re-stamped.** baggage-essentials is calculator-driven; the £65 overweight fee is still not on a static page.
+- **Not retried (waiting on Mike's structure decisions from 11-22):** Vueling, Norwegian, Lufthansa, Emirates.
+- `hashes.json`: fresh watchdog-normaliser hashes for the 40 Airalo pages, Ryanair and the new Virgin URL (old Virgin key renamed). BA and Emirates stay `pendingSince`.
+
+**Standing targets (read-only; both re-stamped 2026-11-20 in this cycle, so not re-stamped).**
+- London City drop-off (jina, browser engine): "0 - 5 minutes | £8.00", "£1 per minute thereafter", "Maximum stay 10 minutes", £100.00 enforcement charge reduced to £60.00 within 14 days. Matches.
+- Newcastle Long Stay: £50.00 / £80.00 / £120.00 / £160.00 up to 24h / 2 / 3 / 4 days, then £40.00 per day. Matches.
+
+**parking:teesside (ParkMath, 53 days).** https://www.teessideinternational.com/teesside-airport-parking/ re-read by curl: still only the drop-off tariff (0-10 min £2.50, 10-60 min £5.00, £7/hour thereafter) and the "2 hours free with £5 spend" offer. No turn-up or pre-bookable parking table. Value kept, not re-stamped.

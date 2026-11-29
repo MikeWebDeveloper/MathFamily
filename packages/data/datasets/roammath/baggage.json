@@ -1,21 +1,21 @@
 {
-  "version": "1.0.1",
-  "lastUpdated": "2026-11-22",
+  "version": "1.0.2",
+  "lastUpdated": "2026-11-29",
   "records": [
     {
       "airlineSlug": "ryanair",
       "airlineName": "Ryanair",
       "fees": [
         { "item": "Small personal bag (40x30x20cm, under seat)", "minPence": 0, "maxPence": 0, "note": "Included with every fare" },
-        { "item": "Priority & 2 Cabin Bags (10kg cabin bag)", "minPence": 1200, "maxPence": 6000, "note": "Online price; varies by route and date" },
-        { "item": "10kg Check-in Bag", "minPence": 949, "maxPence": 4499, "note": "Online price; airport bag drop £35.99-£40" },
-        { "item": "20kg Check-in Bag", "minPence": 1899, "maxPence": 5999, "note": "Online price; airport bag drop £59.99" },
-        { "item": "23kg Check-in Bag", "minPence": 2999, "maxPence": 9700, "note": "Online price; varies by route and date" },
+        { "item": "Priority & 2 Cabin Bags (10kg cabin bag)", "minPence": 1249, "maxPence": 3600, "note": "At time of booking; £19.99-£45.50 if added after booking/at the airport; varies by route and date" },
+        { "item": "10kg Check-in Bag", "minPence": 1049, "maxPence": 4499, "note": "At time of booking (£24-£75 if added after booking/at the airport); airport bag drop £35.99" },
+        { "item": "20kg Check-in Bag", "minPence": 2149, "maxPence": 5999, "note": "At time of booking (£39.99-£75 if added after booking/at the airport); airport bag drop £59.99" },
+        { "item": "23kg Check-in Bag", "minPence": 2899, "maxPence": 8099, "note": "At time of booking (£54-£80.99 if added after booking/at the airport); varies by route and date" },
         { "item": "Excess baggage per kg", "minPence": 1300, "maxPence": 1300, "note": "£13 per kilo, fixed" }
       ],
-      "dynamicPricingNote": "Ryanair prices bags dynamically; ranges reflect the official published online min-max charges per item",
+      "dynamicPricingNote": "Ryanair prices bags dynamically; ranges are the official published min-max charges at the time of booking (post-booking/airport ranges in notes)",
       "sourceUrl": "https://www.ryanair.com/gb/en/useful-info/help-centre/fees",
-      "verifiedAt": "2026-06-10"
+      "verifiedAt": "2026-11-29"
     },
     {
       "airlineSlug": "easyjet",
@@ -92,8 +92,8 @@
         { "item": "Oversized bag", "minPence": 20000, "maxPence": 20000, "note": "£200 per oversized bag, fixed" }
       ],
       "dynamicPricingNote": "Virgin Atlantic publishes fixed per-bag GBP fees by fare and bag number; one 23kg checked bag is included on all Economy fares except Economy Light",
-      "sourceUrl": "https://flywith.virginatlantic.com/gb/en/upgrades-and-extras/optional-service-and-travel-fees.html",
-      "verifiedAt": "2026-06-10"
+      "sourceUrl": "https://www.virginatlantic.com/experience/upgrades-and-extras/optional-service-and-travel-fees",
+      "verifiedAt": "2026-11-29"
     },
     {
       "airlineSlug": "aer-lingus",
