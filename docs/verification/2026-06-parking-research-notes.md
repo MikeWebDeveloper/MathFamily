@@ -586,3 +586,33 @@ pending are RoamMath baggage pages, out of scope for the daily run).
   matching the stored record. Its site-wide alert, "UpperDeck Lounge Refurbishments", is a toilet
   refurbishment ("there may be some disruption"). It changes neither price nor access. Not re-stamped,
   because it was verified on 2026-11-21.
+
+## 2026-12-02 — daily ParkMath check (parking v1.3.4 → v1.3.5, 1 record changed)
+
+Scope: ParkMath records at or past 46 days on the rolling branch (`parking:glasgow`, verifiedAt
+2026-10-17, 46 days today; `parking:teesside`, verifiedAt 2026-10-07), the standing targets
+`drop-off:london-city` and `parking:newcastle`, and nothing price-relevant from the news sweep.
+ParkMath has no `pendingSince` entries in `tools/freshness/hashes.json`.
+
+- **parking:glasgow: re-verified, pre-book sample changed.**
+  - Gate product, https://www.glasgowairport.com/at-the-airport/airport-services/parking/long-stay/
+    read in the in-app browser: the "TURN UP PRICES" table reads up to 1 hour £0.00, up to 2 hours
+    £15.00, 1 day £50.00, 2 days £65.00, 3 days £80.00, each additional day or part £15.00. Matches
+    the stored 3d £80 / 7d £140 / 14d £245 (7d = 80 + 4×15, 14d = 80 + 11×15). Unchanged.
+  - Pre-book product, official booking site https://book.glasgowairport.com/ (Book your parking →
+    entry 06/01/2027 11:00, exit 13/01/2027 11:00, 7 days), results page read 2026-12-02:
+    Long Stay Car Park **£48.44**, Mid Stay £63.99, Valet £70.00, Terminal Multi-Storey £95.00,
+    Priority Parking £113.00. Stored 7-day Long Stay sample changes 5599 → **4844** pence and
+    `snapshotDate` 2026-10-17 → 2026-12-02. The previous sample was for 16–23 Nov 2026 dates; pre-book
+    prices vary by date and demand, so this is a new dated sample, not a tariff change.
+  - verifiedAt → 2026-12-02; dataset version 1.3.4 → 1.3.5.
+- **parking:teesside: still unverifiable (kept, NOT re-stamped).** In the in-app browser the page's
+  only `<table>` is the drop-off tariff (0–10 min £2.50, 10–60 min £5.00, £7 per hour after); no
+  turn-up/drive-up parking rates. verifiedAt stays 2026-10-07; the 60-day warning fires on
+  **2026-12-06** (4 days). Needs a human decision.
+- **Standing target parking:newcastle** (https://www.newcastleairport.com/car-parking/car-parking-options/,
+  in-app browser): Long Stay turn-up table £50 / £80 / £120 / £160, then £40 per day or part. Matches.
+  Not re-stamped (verified 2026-11-20 this cycle).
+- **Standing target drop-off:london-city** (https://www.londoncityairport.com/parking/drop-off, in-app
+  browser): 0–5 minutes £8.00, then £1 per minute, maximum stay 10 minutes. Matches. Not re-stamped
+  (verified 2026-11-20 this cycle).
