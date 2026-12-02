@@ -25,6 +25,9 @@ import { pageDates } from "@/lib/page-dates";
 import { payInstructionWithPenalty } from "@/lib/payment";
 
 export const dynamicParams = false;
+// ISR: pageDates() computes the `stale` flag / "current information" claim from new Date(); re-render
+// daily so a long-lived deploy can't freeze it at build time.
+export const revalidate = 86400;
 
 /** One page per airport that carries a verified Blue Badge drop-off policy. The dataset populates
  *  `blueBadgePolicy` for all 25 airports, so all 25 qualify — but the guard keeps us honest if a

@@ -16,6 +16,9 @@ import { dropOffMeta } from "@/lib/seo-meta";
 import { dropOffVerifiedSentence, pageDates } from "@/lib/page-dates";
 
 export const dynamicParams = false;
+// ISR: pageDates() computes the `stale` flag / "current information" claim from new Date(); re-render
+// daily so a long-lived deploy can't freeze it at build time.
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return loadDropOffDataset().records.map((r) => ({ airport: r.airportSlug }));

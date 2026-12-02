@@ -27,9 +27,16 @@ export function dropOffTimeLimitNote(record: DropOffRecord): string | null {
   if (record.isFree || isPerEntryTariff(record)) return null;
   const first = record.bands[0];
   if (!first) return null;
+  const maxStay = record.maxStayMinutes !== null ? ` (max stay ${record.maxStayMinutes} minutes)` : "";
+  const overage = record.perMinuteAfterPence !== null ? `${formatPence(record.perMinuteAfterPence)} per minute` : null;
   if (record.bands.length >= 2) {
     const next = record.bands[1]!;
-    return `The headline ${formatPence(first.totalPence)} covers up to ${first.upToMinutes} minutes; stay longer and it steps up to ${formatPence(next.totalPence)}${record.maxStayMinutes !== null ? ` (max stay ${record.maxStayMinutes} minutes)` : ""}.`;
+    return `The headline ${formatPence(first.totalPence)} covers up to ${first.upToMinutes} minutes; stay longer and it steps up to ${formatPence(next.totalPence)}${maxStay}.${overage ? ` After the last band it's ${overage}.` : ""}`;
+  }
+  // A published per-minute overage means the single band is NOT the whole story (East Midlands:
+  // £8 for 10 min, then £1/min, max stay 30) — never claim a 2-minute stop costs the full allowance.
+  if (overage) {
+    return `The headline ${formatPence(first.totalPence)} covers up to ${first.upToMinutes} minutes; after that it's ${overage}${maxStay}.`;
   }
   const cap = record.maxStayMinutes ?? first.upToMinutes;
   return `You get up to ${cap} minutes for the ${formatPence(first.totalPence)} charge — there is no cheaper shorter band, so a 2-minute stop costs the same as the full ${cap} minutes.`;

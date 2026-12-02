@@ -25,6 +25,9 @@ import { tripLengthModel } from "@/lib/trip-length-content";
 import { pageDates } from "@/lib/page-dates";
 
 export const dynamicParams = false;
+// ISR: pageDates() computes the `stale` flag / "current information" claim from new Date(); re-render
+// daily so a long-lived deploy can't freeze it at build time.
+export const revalidate = 86400;
 
 /** One page per airport that has BOTH a real (charged) drop-off fee AND a verified drive-up gate
  *  parking price for the reference duration. Free-drop-off airports and airports without a gate

@@ -13,8 +13,20 @@ import type { NextConfig } from "next";
 function airportsWithoutAvoidPage(): string[] {
   const rel = "packages/data/datasets/parkmath/drop-off-fees.json";
   const file = [join(process.cwd(), "../..", rel), join(process.cwd(), rel)].find((f) => existsSync(f));
-  if (!file) return [];
-  const data = JSON.parse(readFileSync(file, "utf8")) as { records?: unknown[] } | unknown[];
+  if (!file) {
+    console.warn(
+      `[next.config] WARNING: ${rel} not found (cwd ${process.cwd()}); skipping avoid-drop-off-charge redirects. ` +
+        "Check Vercel's 'include source files outside Root Directory' setting.",
+    );
+    return [];
+  }
+  let data: { records?: unknown[] } | unknown[];
+  try {
+    data = JSON.parse(readFileSync(file, "utf8")) as { records?: unknown[] } | unknown[];
+  } catch (err) {
+    console.warn(`[next.config] WARNING: could not read ${file}: ${String(err)}; skipping avoid-drop-off-charge redirects.`);
+    return [];
+  }
   const records = (Array.isArray(data) ? data : data.records ?? []) as { airportSlug: string; isFree: boolean; freeAlternative: unknown }[];
   return records.filter((r) => r.isFree || r.freeAlternative === null).map((r) => r.airportSlug);
 }

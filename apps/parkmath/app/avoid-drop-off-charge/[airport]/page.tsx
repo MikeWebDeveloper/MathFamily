@@ -16,6 +16,9 @@ import { pageDates } from "@/lib/page-dates";
 import { payInstructionWithPenalty } from "@/lib/payment";
 
 export const dynamicParams = false;
+// ISR: pageDates() computes the `stale` flag / "current information" claim from new Date(); re-render
+// daily so a long-lived deploy can't freeze it at build time.
+export const revalidate = 86400;
 
 /** One page per airport that BOTH charges and has a verified free alternative. Free airports
  *  and charging airports without a published free option are excluded (nothing to "avoid"). */

@@ -105,6 +105,26 @@ describe("dropOffTimeLimitNote", () => {
     expect(note).toContain("£28");
     expect(note).toContain("15");
   });
+  it("single band WITH a per-minute overage states the overage, not 'a 2-minute stop costs the same'", () => {
+    const r = { ...record, bands: [{ upToMinutes: 10, totalPence: 800 }], maxStayMinutes: 30, perMinuteAfterPence: 100 };
+    const note = dropOffTimeLimitNote(r)!;
+    expect(note).toBe("The headline £8 covers up to 10 minutes; after that it's £1 per minute (max stay 30 minutes).");
+    expect(note).not.toContain("2-minute stop");
+  });
+  it("single band with overage and no max stay omits the max-stay clause", () => {
+    const r = { ...record, bands: [{ upToMinutes: 10, totalPence: 850 }], maxStayMinutes: null, perMinuteAfterPence: 100 };
+    expect(dropOffTimeLimitNote(r)).toBe("The headline £8.50 covers up to 10 minutes; after that it's £1 per minute.");
+  });
+  it("single band with no overage keeps the flat-band sentence", () => {
+    const r = { ...record, bands: [{ upToMinutes: 20, totalPence: 1000 }], maxStayMinutes: 20, perMinuteAfterPence: null };
+    expect(dropOffTimeLimitNote(r)).toContain("a 2-minute stop costs the same as the full 20 minutes");
+  });
+  it("multi-band with a per-minute overage appends the per-minute clause", () => {
+    const r = { ...record, bands: [{ upToMinutes: 15, totalPence: 1000 }, { upToMinutes: 30, totalPence: 2800 }], maxStayMinutes: 30, perMinuteAfterPence: 100 };
+    const note = dropOffTimeLimitNote(r)!;
+    expect(note).toContain("£28");
+    expect(note).toContain("£1 per minute");
+  });
   it("returns null for free or per-entry tariffs", () => {
     expect(dropOffTimeLimitNote({ ...record, isFree: true })).toBeNull();
     expect(dropOffTimeLimitNote({ ...record, bands: [{ upToMinutes: 1, totalPence: 700 }], maxStayMinutes: null })).toBeNull();
