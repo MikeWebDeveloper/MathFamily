@@ -1,12 +1,7 @@
 {
   "https://binaries.vodafone.co.uk/gbnnsauqav4t/3ynRZJ6BvgpyYyPmoIAHX0/ff9c9463c41c25d0cbf8f5d27f955afb/evo-paym-charges-guide.pdf": {
     "hash": "8748a61804c23ce9e8f920cfb0adc0ab1bb94c9ceaa89157b000c2e9c2f5ed04",
-    "checkedAt": "2026-08-13"
-  },
-  "https://cardiff-airport.com/parking-cwl/drop-off-and-pick-up-cwl/": {
-    "hash": "fb681bbf2ee5631a533db4bb0b7c68cc4942792362bc3cd5408cd9d56a8807e9",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "checkedAt": "2026-11-22"
   },
   "https://ee.co.uk/content/dam/help/terms-and-conditions/price-plans/mobile/ee-pay-monthly-standard-and-non-standard-price-guide-23-July-2025.pdf": {
     "hash": "20a2466fb06de2377f5626c786027cd85865a1132cae462e2977c7f29481cab7",
@@ -20,10 +15,9 @@
     "hash": "92e8aa99a9ebd247a23e2ef36349f4617c079ebcaf2edddd193b3e279e1997f5",
     "checkedAt": "2026-10-07"
   },
-  "https://flywith.virginatlantic.com/gb/en/upgrades-and-extras/optional-service-and-travel-fees.html": {
-    "hash": "3460f367a5917fb549c411df6b914de2d2f346442c86f5c09c10f960ad0c77fe",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+  "https://www.virginatlantic.com/experience/upgrades-and-extras/optional-service-and-travel-fees": {
+    "hash": "ab57f43d5f2ef9aebcea81c58a734f84d35c1cf4ae9d9d16e1009d22983ea862",
+    "checkedAt": "2026-11-29"
   },
   "https://londonsouthendairport.com/getting-to-and-from/pick-up-drop-off": {
     "hash": "75e842cf9e31639ae12717a9d343c5137b72261384e155ce2a693d368017bfaf",
@@ -47,207 +41,167 @@
   },
   "https://www.aerlingus.com/travel-information/baggage-information/checked-baggage/": {
     "hash": "a25d2e2a7475a6133f590b410b4638aa59b939e98d1f790c8a84746e2ffa2559",
-    "checkedAt": "2026-08-13"
+    "checkedAt": "2026-11-22"
   },
   "https://www.airalo.com/albania-esim": {
-    "hash": "f21cb24886a24f7a1ad4625f664055df405b0ce60bbe0f199f1000af8fb1f389",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "a0fb5d31a5320ce8dfa8242087b522cc3d2c141c05e541fd2caeb29cffa18258",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/australia-esim": {
-    "hash": "ced1996833e7c385db84e4cdd4e84ff2249ec922d855c5100f7ff23f39c941e9",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "7098ece3c5f2002e75643b605df9de23ec7630a25f56a6cf93b7b400c483b674",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/austria-esim": {
-    "hash": "5e9c05138fa685f8cf47ea463e6a7b562b470be10166d242d9fbbf90a1981a93",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "ced343f8493e3f803658165680a9d6fe02fb00be0c43f9c0894016dd97f5f792",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/belgium-esim": {
-    "hash": "7a9ee1778d09e633f9a6fa4310c02925bfb3a9d57c3e388e7699d1b1df6f83a1",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "c3353c147abbf2a7a6a3633406e7935a301e40b9d8b90a8c2093149608176c25",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/bulgaria-esim": {
-    "hash": "03d1299e8bcdf823218b87d0eaf2cef23f71209d9efe2503e05c9f2c00c8cdbc",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "8908ce1bd7eef9f07bf4335703aa7432d85810ee5a06614c340b143c078b14b6",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/canada-esim": {
-    "hash": "0fdd133714d413e07dd7a097a142fb0d7d93c417a4d9e590829601f3d2620c07",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "baafc75510c635d29f9d350984055adb92dbff74e5930b96416df3f0f8d209d7",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/china-esim": {
-    "hash": "555b863615cccf04a306425b5b775b290bdc782a2bf5ed1a8c850a7cb2acfc4e",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "28af7aa4f3534271c968fd3216ef709a5000e936fee1a5d64137ac61340be678",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/croatia-esim": {
-    "hash": "2d44d44340ad8874de6aeffb26c12ee55a4d5a7f0f90f1da4c087526dbc6d9b9",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "f677c0fca485875bad3f6faef8ff1197a2943a4d02e73ad92963223bdcc3e370",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/cyprus-esim": {
-    "hash": "bf47a6ab027db907f556ff0b75e42292e7debf2a03f46a14f629d7aa9a7db468",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "dc55858081f9711c9958df4ed34545051c975a5f5c5ff06bda2574bd888de34c",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/czech-republic-esim": {
-    "hash": "04bc3ec14054dde71638bf3f3401affddfed97e0b110f3858a35a1dc466e92f3",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "475fcbd51d175baa9c439566930637ac1af8e446cdc012cead6576d08b9bbf6a",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/denmark-esim": {
-    "hash": "14202eb1b92c894a81480102813beeb3400886d6a5c1b842579c12f5f5379823",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "c2ba50481d6fcc870b1f99c7cfc659686724984c3d357b5aadef23ae2a58db7d",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/egypt-esim": {
-    "hash": "e124c9d234f96d700a30fc7f969b2f10c74774be94c2c3c3b31ac80f6b9e4b6a",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "565fb87d4eed46c0cc73ce75e278e1cb5e3bed961711f47edb2154e2057afbb6",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/france-esim": {
-    "hash": "18778ff52a4e6ab90d9f970336f98e9afe7cfcc4d08828fa159465cab1afdb6b",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "e64d1ebeb766e081d858638fc867faebd6c5fa133625b03cab371c3f89435bc7",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/germany-esim": {
-    "hash": "e55aec8416b20bec988c8ae3dae7a967924627c337036fd4e7d78315c297dca6",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "5fb6e6dfe4f739cc061253b20e29be9e258579c29d1a660015b2109ff11d34dc",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/greece-esim": {
-    "hash": "3fb678e60677f1d211dc2e1c0529a0c01f750633aa2167b85b54761d14d810fd",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "a863ffe15804137c9fd378970a8f00425bfb2553bb3032a180db22b7ebe415b6",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/hungary-esim": {
-    "hash": "2d53a3d9649ad9de06cfc9be869897fede444c8bdc93188c4817700574cde661",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "41c1ec8c1c68270772cbb86870cfd78820f620f8654e703b7295a43d902f7e85",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/iceland-esim": {
-    "hash": "137fc95f0cc8931aedd6e224695c1c5960ffa9e403b1f0f11c1b8637ec355a6d",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "8c3f3b4ef65feca3b0249e98410770b2b7d988c459c2e753d75b6c4de710094e",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/india-esim": {
-    "hash": "cfb99ba9969160919a2c199781d04707eb43a1f2d2e309077a7b748dea61ff83",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "9229d0b272734b58bdfafa10f65fe042d226695063ad5d70680d7f73d90a1af8",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/ireland-esim": {
-    "hash": "3dbf5b4cf6f9bb3d3915367d4bcdd2100478ae3044a09f1e98ca22e116bd9c9c",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "2cb5f9f383f69581a779e909968babbff78fdb9753de2cb5fcfdc0f7f79d9608",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/italy-esim": {
-    "hash": "097aa3a7e84a4af431a491771bbd826ca07dd3f6f5a8f670dbef4443213fadf4",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "0eabe4ded8596e1bfc1d52b0f0f544e932b05f46095566ac783a50ac91cb483e",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/japan-esim": {
-    "hash": "9c3e87ae9fafa1acccc21853a492d692862643a90de7975451a5a8514d73ff0d",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "26182909641402212c70bb27601664013fe5b20acb56311d83bf4bef05a2135b",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/malta-esim": {
-    "hash": "6975d56336afd3a1b9a43cb80621e5aba78db328677adc02822c07bf05b7476a",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "61daf1e301264d82a6fdd48357e6ae6219af886dd115811b7b8895ea83a35e1b",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/mexico-esim": {
-    "hash": "dcb0bcc3fd27d0c238329ea7ede3589b09a6b536f6bf2925b28127b24f5723df",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "0504544b508768a7b3c104075a2c773d4e81fc9235bc2b09443fb42fd5769b48",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/montenegro-esim": {
-    "hash": "3f64f343afe1ddf279f890a6b3a8f4eb7eddb0934a8016ec538c298889f114d7",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "5929f451c51fe3f89f299f038819d3fa36c8e96f5e27b46084f2b43392181077",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/morocco-esim": {
-    "hash": "962a1dc54ec04202199ea3197a56c30c9f79b132ed472083e98d8893d7da9b93",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "533c8acd0c9785cafcb3e57d5376d94ff1891bc37a858d0b03b11374bb71ee68",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/netherlands-esim": {
-    "hash": "106349d40e5847e994f7381cb578c05ee5d1c0fc2fdf373041fd362c80215a76",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "1d19ed2890f0cfa0de15eaad39a172da2cf7ada5a55423c440d084a96dcbf41f",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/new-zealand-esim": {
-    "hash": "9cdb102510ca566799e9b2b28a9c5173703521cbb217472a94443f669d0c0c45",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "ea0928cfa5076599174652b0d28fbc32e8b287e0941c82331c5debfecc3de16b",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/norway-esim": {
-    "hash": "5c6def8200fdfb48957ad417afc2e638ef05148939495ffa3c29a866da80cae8",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "c0bb89508af4873c219b0e4ab52622b548ed17e4ab8b3514cd8e318ed931ff96",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/poland-esim": {
-    "hash": "9ad2956f79f3ceaeaee3557a58bab34363f06a93a6b3437dcb80534f0e844762",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "ca931e463996256b4cf999d02ecc5755e55cbf35264ed4d87c55cd85d88df69e",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/portugal-esim": {
-    "hash": "b87522fae785b159ef7aa5e3b1669c6e0c69f87c51c86ef2da87337089be110b",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "19cfd2dfbe9655e67fe207a7786b086b7445d0d19ce3e9020bdd09471fc80718",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/romania-esim": {
-    "hash": "d01bb19196a4283c48ef8800779e740f93940e751f716cb24156300a55c0b7b1",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "db0818ea1612d06a7f5cbdbd834be97c421b05946bed10b096067c574beb999c",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/south-africa-esim": {
-    "hash": "108f56bed7d203313e6a766d62507f525f741efaa45e88f0d514904df8cd3646",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "d95c1f7e83187322f516cfeef4fe2ac49c9bf023c95948d9cb865b102530762a",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/spain-esim": {
-    "hash": "83846545b5f7591882e819e7afaec64e3f6b5fa240103bae096bb2af186a936a",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "1c06aed77b94bffe93a14453d8442485e576fa3dfe13b368286fc6b1295ce9e3",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/sweden-esim": {
-    "hash": "7c07ee880d89a4821aaf5af1bc6f4bd4857efee80301e22e364f92f3797415bf",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "f212824846a9dae715e593fc38758e9351a9005d1f493a46a7f201d311343a27",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/switzerland-esim": {
-    "hash": "4c2fbbe8113bca1705602f9bd58e6fba2d05dc2943ebf8b06844357b1af594f9",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "99a47d65fb6704e8c4a71e8db451ec58d4aefe618b8ee8a6422afe6dcb3e5f51",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/thailand-esim": {
-    "hash": "1b89e4599e82d2df57b707eee408f8c423d43c63651989c4945ddbfef88b6fcc",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "52d2f9233b23bb6646327d354b780d7be6524629ec40ff3e54ae5f65979eb649",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/tunisia-esim": {
-    "hash": "e76b944b3272e3c392bbd0c399058eac914f2fa0f682c0bb2123d54a6ca2b730",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "f1665b0df8d362c2b7ec91c4cb04f65b550161aac1d81203b2e3592bfa4a7644",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/turkey-esim": {
-    "hash": "586ff36cd8a14061964f8f0dce245f122ee4f09736d7525a02e7e15931399872",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "805d4b5c7eaa32974ea73a2487d9db09a6da9ee059974486ffcc065a5ec5af32",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/united-arab-emirates-esim": {
-    "hash": "ad0cfe7baf4ecd4f8d1ff5773415f3341eac5446bb897c22641f7459549ffcf5",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "88d99377c01c28f3fa03c3b11b23dd7625e5d55e1381e4fa14ddade3a0210034",
+    "checkedAt": "2026-11-29"
   },
   "https://www.airalo.com/united-states-esim": {
-    "hash": "444e9667fa15ddcb9d9a833b2c0a0487e5a79a94ab7f1ec2f4cc7382566dcebe",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "110fb74884afb1f5522373ff49fc3b1f6864eed7b5b639185ca5a504969c6155",
+    "checkedAt": "2026-11-29"
   },
   "https://www.belfastairport.com/car-parking/drop-off-zone": {
     "hash": "c2e3d3100811545dc4d53ae83de837b68fb610c92a26af799f936ecec588f04a",
@@ -316,9 +270,8 @@
     "checkedAt": "2026-10-07"
   },
   "https://www.jet2.com/en/baggage": {
-    "hash": "ed0d0d2c3d4a2ecd0a65f9dcb6d8ebeadabd84e4482fe4355678526c9f7f7fa1",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "c979b8ff9608a6ec9d9d019fcc45a182b3838bfa46ae0d35cb9c3b78053a0c5b",
+    "checkedAt": "2026-11-22"
   },
   "https://www.liverpoolairport.com/parking/express-drop-off": {
     "hash": "fe7a015671242f8e389c71ba14791743a9de4d875f06454e33bdb1cf6c9fb9d8",
@@ -361,9 +314,8 @@
     "checkedAt": "2026-10-07"
   },
   "https://www.o2.co.uk/international/travel-inclusive-zone-ultimate": {
-    "hash": "5963ba3bd5c19f0677d187dbac280a233cc44d5b2c95958b4b1d4526f163a067",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "68249b164c1c201739baeea7aec91660e1ad69b4cd7b39361bafaf15b30cc890",
+    "checkedAt": "2026-11-22"
   },
   "https://www.prioritypass.com/en-GB/join-prioritypass": {
     "hash": "c2726ad06cc2086bd4ebc276fa17acbbf31d14c5ff03b61fe21021ba5439aaf0",
@@ -371,7 +323,7 @@
   },
   "https://www.ryanair.com/gb/en/useful-info/help-centre/fees": {
     "hash": "6d80486cc33a915c7f4e37a813aaef90930f1ed89057b2716fd71cd80ee8c046",
-    "checkedAt": "2026-08-13"
+    "checkedAt": "2026-11-29"
   },
   "https://www.southamptonairport.com/to-from/pick-up-drop-off/": {
     "hash": "a6c69de20d129f51836838b7a2f121843a8221b87a23e54d5d5cda6dc3d6d49f",
@@ -390,23 +342,20 @@
     "checkedAt": "2026-10-07"
   },
   "https://www.three.co.uk/support/roaming-and-calling-abroad/roaming-abroad/go-roam": {
-    "hash": "1d1f296dc6bf0ed99c4bcec269d286b18bd64eae8d1edfd9f1455f2e04adc5a9",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "e812929338fa458d0a2689f94054087b784170a1f8bf1015cc2ef9bd3203869d",
+    "checkedAt": "2026-11-22"
   },
   "https://www.tui.co.uk/destinations/info/luggage-allowance": {
-    "hash": "c02e681c686ee5bf2b87d686fd85d13628af46839aa900e7a28fe2b0fbe462bf",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "d2a64a10ce3f36e5a60e6a9e4f7258e6f0334a2149474cc25b77381605416e55",
+    "checkedAt": "2026-11-22"
   },
   "https://www.vueling.com/en/vueling-services/supplementary-service-rates": {
     "hash": "e4094da8c5ae12eefe03a7cee74f9bbdb32cec0a2eaf506dadb6576885af4cc7",
     "checkedAt": "2026-08-13"
   },
   "https://www.wizzair.com/en-gb/help-centre/booking-information-and-services/baggage/baggage-allowance/checked-in-baggage": {
-    "hash": "8137609d486bec56c3c7324915fb2258982052d1f5d486ee9c51924300c3770a",
-    "checkedAt": "2026-08-13",
-    "pendingSince": "2026-08-13"
+    "hash": "e71086f3ef0ec9d3d25ec783b8adf8a043452a77ef3448a4fb422581b01e0e1e",
+    "checkedAt": "2026-11-22"
   },
   "https://cardiff-airport.com/car-parking-options/drop-off-and-pick-up-cwl/": {
     "hash": "fb681bbf2ee5631a533db4bb0b7c68cc4942792362bc3cd5408cd9d56a8807e9",
@@ -423,5 +372,9 @@
   "https://www.liverpoolairport.com/parking/long-stay": {
     "hash": "fe7a015671242f8e389c71ba14791743a9de4d875f06454e33bdb1cf6c9fb9d8",
     "checkedAt": "2026-10-07"
+  },
+  "https://ee.co.uk/content/dam/help/terms-and-conditions/price-plans/mobile/_ee-pay-monthly-standard-and-non-standard-price-guide-4th_November_2026.pdf": {
+    "hash": "aaacf21eeb36de39d7a972603549c088697a7a0b8bfefeeee47f1e0c3ff5a61c",
+    "checkedAt": "2026-11-22"
   }
 }
