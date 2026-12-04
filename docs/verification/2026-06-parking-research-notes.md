@@ -616,3 +616,34 @@ ParkMath has no `pendingSince` entries in `tools/freshness/hashes.json`.
 - **Standing target drop-off:london-city** (https://www.londoncityairport.com/parking/drop-off, in-app
   browser): 0–5 minutes £8.00, then £1 per minute, maximum stay 10 minutes. Matches. Not re-stamped
   (verified 2026-11-20 this cycle).
+
+## 2026-12-04 — daily ParkMath check (parking v1.3.5, lounges v1.1.4, drop-off v1.4.5, no change)
+
+Scope: ParkMath records at or past 46 days on the rolling branch (only `parking:teesside`, verifiedAt
+2026-10-07), the standing targets `drop-off:london-city` and `parking:newcastle`, and nothing
+price-relevant from the news sweep. The only `pendingSince` entries in `tools/freshness/hashes.json`
+are the British Airways and Emirates baggage pages (RoamMath, out of daily scope).
+
+- **parking:teesside: still unverifiable (kept, NOT re-stamped).** Re-read
+  https://www.teessideinternational.com/teesside-airport-parking/ via jina (plain and `X-Engine: browser`).
+  The page's only tariff table is drop-off: 0–10 minutes £2.50, 10–60 minutes £5.00, £7 per hour after.
+  The "Standard turn-up and park rates" table (the source of 8200 / 10500 / 21000) is still absent.
+  New attempt this run: the site's WordPress search API
+  (`/wp-json/wp/v2/pages?search=turn up` and `?search=parking`) returns no other page with parking
+  rates; the only parking page is the one above. verifiedAt stays 2026-10-07, and the **60-day warning
+  fires on 2026-12-06**. After that the old verifiedAt no longer stands, so a human decision is due.
+- **Standing target parking:newcastle** (https://www.newcastleairport.com/car-parking/car-parking-options/,
+  jina `X-Engine: browser`): the Long Stay turn-up table reads up to 24 hours £50.00, 2 days £80.00,
+  3 days £120.00, 4 days £160.00, then £40.00 per day or part. Matches the stored record. Not re-stamped
+  (verified 2026-11-20).
+- **Standing target drop-off:london-city** (https://www.londoncityairport.com/parking/drop-off, jina
+  `X-Engine: browser`): 0–5 minutes £8.00, then £1 per minute, maximum stay 10 minutes; £100 enforcement
+  charge, reduced to £60 within 14 days. Matches. Not re-stamped (verified 2026-11-20).
+- **News sweep:** `watchdog:news` returned `changed: []` (known blind), with the Gatwick drop-off page
+  erroring as a block page. Newsrooms read directly showed no fee, parking-tariff or drop-off change:
+  Belfast City (latest 25 Nov), Newcastle (latest 26 Nov, read in the in-app browser), East Midlands
+  (latest 3 Dec), Southend, Teesside, Bournemouth, Exeter, Norwich, Bristol and Belfast International.
+  The Heathrow drop-off page still states £7 per entry. Not readable today: Edinburgh, Glasgow and Gatwick
+  (Cloudflare verification wall, also in the in-app browser) and Birmingham (the newsroom URL in
+  `tools/freshness/news-sources.json`, https://www.birminghamairport.co.uk/news/, now returns 404). Their
+  drop-off records were verified on 2026-11-23 and are not due.
