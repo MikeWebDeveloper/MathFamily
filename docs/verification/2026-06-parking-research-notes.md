@@ -647,3 +647,41 @@ are the British Airways and Emirates baggage pages (RoamMath, out of daily scope
   (Cloudflare verification wall, also in the in-app browser) and Birmingham (the newsroom URL in
   `tools/freshness/news-sources.json`, https://www.birminghamairport.co.uk/news/, now returns 404). Their
   drop-off records were verified on 2026-11-23 and are not due.
+
+## 2026-12-05 — daily ParkMath check (parking v1.3.5, lounges v1.1.4, drop-off v1.4.5, no change)
+
+Scope: ParkMath records at or past 46 days on the rolling branch (still only `parking:teesside`,
+verifiedAt 2026-10-07), the standing targets `drop-off:london-city` and `parking:newcastle`, and nothing
+price-relevant from the news sweep. `pendingSince` in `tools/freshness/hashes.json`: only the British
+Airways and Emirates baggage pages (RoamMath, out of daily scope).
+
+- **parking:teesside: still unverifiable (kept, NOT re-stamped).** Re-read
+  https://www.teessideinternational.com/teesside-airport-parking/ by direct fetch (HTTP 200). Its only
+  tariff table is still drop-off: 0–10 minutes £2.50, 10–60 minutes £5.00, £7 per hour after. That
+  matches `drop-off:teesside`, which isn't due (verified 2026-11-23). The "Standard turn-up and park
+  rates" table behind 8200 / 10500 / 21000 is still absent. **The record crosses 60 days tomorrow
+  (2026-12-06).** A human decision is due.
+- **Standing target parking:newcastle** (https://www.newcastleairport.com/car-parking/car-parking-options/,
+  in-app browser, since direct fetch returns 403): the Long Stay "Turn up & park price" table reads up to
+  24 hours £50.00, 2 days £80.00, 3 days £120.00, 4 days £160.00, then £40.00 per day or part thereafter.
+  Matches. Not re-stamped (verified 2026-11-20).
+- **Standing target drop-off:london-city** (https://www.londoncityairport.com/parking/drop-off, in-app
+  browser): 0–5 minutes £8.00, then £1 per minute thereafter, maximum stay 10 minutes. Matches. Not
+  re-stamped (verified 2026-11-20).
+- **News sweep:** `watchdog:news` returned `changed: []` (known blind), with the Gatwick drop-off page
+  erroring as a block page. Newsrooms read directly showed no fee, parking-tariff or drop-off change:
+  - Bristol (latest 2 Dec)
+  - Belfast City (latest 25 Nov)
+  - Belfast International (latest 3 Dec: a Translink bus launch, which is third-party and out of scope)
+  - Newcastle (latest 4 Dec, in-app browser)
+  - Bournemouth (latest 18 Nov)
+  - Leeds Bradford (latest 3 Dec)
+  - Teesside (latest 17 Nov)
+  - Exeter (only an M5 closure notice for 24–26 Dec, highway works, out of scope)
+  - Norwich (only A47 Thickthorn works, highway, out of scope)
+  - East Midlands (the 23 Sep drop-off rise is already in `news.json`)
+  - Southend, Southampton, Aberdeen, Liverpool, Inverness, Manchester and Cardiff
+
+  The Heathrow page still states £7 per entry. Not readable today: Edinburgh, Glasgow and Gatwick
+  (Cloudflare wall) and Birmingham (the configured newsroom URL is dead). Their drop-off records were
+  verified on 2026-11-23 and are not due.
