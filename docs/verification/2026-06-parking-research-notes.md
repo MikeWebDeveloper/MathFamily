@@ -728,3 +728,44 @@ Scope, judged on the rolling branch:
     - Gatwick: block page.
     - Birmingham: the configured newsroom URL is dead.
   - The drop-off records for those four airports were verified on 2026-11-23 and are not due.
+
+## 2026-12-08: daily ParkMath data check (read-only, 0 changed)
+
+Scope, judged on the rolling branch:
+- ParkMath records at or past 46 days: still only `parking:teesside` (verifiedAt 2026-10-07, 62 days).
+- The standing targets, `drop-off:london-city` and `parking:newcastle`.
+- No refs from the news sweep.
+- `pendingSince` in `tools/freshness/hashes.json`: only the British Airways and Emirates baggage pages (RoamMath, out of daily scope).
+- Every other drop-off, parking and lounges record, and `priority-pass` (verified 2026-11-20), is under 46 days.
+
+- **parking:teesside: still unverifiable (kept, NOT re-stamped). 62 days old.**
+  - Re-read https://www.teessideinternational.com/teesside-airport-parking/ by direct fetch (HTTP 200).
+  - The only prices on the page are still the drop-off table: 0–10 minutes £2.50, 10–60 minutes £5.00, then £7 per hour (plus the £5-spend free-parking offer).
+  - The "Standard turn-up and park rates" table behind 8200 / 10500 / 21000 is still absent. A human decision is still due.
+- **Standing target parking:newcastle** (https://www.newcastleairport.com/car-parking/car-parking-options/, read via r.jina.ai because direct fetch returns 403):
+  - Long Stay: up to 24 hours £50.00, 2 days £80.00, 3 days £120.00, 4 days £160.00, then £40.00 per day or part thereafter.
+  - Matches. Not re-stamped (verified 2026-11-20).
+- **Standing target drop-off:london-city** (https://www.londoncityairport.com/parking/drop-off, read via r.jina.ai):
+  - 0–5 minutes £8.00, then £1 per minute, maximum stay 10 minutes, £100 enforcement charge (£60 within 14 days).
+  - Matches. Not re-stamped (verified 2026-11-20).
+- **News sweep:** `watchdog:news` returned `changed: []` (known blind); the Gatwick drop-off page errored as a block page.
+  - Newsrooms read directly, none with a fee, parking-tariff or drop-off change:
+    - Bristol (latest 2 Dec, AeroConnect business network)
+    - Belfast City (latest 25 Nov, route)
+    - Belfast International (latest 3 Dec, Translink buses: third-party)
+    - Bournemouth (latest 18 Nov, route)
+    - Leeds Bradford (latest 3 Dec, charity)
+    - East Midlands (latest 4 Dec, travel/cargo)
+    - Manchester (latest 3 Dec)
+    - Southampton (latest 26 Nov, route)
+    - Southend (route news), Teesside (latest 17 Nov, cargo)
+    - Exeter (M5 closure 24–26 Dec: highway works, out of scope)
+    - Norwich (A47 works, out of scope)
+    - Liverpool (A561 Speke Boulevard night roadworks: highway works, out of scope)
+    - Aberdeen, Inverness, Cardiff, Luton, Stansted
+  - The Heathrow page still states £7 per entry, matching `drop-off:heathrow`.
+  - Not readable today:
+    - Newcastle newsroom, Edinburgh and Gatwick: Cloudflare/403 walls.
+    - Glasgow: the cookie banner only, no headlines.
+    - Birmingham: the configured newsroom URL is dead.
+  - The drop-off records for those airports are not due.
