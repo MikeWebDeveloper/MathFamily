@@ -769,3 +769,27 @@ Scope, judged on the rolling branch:
     - Glasgow: the cookie banner only, no headlines.
     - Birmingham: the configured newsroom URL is dead.
   - The drop-off records for those airports are not due.
+
+## 2026-12-09: daily ParkMath data check (read-only, 0 changed)
+
+Scope, judged on the rolling branch:
+- ParkMath records at or past 46 days: still only `parking:teesside` (verifiedAt 2026-10-07, 63 days).
+- The standing targets, `drop-off:london-city` and `parking:newcastle`.
+- No refs from the news sweep.
+- `pendingSince` in `tools/freshness/hashes.json`: only the British Airways and Emirates baggage pages (RoamMath, out of daily scope).
+- Every other drop-off, parking and lounges record, and `priority-pass` (verified 2026-11-20), is under 46 days.
+
+- **parking:teesside: still unverifiable (kept, NOT re-stamped). 63 days old.**
+  - Re-read https://www.teessideinternational.com/teesside-airport-parking/ by direct fetch (HTTP 200) and via r.jina.ai.
+  - The only prices are still the drop-off table: 0–10 minutes £2.50, 10–60 minutes £5.00, then £7 per hour (plus the £5-spend free-parking offer). The "Standard turn-up and park rates" table behind 8200 / 10500 / 21000 is still absent.
+- **Standing target parking:newcastle** (https://www.newcastleairport.com/car-parking/car-parking-options/, via r.jina.ai): Long Stay up to 24 hours £50.00, 2 days £80.00, 3 days £120.00, 4 days £160.00, then £40.00 per day or part. Matches. Not re-stamped (verified 2026-11-20).
+- **Standing target drop-off:london-city** (https://www.londoncityairport.com/parking/drop-off, via r.jina.ai): 0–5 minutes £8.00, then £1 per minute, maximum stay 10 minutes, £100 enforcement charge (£60 within 14 days). Matches. Not re-stamped (verified 2026-11-20).
+- **News sweep:** `watchdog:news` returned `changed: []` (known blind); Gatwick drop-off page errored as a block page.
+  - Newsrooms read directly, none with a fee, parking-tariff or drop-off change:
+    - Belfast City (new 8 Dec: Christmas-period advice, security liquids; out of scope)
+    - Bournemouth (Ryanair bag-drop/check-in desks now close 60 min before departure: airline desk policy, out of scope)
+    - Bristol, Belfast International, Leeds Bradford (Lapland flights), East Midlands (Christmas items), Manchester (Christmas/airline items)
+    - Southend (route launches: Lyon, Corfu, Zurich, Belfast; Aviation Academy), Teesside (latest 17 Nov, cargo), Inverness (routes/charity)
+    - Exeter (M5 closures 24–26 Dec) and Norwich (A47 works): highway works, out of scope
+    - Aberdeen, Southampton, Glasgow, Cardiff, Liverpool, Luton, Stansted, Heathrow: no fee item found
+  - Not readable today: Newcastle newsroom, Edinburgh, Gatwick (Cloudflare/403); Birmingham (configured newsroom URL dead).
