@@ -819,3 +819,25 @@ Scope, judged on the rolling branch:
     - Heathrow drop-off page still states £7 per entry, matching `drop-off:heathrow`.
     - The Stansted drop-off page renders only the Short Stay pick-up/drop-off table (£13 for 30 min up to £38 for 4 h), not the Express Set Down tab. That is not evidence of a change, and `drop-off:stansted` is not due.
   - Not readable today: Glasgow, Newcastle newsroom, Edinburgh, Gatwick and Birmingham (Cloudflare challenge/403 pages via r.jina.ai; Birmingham's configured newsroom URL was previously reported dead).
+
+## 2026-12-11: daily ParkMath data check (read-only, 0 changed)
+
+Judged on the rolling branch `freshness/rolling-2026-12-04`. No dataset value changed and no `verifiedAt` was bumped.
+
+- **Staleness (46-day threshold):** only `parking:teesside` (verified 2026-10-07, now 65 days).
+  - Re-read https://www.teessideinternational.com/teesside-airport-parking/ and https://www.teessideinternational.com/parking/ via r.jina.ai.
+  - Both still show only the drop-off table (0–10 minutes £2.50, 10–60 minutes £5.00, then £7 per hour) and the £5-spend free-parking offer. The standard turn-up-and-park table behind 8200 / 10500 / 21000 is still absent. Value kept, not re-stamped.
+- **Standing target parking:newcastle** (https://www.newcastleairport.com/car-parking/car-parking-options/, via r.jina.ai): Long Stay up to 24 hours £50.00, 2 days £80.00, 3 days £120.00, 4 days £160.00, then £40.00 per day or part. Matches. Not re-stamped (verified 2026-11-20).
+- **Standing target drop-off:london-city** (https://www.londoncityairport.com/parking/drop-off, via r.jina.ai): 0–5 minutes £8.00, then £1 per minute, £100 enforcement charge past 10 minutes (reduced to £60 within 14 days). Matches. Not re-stamped (verified 2026-11-20).
+- **Incidental check drop-off:stansted** (https://www.stanstedairport.com/parking/pick-up-and-drop-off/, jina `X-Return-Format: html`): the Express Set Down table "Up to 15 minutes £10", "Over 15 minutes £28" is present in the page payload. Matches; not due (verified 2026-11-20), not re-stamped.
+- **Heathrow** drop-off page still states "£7 charge applies each time your vehicle enters a terminal drop-off zone", PCN £80 / £40. Matches `drop-off:heathrow`.
+- **pendingSince:** only the BA and Emirates baggage pages (RoamMath, out of daily scope).
+- **News sweep:** `watchdog:news` returned `changed: []` (known blind); error: Gatwick drop-off page "block page".
+  - Newsrooms read directly; new items since 10 Dec, none with a fee, parking-tariff or drop-off change:
+    - Manchester (11 Dec: 1.6m Christmas passengers; 10 Dec: Search for Santa flight)
+    - East Midlands (10 Dec: November passenger numbers)
+    - Leeds Bradford (10 Dec: in-house legal team)
+    - Aberdeen (9 Dec: easyJet Summer 2027 routes)
+    - Belfast City (8 Dec: Christmas preparation), Southend (easyJet Lyon)
+  - Highway works (out of scope): Exeter M5 24–26 Dec, Liverpool A561 night closures.
+  - Not readable today: Glasgow, Newcastle newsroom, Edinburgh, Gatwick and Birmingham (Cloudflare/403 pages via r.jina.ai).
