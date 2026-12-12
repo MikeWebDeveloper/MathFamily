@@ -841,3 +841,23 @@ Judged on the rolling branch `freshness/rolling-2026-12-04`. No dataset value ch
     - Belfast City (8 Dec: Christmas preparation), Southend (easyJet Lyon)
   - Highway works (out of scope): Exeter M5 24–26 Dec, Liverpool A561 night closures.
   - Not readable today: Glasgow, Newcastle newsroom, Edinburgh, Gatwick and Birmingham (Cloudflare/403 pages via r.jina.ai).
+
+## 2026-12-12: daily ParkMath data check (read-only, 0 changed)
+
+Judged on the rolling branch `freshness/rolling-2026-12-04`. No dataset value changed and no `verifiedAt` was bumped.
+
+- **Staleness (46-day threshold):** only `parking:teesside` (verified 2026-10-07, now 66 days).
+  - Re-read https://www.teessideinternational.com/teesside-airport-parking/ via r.jina.ai. It still shows only the drop-off table (0–10 minutes £2.50, 10–60 minutes £5.00, then £7 per hour) and the £5-spend free-parking offer. There is still no turn-up-and-park table to check 8200 / 10500 / 21000 against. Value kept, not re-stamped.
+- **Standing target parking:newcastle** (https://www.newcastleairport.com/car-parking/car-parking-options/, via r.jina.ai): Long Stay "Turn up & park price" up to 24 hours £50.00, 2 days £80.00, 3 days £120.00, 4 days £160.00, then £40.00 per day or part. Matches. Not re-stamped (verified 2026-11-20).
+- **Standing target drop-off:london-city** (https://www.londoncityairport.com/parking/drop-off, via r.jina.ai): 0–5 minutes £8.00, then £1 per minute, maximum stay 10 minutes. Matches. Not re-stamped (verified 2026-11-20).
+- **Incidental check drop-off:stansted** (https://www.stanstedairport.com/parking/pick-up-and-drop-off/, jina `X-Return-Format: html`): Express Set Down "Up to 15 minutes £10", "Over 15 minutes £28", maximum stay 30 minutes. Matches; not due, not re-stamped.
+- **Heathrow** drop-off page still states the £7 charge per entry to a terminal drop-off zone, PCN £80 / £40. Matches `drop-off:heathrow`.
+- **pendingSince:** only the BA and Emirates baggage pages (RoamMath, out of daily scope).
+- **News sweep:** `watchdog:news` returned `changed: []` (known blind); error: Gatwick drop-off page "block page".
+  - Newsrooms read directly. New items since 11 Dec, none with a fee, parking-tariff or drop-off change:
+    - Stansted (11 Dec: record November passengers; 7 Dec: Skylink walkway)
+    - Gatwick (10 Dec: £7bn transformation programme, headline only, no fee content)
+    - Bristol (9 Dec: Run the Runway charity event)
+    - Belfast City (9 Dec: aviation development team)
+    - Manchester and East Midlands (10–11 Dec items, already noted)
+  - Not readable today: Glasgow, Edinburgh, Birmingham, Luton and London City newsrooms (error or near-empty pages via r.jina.ai). Their fee pages were not due.
