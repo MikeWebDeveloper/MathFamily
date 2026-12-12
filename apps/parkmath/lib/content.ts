@@ -42,12 +42,39 @@ export function dropOffTimeLimitNote(record: DropOffRecord): string | null {
   return `You get up to ${cap} minutes for the ${formatPence(first.totalPence)} charge — there is no cheaper shorter band, so a 2-minute stop costs the same as the full ${cap} minutes.`;
 }
 
+function asSentence(text: string): string {
+  const t = text.trim();
+  return /[.!?]$/.test(t) ? t : `${t}.`;
+}
+
+/**
+ * What a driver collecting someone needs, from the record's separately verified `pickUp` block:
+ * the pick-up tariff and limit, where to go, pick-up-specific charges, and whether the free
+ * drop-off alternative may be used to collect. Null when pick-up isn't verified for the airport,
+ * so no page ever falls back to the drop-off zone or its tariff. The free alternative is offered
+ * for pick-up only when the airport says it can be (`pickUpAllowed: true`) and is flagged as
+ * drop-off only when the airport says so. Shared by the visible section and the FAQ/JSON-LD.
+ */
+export function pickUpAnswer(record: DropOffRecord, airportName: string): string | null {
+  const p = record.pickUp;
+  if (!p) return null;
+  const alt = record.freeAlternative;
+  let altLine = "";
+  if (alt && !isPublicTransportAlt(alt)) {
+    // The details carry the conditions that bite on a drop-off-then-collect trip (re-entry
+    // charges, one-visit rules, spend conditions), so they always travel with the offer.
+    if (alt.pickUpAllowed === true) altLine = ` The ${alt.name} can also be used to pick up: free for ${alt.minutesFree} minutes. ${asSentence(alt.details)}`;
+    else if (alt.pickUpAllowed === false) altLine = ` The ${alt.name} is for drop-off only, so don't use it to collect anyone.`;
+  }
+  return `${asSentence(p.summary)} ${asSentence(p.where)}${p.notes ? ` ${asSentence(p.notes)}` : ""}${altLine} Verified ${p.verifiedAt} against the official ${airportName} page.`;
+}
+
 export function buildDropOffFaqs(record: DropOffRecord, airportName: string): { question: string; answer: string }[] {
   const search = searchName(airportName);
   // Number-first headline used by the conversational/AEO Q (matches "how much does it cost to drop
   // off at <airport>" pos 9, the exact phrasing answer engines extract — intel §1).
   const headline = record.isFree
-    ? `Dropping off at ${search} Airport is free at the forecourt`
+    ? `Dropping off at ${search} Airport is free in the designated drop-off area`
     : `It costs ${formatPence(record.bands[0]?.totalPence ?? 0)} to drop off at ${search} Airport — ${record.feeSummary.charAt(0).toLowerCase()}${record.feeSummary.slice(1)}`;
   const faqs: { question: string; answer: string }[] = [
     // Q1 matches the dominant query phrasing ("how much is it to drop off at <airport>") and uses the
@@ -113,22 +140,15 @@ export function buildDropOffFaqs(record: DropOffRecord, airportName: string): { 
     answer: record.blueBadgePolicy
   });
 
-  // Pick-up Q-match. GSC shows real, unaddressed pick-up demand on these pages ("free pick up
-  // <airport>", "how much is pick up at <airport>") — the official source page covers BOTH actions
-  // ("…/pick-up-and-drop-off/"), and pick-up uses the same forecourt charge. Answer is built only
-  // from verified fields: the forecourt charge applies equally, and any free alternative doubles as
-  // a free pick-up/waiting zone. Never fabricates a separate pick-up tariff.
-  if (!record.isFree) {
-    const alt = record.freeAlternative;
-    const freeLine = alt
-      ? isPublicTransportAlt(alt)
-        ? ` For a free pick-up, arrive by the ${alt.name} instead of the forecourt.`
-        : ` For free pick-up, the ${alt.name} gives ${alt.minutesFree} minutes free.`
-      : "";
-    faqs.push({
-      question: `How much is pick-up at ${search} Airport?`,
-      answer: `Pick-up uses the same forecourt as drop-off, so the same charge applies: ${record.feeSummary.charAt(0).toLowerCase()}${record.feeSummary.slice(1)}.${freeLine} Verified ${record.verifiedAt} against the official ${airportName} page.`.trim()
-    });
+  // Pick-up Q-match. GSC shows real pick-up demand on these pages ("free pick up <airport>", "how
+  // much is pick up at <airport>"). Until Dec 2026 this answered "pick-up uses the same forecourt as
+  // drop-off" for EVERY charging airport and offered the free drop-off alternative for pick-up, which
+  // sent Manchester drivers to the Drop Off Zone (£100 charge for collecting there) and to the
+  // drop-off-only JetParks 1. The answer is now built only from the record's separately verified
+  // `pickUp` block; with no verified pick-up data the question is left out rather than guessed.
+  const pickUp = pickUpAnswer(record, airportName);
+  if (pickUp) {
+    faqs.push({ question: `How much is pick-up at ${search} Airport?`, answer: pickUp });
   }
 
   if (record.freeAlternative) {

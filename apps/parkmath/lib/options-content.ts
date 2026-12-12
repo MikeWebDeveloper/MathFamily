@@ -94,7 +94,7 @@ export function optionsAnswer(dropOff: DropOffRecord, parking: ParkingRecord | n
   const fee = dropOff.isFree ? null : dropOff.bands[0]?.totalPence ?? null;
   const parts: string[] = [];
   if (dropOff.isFree) {
-    parts.push(`Dropping off at ${airportName} is free at the forecourt.`);
+    parts.push(`Dropping off at ${airportName} is free in the designated drop-off area.`);
   } else if (fee !== null) {
     parts.push(`Dropping off at ${airportName} costs ${formatPence(fee)} at the forecourt.`);
   }
@@ -130,14 +130,14 @@ export function buildOptionsFaqs(
   faqs.push({
     question: `Is it cheaper to park or get dropped off at ${airportName}?`,
     answer: dropOff.isFree
-      ? `For a quick goodbye, dropping off at ${airportName} is free at the forecourt — cheaper than any parking. If the car has to stay for the trip, compare drive-up gate parking against a pre-booked Park & Ride, which is usually cheaper than turning up at the gate. (Verified ${dropOff.verifiedAt}.)`
+      ? `For a quick goodbye, dropping off at ${airportName} is free in the designated drop-off area — cheaper than any parking. If the car has to stay for the trip, compare drive-up gate parking against a pre-booked Park & Ride, which is usually cheaper than turning up at the gate. (Verified ${dropOff.verifiedAt}.)`
       : `For a quick drop-off it's almost always cheaper to drop off — the ${formatPence(fee ?? 0)} forecourt charge${dropOff.freeAlternative ? `, or the free ${dropOff.freeAlternative.name},` : ""} beats paying for parking you won't use. If you're flying yourself and the car stays for the trip, parking is what you pay — and pre-booking is usually cheaper than the drive-up gate price. (Verified ${dropOff.verifiedAt}.)`
   });
 
   faqs.push({
     question: `What's the cheapest way to park or drop off at ${airportName}?`,
     answer: dropOff.isFree
-      ? `Dropping off at ${airportName} is free at the forecourt, so for a quick goodbye that's the cheapest option. For a longer trip, compare drive-up gate parking against a pre-booked Park & Ride. (Verified ${dropOff.verifiedAt}.)`
+      ? `Dropping off at ${airportName} is free in the designated drop-off area, so for a quick goodbye that's the cheapest option. For a longer trip, compare drive-up gate parking against a pre-booked Park & Ride. (Verified ${dropOff.verifiedAt}.)`
       : `For a quick drop-off, the ${formatPence(fee ?? 0)} forecourt charge${dropOff.freeAlternative ? ` — or the free ${dropOff.freeAlternative.name}` : ""} is cheapest. For a trip of more than a day, a pre-booked Park & Ride is usually cheaper than parking at the gate. (Verified ${dropOff.verifiedAt}.)`
   });
 
@@ -165,7 +165,7 @@ export function buildOptionsFaqs(
   faqs.push({
     question: `How much does it cost to drop off at ${airportName}?`,
     answer: dropOff.isFree
-      ? `Dropping off at ${airportName} is free at the forecourt — no charge applies. (Verified ${dropOff.verifiedAt}.)`
+      ? `Dropping off at ${airportName} is free in the designated drop-off area — no charge applies. (Verified ${dropOff.verifiedAt}.)`
       : `${airportName}'s drop-off charge is ${formatPence(fee ?? 0)}${dropOff.freeAlternative ? `, or free via the ${dropOff.freeAlternative.name}` : ""}. (Verified ${dropOff.verifiedAt}.)`
   });
 

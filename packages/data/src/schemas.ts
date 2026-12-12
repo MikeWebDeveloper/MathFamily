@@ -45,12 +45,35 @@ export const DropOffRecordSchema = z
         name: z.string().min(1),
         kind: z.enum(["car-park", "public-transport"]).optional(),
         minutesFree: z.number().int().positive().nullable(),
-        details: z.string().min(1)
+        details: z.string().min(1),
+        // Whether the airport's own page lets drivers use this free alternative to PICK UP, not only
+        // to drop off. true = the page says pick-up is allowed; false = the page says drop-off only;
+        // absent = the page doesn't say. Copy only ever offers it for pick-up when this is true.
+        pickUpAllowed: z.boolean().optional()
       })
       .refine((a) => (a.kind === "public-transport" ? a.minutesFree === null : a.minutesFree !== null), {
         message: "car-park free alternatives need minutesFree; public-transport ones must have minutesFree null"
       })
       .nullable(),
+    // Where and how to COLLECT arriving passengers, read from the airport's own page. Separate from
+    // the drop-off fields above because many airports send pick-ups to a different zone, tariff and
+    // maximum stay (Manchester: Express Pick Up, £6.60 for 15 minutes, while picking up in the Drop
+    // Off Zone brings a £100 charge). Absent = not verified, and the site then says nothing about
+    // pick-up rather than assume it works like drop-off.
+    pickUp: z
+      .strictObject({
+        // true only when the official page says the same zone/car park serves pick-up AND drop-off.
+        sameZoneAsDropOff: z.boolean(),
+        // Tariff and maximum stay for collecting, in the airport's terms (per terminal if they differ).
+        summary: z.string().min(1),
+        // Where to go: zone / car park / signs / postcode, per terminal.
+        where: z.string().min(1),
+        // Pick-up-specific overstay or penalty rules and "don't collect in the drop-off zone" warnings.
+        notes: z.string().min(1).nullable(),
+        sourceUrl: HttpUrl,
+        verifiedAt: IsoDate
+      })
+      .optional(),
     priorYearFeePence: z.number().int().nonnegative().nullable(),
     sourceUrl: HttpUrl,
     verifiedAt: IsoDate,
@@ -77,6 +100,7 @@ export const DropOffRecordSchema = z
   .refine((r) => r.isFree || r.bands.length > 0, { message: "non-free airports need at least one tariff band" });
 export type DropOffRecord = z.infer<typeof DropOffRecordSchema>;
 export type FreeAlternative = NonNullable<DropOffRecord["freeAlternative"]>;
+export type PickUpInfo = NonNullable<DropOffRecord["pickUp"]>;
 
 /** A free alternative is "public transport" (rail/DLR/tram to the terminal) when its kind says so.
  *  Absent kind is treated as the legacy default: a car park with free minutes. */

@@ -98,7 +98,7 @@ export default async function AirportParkingOptionsPage({ params }: { params: Pr
 
       <AnswerLead answer={`Whether it's cheaper to park or get dropped off at ${airport.name} depends on your trip length.`}>
         {[
-          dropOff.isFree ? "Drop-off is free at the forecourt" : `Quick drop-off: ${dropOff.feeSummary.split(",")[0]}`,
+          dropOff.isFree ? "Drop-off is free in the designated drop-off area" : `Quick drop-off: ${dropOff.feeSummary.split(",")[0]}`,
           ...(dropOff.freeAlternative ? [`Free alternative: ${dropOff.freeAlternative.name}`] : []),
           // Surface the verified saving figure in the FIRST extractable passage (AI Overviews pull
           // the lead block before the break-even section). Only when a real dated pre-book snapshot

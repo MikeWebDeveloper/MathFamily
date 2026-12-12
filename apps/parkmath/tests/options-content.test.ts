@@ -72,7 +72,7 @@ describe("optionsAnswer", () => {
   });
   it("frees airports read as free", () => {
     const free = { ...dropOff, isFree: true, bands: [] };
-    expect(optionsAnswer(free, null, "Birmingham")).toContain("free at the forecourt");
+    expect(optionsAnswer(free, null, "Birmingham")).toContain("free in the designated drop-off area");
   });
 });
 
@@ -106,7 +106,7 @@ describe("buildOptionsFaqs", () => {
     const free = { ...dropOff, isFree: true, bands: [] };
     const faqs = buildOptionsFaqs(free, parking, "Birmingham");
     const last = faqs[faqs.length - 1];
-    expect(last?.answer).toMatch(/free at the forecourt/i);
+    expect(last?.answer).toMatch(/free in the designated drop-off area/i);
     expect(last?.answer).not.toMatch(/£\d/);
   });
 });

@@ -12,6 +12,7 @@ import {
   blueBadgeAnswer,
   blueBadgeHasProcess,
   blueBadgeLeadFacts,
+  blueBadgeNeedsRegistration,
   blueBadgeStatusLabel,
   buildBlueBadgeFaqs,
   buildBlueBadgeSteps,
@@ -121,7 +122,7 @@ export default async function BlueBadgePage({ params }: { params: Promise<{ airp
         {record.isFree ? (
           <>Dropping off at {airport.name} is free for everyone, so there is no forecourt charge for a Blue Badge holder to be exempt from. {record.blueBadgePolicy}.</>
         ) : kind === "exempt" ? (
-          <>Yes — {airport.name} waives the{fee !== null ? <> {formatPence(fee)}</> : null} forecourt drop-off charge for Blue Badge holders, provided the exemption is registered as the airport requires. {record.blueBadgePolicy}.</>
+          <>Yes — {airport.name} waives the{fee !== null ? <> {formatPence(fee)}</> : null} forecourt drop-off charge for Blue Badge holders, {blueBadgeNeedsRegistration(record.blueBadgePolicy) ? "provided the exemption is registered as the airport requires" : "provided the airport's condition is met"}. {record.blueBadgePolicy}.</>
         ) : kind === "none" ? (
           <>No — {airport.name} publishes no Blue Badge concession for the{fee !== null ? <> {formatPence(fee)}</> : null} drop-off forecourt. {record.blueBadgePolicy}.</>
         ) : (
@@ -175,7 +176,7 @@ export default async function BlueBadgePage({ params }: { params: Promise<{ airp
 
       {record.freeAlternative ? (
         <Callout variant="free" title={`Free for everyone: ${record.freeAlternative.name}`}>
-          {isPublicTransportAlt(record.freeAlternative) ? <>Open to any traveller — Blue Badge or not. {record.freeAlternative.details}</> : <>Free for {record.freeAlternative.minutesFree} minutes for any driver — Blue Badge or not. {record.freeAlternative.details}</>}
+          {isPublicTransportAlt(record.freeAlternative) ? <>Open to any traveller — Blue Badge or not. {record.freeAlternative.details}</> : <>Free for {record.freeAlternative.minutesFree} minutes and open to all drivers, Blue Badge or not, on the airport's terms: {record.freeAlternative.details}</>}
         </Callout>
       ) : null}
 
