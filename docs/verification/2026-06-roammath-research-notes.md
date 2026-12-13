@@ -731,3 +731,96 @@ montenegro|holafly|Montenegro Unlimited / 30 days (converted)|8116|8225
 **parking:teesside (ParkMath, 60 days).** https://www.teessideinternational.com/teesside-airport-parking/ re-read by curl: still only the drop-off tariff (0-10 min £2.50, 10-60 min £5.00, £7/hour thereafter) and the "2 hours free with £5 spend" offer. Value kept, not re-stamped.
 
 `hashes.json`: fresh watchdog-normaliser hashes (`contentFingerprint`) for the 40 Airalo pages. BA and Emirates stay `pendingSince`.
+
+## 2026-12-13 freshness sweep (RoamMath + standing targets, rolling PR cycle from 2026-12-04)
+
+Weekly scheduled sweep on `freshness/rolling-2026-12-04`, judged on this branch. ParkMath: only `parking:teesside` is past 46 days (67 days today, still unverifiable). This run covered the eSIM re-quote (rule b), the stale and pending baggage records, and the standing targets.
+
+**eSIM (esim.json 1.0.6 -> 1.0.7).** All 40 countries re-quoted with the same bundle definitions; 94/94 bundles read. snapshotDate is 2026-12-13 on every bundle. verifiedAt is 2026-12-13 on 39 records; France stays at 2026-11-29 (still no Airalo bundle, see below).
+- **Airalo:** direct UK-egress `curl` (ipinfo = GB), parsed from `__NUXT_DATA__`, matched on `day` + `is_unlimited`/`data`. 40/40 pages read (21 needed slow sequential retries past Cloudflare "Just a moment" challenges; all retried pages served the real payload). Every matched price has `currency.code: "GBP"` and every matched package has `promotions: []`; each changed bundle matched exactly one package (slug below). The payload's translation dictionary contains a "25% off all packages ... Black Friday with code {code}" template string; it is a checkout-code offer, no populated offer/end-date object exists in the payload, and prices moved in both directions (none by 25%), so the listed prices are taken as list prices. Austria 5GB/30d still tracks "Servus Austria" (£6.50 vs £9.00 "Servus Austria+").
+- **Airalo South Africa 5GB/30d: product swap.** The plain data-only `cellsa-30days-5gb` (£10.00) is withdrawn (confirmed on a second fetch). The only 5GB/30-day package is now `cellsa-plus-30days-5gb` "5 GB - 50 Mins - 30 days" at £11.00, recorded as the cheapest Airalo 5GB/30d package. Flagged NEEDS-HUMAN.
+- **Airalo France:** still no 5GB/30-day tier (30-day tiers: 10GB £13.00, 20GB £17.50, 50GB £28.00, Unlimited £44.00; 5GB only as 7d £7.50 / 15d £8.00). No Airalo bundle added; still NEEDS-HUMAN.
+- **Holafly:** `esim.holafly.com/esim-<country>/` (czechia = `esim-czech-republic`, uae = `esim-dubai`), USD read from the server-rendered `pdp-table`. 40/40 read. **Two real USD list-price changes:** Canada Unlimited/30d US$95.90 -> US$96.90; UAE Unlimited/15d US$50.50 -> US$55.90. All other USD prices unchanged.
+- **Saily:** r.jina.ai with `X-Engine: browser` (Greece and Germany needed a second attempt). 15/15 read, 5 GB / 30 days, every USD list price unchanged. South Africa (US$12.99) and Morocco (US$21.99) still show a temporary "Save 20%" price; the dataset keeps the list price.
+- **FX:** 1 USD = **£0.77177** (Frankfurter/ECB reference rate dated 2026-12-11, the latest before this Sunday run; previous £0.77227, -0.06%). Holafly and Saily values re-converted, rounded to the nearest penny.
+- Changes (country|provider|bundle|old pence|new pence|matched package / USD):
+```
+spain|holafly|Spain Unlimited / 30 days (converted)|5136|5132|US$66.5
+france|holafly|France Unlimited / 30 days (converted)|5707|5703|US$73.9
+france|saily|France 5GB / 30 days (converted)|849|848|US$10.99
+italy|airalo|Italy Unlimited / 5 days|1350|1200|mamma-mia-in-5days-UNL (Mamma Mia)
+italy|holafly|Italy Unlimited / 30 days (converted)|4981|4978|US$64.5
+portugal|airalo|Portugal Unlimited / 5 days|1500|1550|fofo-mobil-in-5days-unlimited (Fofo Mobil)
+portugal|holafly|Portugal Unlimited / 30 days (converted)|5707|5703|US$73.9
+greece|airalo|Greece 5GB / 15 days|950|800|meraki-mobile-in-15days-5gb (Meraki Mobile)
+greece|holafly|Greece Unlimited / 30 days (converted)|5908|5904|US$76.5
+germany|airalo|Germany 5GB / 15 days|850|800|hallo-mobil-15days-5gb (Hallo! Mobil)
+germany|holafly|Germany Unlimited / 30 days (converted)|5908|5904|US$76.5
+germany|saily|Germany 5GB / 30 days (converted)|849|848|US$10.99
+ireland|airalo|Ireland Unlimited / 5 days|1500|1550|failte-in-5days-unlimited (Fáilte)
+ireland|holafly|Ireland Unlimited / 30 days (converted)|5707|5703|US$73.9
+netherlands|airalo|Netherlands Unlimited / 5 days|1500|1200|he-he-in-5days-unlimited (Hé Hé)
+netherlands|holafly|Netherlands Unlimited / 30 days (converted)|5707|5703|US$73.9
+belgium|holafly|Belgium Unlimited / 30 days (converted)|5707|5703|US$73.9
+austria|holafly|Austria Unlimited / 30 days (converted)|5908|5904|US$76.5
+switzerland|airalo|Switzerland Unlimited / 5 days|1450|1200|pilatus-mobile-in-5days-unlimited (Pilatus Mobile)
+switzerland|holafly|Switzerland Unlimited / 30 days (converted)|5908|5904|US$76.5
+poland|holafly|Poland Unlimited / 30 days (converted)|5707|5703|US$73.9
+croatia|holafly|Croatia Unlimited / 30 days (converted)|5908|5904|US$76.5
+cyprus|holafly|Cyprus Unlimited / 30 days (converted)|5707|5703|US$73.9
+malta|holafly|Malta Unlimited / 30 days (converted)|5908|5904|US$76.5
+turkey|airalo|Turkey Unlimited / 5 days|1500|1200|merhaba-5days-unlimited-x (Merhaba)
+turkey|holafly|Turkey Unlimited / 30 days (converted)|5707|5703|US$73.9
+usa|airalo|United States Unlimited / 5 days|1500|1450|change-in-5days-UNL (Change)
+usa|holafly|United States Unlimited / 30 days (converted)|5707|5703|US$73.9
+canada|holafly|Canada Unlimited / 30 days (converted)|7406|7478|US$96.9
+mexico|airalo|Mexico Unlimited / 5 days|1400|1350|chidon-fon-in-5days-unlimited (Chido)
+mexico|holafly|Mexico Unlimited / 30 days (converted)|5136|5132|US$66.5
+australia|airalo|Australia Unlimited / 5 days|1500|1200|yes-go-in-5days-unlimited (Yes! Go!)
+australia|holafly|Australia Unlimited / 30 days (converted)|5908|5904|US$76.5
+new-zealand|holafly|New Zealand Unlimited / 30 days (converted)|5908|5904|US$76.5
+uae|airalo|United Arab Emirates Unlimited / 5 days|1500|1550|burj-mobile-5days-unlimited (Burj Mobile)
+uae|holafly|United Arab Emirates Unlimited / 15 days (converted)|3900|4314|US$55.9
+uae|saily|United Arab Emirates 5GB / 30 days (converted)|926|925|US$11.99
+thailand|holafly|Thailand Unlimited / 30 days (converted)|5707|5703|US$73.9
+japan|holafly|Japan Unlimited / 30 days (converted)|5707|5703|US$73.9
+japan|saily|Japan 5GB / 30 days (converted)|849|848|US$10.99
+china|airalo|China Unlimited / 5 days|1500|1350|chinacom-5days-unlimited (Chinacom)
+china|holafly|China Unlimited / 30 days (converted)|5908|5904|US$76.5
+china|saily|China 5GB / 30 days (converted)|1235|1234|US$15.99
+india|airalo|India Unlimited / 5 days|2500|1750|indicomm-in-5days-unlimited (Indicomm)
+india|holafly|India Unlimited / 30 days (converted)|8642|8636|US$111.9
+south-africa|airalo|South Africa 5GB / 30 days|1000|1100|cellsa-plus-30days-5gb (CellSA)
+south-africa|holafly|South Africa Unlimited / 30 days (converted)|8642|8636|US$111.9
+egypt|airalo|Egypt Unlimited / 5 days|2250|2300|giza-mobile-5days-unlimited (Giza Mobile)
+egypt|holafly|Egypt Unlimited / 30 days (converted)|7406|7401|US$95.9
+morocco|airalo|Morocco Unlimited / 5 days|1850|1450|morocco-5days-unlimited (Morocco Unlimited)
+morocco|holafly|Morocco Unlimited / 30 days (converted)|6711|6707|US$86.9
+morocco|saily|Morocco 5GB / 30 days (converted)|1698|1697|US$21.99
+tunisia|holafly|Tunisia Unlimited / 30 days (converted)|8796|8790|US$113.9
+tunisia|saily|Tunisia 5GB / 30 days (converted)|926|925|US$11.99
+norway|holafly|Norway Unlimited / 30 days (converted)|5707|5703|US$73.9
+iceland|holafly|Iceland Unlimited / 30 days (converted)|5908|5904|US$76.5
+iceland|saily|Iceland 5GB / 30 days (converted)|926|925|US$11.99
+sweden|holafly|Sweden Unlimited / 30 days (converted)|5707|5703|US$73.9
+denmark|holafly|Denmark Unlimited / 30 days (converted)|5707|5703|US$73.9
+czechia|holafly|Czech Republic Unlimited / 30 days (converted)|5908|5904|US$76.5
+hungary|holafly|Hungary Unlimited / 30 days (converted)|5908|5904|US$76.5
+romania|holafly|Romania Unlimited / 30 days (converted)|5908|5904|US$76.5
+bulgaria|holafly|Bulgaria Unlimited / 30 days (converted)|5908|5904|US$76.5
+albania|holafly|Albania Unlimited / 30 days (converted)|9723|9717|US$125.9
+montenegro|holafly|Montenegro Unlimited / 30 days (converted)|8225|8219|US$106.5
+```
+
+**Baggage (baggage.json untouched).**
+- **easyJet: not re-stamped.** jina browser read of the fees page: large cabin bag and hold bag still "Fees vary with demand, route, flight date and time of booking"; the stored "from £5.99 / £6.99" floors remain unpublished (structure decision open since 11-22).
+- **British Airways:** not re-read this run (calculator-driven page, the £65 overweight fee has not been on a static page for four sweeps). Stays `pendingSince`.
+- **Not retried (still waiting on Mike's 11-22 structure decisions):** Vueling, Norwegian, Lufthansa, Emirates (Emirates stays `pendingSince`).
+
+**Standing targets (read-only; re-stamped 2026-11-20, still inside 46 days, so not re-stamped).**
+- London City drop-off (jina, browser engine): "0 - 5 minutes | £8.00", "£1 per minute thereafter", "Maximum stay 10 minutes". Matches.
+- Newcastle Long Stay (jina): £50.00 / £80.00 / £120.00 / £160.00 up to 24h / 2 / 3 / 4 days, then £40.00 per day. Matches.
+
+**parking:teesside (ParkMath, 67 days).** https://www.teessideinternational.com/teesside-airport-parking/ re-read by curl: still only the drop-off tariff (0-10 min £2.50, 10-60 min £5.00, £7/hour thereafter) and the "2 hours free with £5 spend" offer. Value kept, not re-stamped.
+
+`hashes.json`: fresh watchdog-normaliser hashes (`contentFingerprint`) for the 40 Airalo pages. BA and Emirates stay `pendingSince`.
