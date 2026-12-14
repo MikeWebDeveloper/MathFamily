@@ -25,7 +25,9 @@ import { GET as dropOffCsv } from "../app/data/drop-off-charges.csv/route";
 // Neither publishes a maximum stay, and the £50 is a charge paid on exit, not a penalty. Until now
 // ParkMath stored a 30-minute maximum and a £50 "penalty for overstaying".
 // Prestwick's 1,440 minutes was the end of its price table (12–24 hours £33), not a published maximum;
-// the only "maximum stay" on its parking page belongs to the minibus and coach area.
+// the only "maximum stay" on its parking page belongs to the minibus and coach area. Southampton's page
+// says the £7 is "for stays of 20 minutes or less" and recommends Short Stay for longer, but publishes no
+// maximum stay, so ParkMath no longer states one.
 const records = loadDropOffDataset().records;
 const airports = loadAirports();
 const rec = (slug: string) => records.find((r) => r.airportSlug === slug)! as DropOffRecord;
@@ -89,19 +91,31 @@ describe.each(["glasgow", "aberdeen"])("%s: £50 after 30 minutes is a charge, n
   });
 });
 
-it("Aberdeen: payment is taken on exit, so there's no deadline to miss", () => {
-  // Glasgow's record has no payment wording yet, so its answer stays the generic one.
-  expect(dropOffNonPaymentAnswer(rec("aberdeen"), nameOf("aberdeen"))).toMatch(/^You pay as you leave the drop-off zone/);
+it("Aberdeen's page still says payment is taken on exit", () => {
+  // The "What happens if you don't pay" FAQ only renders with a penalty or penalty notes, so with the
+  // £50 no longer a penalty it drops out for Glasgow and Aberdeen. The how-to-pay section still says it.
+  expect(dropOffHowToPay(rec("aberdeen"), nameOf("aberdeen"))!.points[0]).toBe("You pay as you leave the drop-off zone, not afterwards.");
+  expect(buildDropOffFaqs(rec("aberdeen"), nameOf("aberdeen")).some((f) => /penalty/i.test(f.answer))).toBe(false);
 });
 
-describe("Prestwick: no published maximum stay", () => {
-  const r = rec("prestwick");
-  it("stores none, and no page text mentions 1,440 minutes or a limit", () => {
-    expect(r.maxStayMinutes).toBeNull();
+describe("Prestwick and Southampton: no published maximum stay", () => {
+  it("Prestwick stores none, and no page text mentions 1,440 minutes or a limit", () => {
+    expect(rec("prestwick").maxStayMinutes).toBeNull();
     const text = allText("prestwick");
     expect(text).not.toMatch(/1440|1,440/);
-    expect(text).not.toMatch(/minute limit|max(imum)? stay/i);
+    expect(text).not.toMatch(/minute limit|max(imum)? stay is|maximum stay \d/i);
     expect(text).toMatch(/keep the stop within the 60 minutes the £4\.50 covers/);
+  });
+
+  it("Southampton stores none, and no page calls 20 minutes a limit or maximum", () => {
+    const r = rec("southampton");
+    expect(r.maxStayMinutes).toBeNull();
+    const text = allText("southampton");
+    expect(text).not.toMatch(/minute limit|also the maximum stay|20-minute max/i);
+    expect(text).toMatch(/keep the stop within the 20 minutes the £7 covers/);
+    // Calculator unchanged: £7 to 20 minutes, beyond the published tariff after that.
+    expect(quoteDropOff(r, 20, NOW).costPence).toBe(700);
+    expect(quoteDropOff(r, 21, NOW).costPence).toBeNull();
   });
 });
 
@@ -134,10 +148,10 @@ describe("knock-on checks", () => {
 
   it("airports that publish a maximum stay keep it", () => {
     const kept = Object.fromEntries(
-      ["gatwick", "manchester", "stansted", "luton", "bristol", "london-city", "east-midlands", "southampton", "southend"].map((s) => [s, rec(s).maxStayMinutes])
+      ["gatwick", "manchester", "stansted", "luton", "bristol", "london-city", "east-midlands", "southend"].map((s) => [s, rec(s).maxStayMinutes])
     );
     expect(kept).toEqual({
-      gatwick: 30, manchester: 30, stansted: 30, luton: 30, bristol: 120, "london-city": 10, "east-midlands": 30, southampton: 20, southend: 10
+      gatwick: 30, manchester: 30, stansted: 30, luton: 30, bristol: 120, "london-city": 10, "east-midlands": 30, southend: 10
     });
   });
 });
