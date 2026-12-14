@@ -69,6 +69,37 @@ export function pickUpAnswer(record: DropOffRecord, airportName: string): string
   return `${asSentence(p.summary)} ${asSentence(p.where)}${p.notes ? ` ${asSentence(p.notes)}` : ""}${altLine} Verified ${p.verifiedAt} against the official ${airportName} page.`;
 }
 
+/**
+ * The pick-up answer for an airport whose pick-up arrangements haven't been verified: no price, no
+ * zone and no assumption that collecting works like dropping off, only a pointer to the airport's
+ * own official page (`sourceUrl`, the page the rest of the record is read from).
+ */
+export function pickUpUnverifiedAnswer(record: DropOffRecord, airportName: string): { text: string; url: string } {
+  return {
+    text: `ParkMath hasn't verified where to pick up at ${airportName} or what it costs. Collecting can use a different area, price and time limit from dropping off, so don't assume the drop-off zone or its charge applies: check the official ${airportName} page before you go.`,
+    url: record.sourceUrl
+  };
+}
+
+/**
+ * What the headline drop-off fee buys: "per entry" for a flat per-entry tariff (Heathrow's £7 is
+ * charged each time a vehicle enters a drop-off zone, so "for up to 1 min" misstates it), otherwise
+ * "for up to N min". Null when the record is free or has no band.
+ */
+export function dropOffAllowanceNote(record: DropOffRecord): string | null {
+  const first = record.bands[0];
+  if (record.isFree || !first) return null;
+  return isPerEntryTariff(record) ? "per entry" : `for up to ${first.upToMinutes} min`;
+}
+
+/** Lead sentence of the "How does <airport> compare …?" passage on the drop-off page. */
+export function dropOffComparisonLead(record: DropOffRecord, sn: string): string {
+  if (record.isFree) return `${sn} Airport lets you drop off free.`;
+  const fee = formatPence(record.bands[0]?.totalPence ?? 0);
+  if (isPerEntryTariff(record)) return `${sn} Airport charges ${fee} each time a vehicle enters the drop-off zone.`;
+  return `${sn} Airport charges ${fee} to drop off, for up to ${record.bands[0]?.upToMinutes ?? 0} minutes.`;
+}
+
 export function buildDropOffFaqs(record: DropOffRecord, airportName: string): { question: string; answer: string }[] {
   const search = searchName(airportName);
   // Number-first headline used by the conversational/AEO Q (matches "how much does it cost to drop
@@ -145,11 +176,13 @@ export function buildDropOffFaqs(record: DropOffRecord, airportName: string): { 
   // drop-off" for EVERY charging airport and offered the free drop-off alternative for pick-up, which
   // sent Manchester drivers to the Drop Off Zone (£100 charge for collecting there) and to the
   // drop-off-only JetParks 1. The answer is now built only from the record's separately verified
-  // `pickUp` block; with no verified pick-up data the question is left out rather than guessed.
-  const pickUp = pickUpAnswer(record, airportName);
-  if (pickUp) {
-    faqs.push({ question: `How much is pick-up at ${search} Airport?`, answer: pickUp });
-  }
+  // `pickUp` block. With no verified pick-up data it points to the airport's official page instead
+  // of guessing (no price, no zone, no "same as drop-off").
+  const unverified = pickUpUnverifiedAnswer(record, airportName);
+  faqs.push({
+    question: `How much is pick-up at ${search} Airport?`,
+    answer: pickUpAnswer(record, airportName) ?? `${unverified.text} Official page: ${unverified.url}`
+  });
 
   if (record.freeAlternative) {
     const alt = record.freeAlternative;

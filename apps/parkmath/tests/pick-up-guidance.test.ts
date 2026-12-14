@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { loadAirports, loadDropOffDataset, type DropOffRecord } from "@mathfamily/data";
 import { quoteDropOff } from "@mathfamily/engine";
 import { faqPageLd } from "@mathfamily/geo";
-import { buildDropOffFaqs, pickUpAnswer } from "../lib/content";
+import { buildDropOffFaqs, dropOffAllowanceNote, dropOffComparisonLead, pickUpAnswer } from "../lib/content";
 import { buildAvoidFaqs } from "../lib/avoid-content";
 import { blueBadgeLeadFacts, blueBadgeStatusLabel, buildBlueBadgeFaqs } from "../lib/blue-badge-content";
 import { buildOptionsFaqs } from "../lib/options-content";
@@ -46,9 +46,14 @@ const pickUp = {
 };
 
 describe("pick-up FAQ template", () => {
-  it("is left out when the airport has no verified pick-up data (never assumes the drop-off zone)", () => {
+  it("links to the official page when the airport has no verified pick-up data (no price, no zone guessed)", () => {
     const faqs = buildDropOffFaqs(base, "X");
-    expect(pickUpQ(faqs)).toBeUndefined();
+    const answer = pickUpQ(faqs)!.answer;
+    expect(answer).toContain("ParkMath hasn't verified where to pick up at X");
+    expect(answer).toContain("don't assume the drop-off zone or its charge applies");
+    expect(answer).toContain("Official page: https://example.com/drop-off");
+    expect(answer).not.toContain("£9");
+    expect(answer).not.toContain("Long Stay");
     expect(faqs.some((f) => /same forecourt|for free pick-up/i.test(f.answer))).toBe(false);
   });
   it("answers from the pick-up block, never the drop-off tariff", () => {
@@ -136,7 +141,6 @@ describe("site-wide audit fixes (Dec 2026, checked against each airport's offici
       expect(pickFor(slug), slug).not.toContain(r.feeSummary);
     }
     expect(pickFor("heathrow")).toMatch(/not allowed in the terminal forecourt drop-off areas/);
-    expect(pickFor("stansted")).toMatch(/Express Set Down is for drop-off only/);
     expect(pickFor("east-midlands")).toMatch(/Rapid Drop Off is for drop-off only/);
     expect(pickFor("birmingham")).toMatch(/Premium Set Down is only for dropping off/);
     expect(pickFor("cardiff")).toContain("£6.00 for 10–20 minutes");
@@ -182,6 +186,63 @@ describe("site-wide audit fixes (Dec 2026, checked against each airport's offici
   });
 });
 
+describe("Dec 2026 addendum: Heathrow, Gatwick, Stansted pick-up and Bristol's shared car park", () => {
+  const rec = (slug: string) => records.find((r) => r.airportSlug === slug)!;
+  const faqsFor = (slug: string) => buildDropOffFaqs(rec(slug), nameOf(slug));
+  const pickFor = (slug: string) => pickUpQ(faqsFor(slug))!.answer;
+
+  it("Heathrow, Gatwick and Stansted never say pick-up uses the drop-off forecourt or its charge", () => {
+    for (const slug of ["heathrow", "gatwick", "stansted"]) {
+      const answer = pickFor(slug);
+      expect(answer, slug).not.toMatch(/same forecourt|same charge applies|for free pick-up/i);
+      expect(answer, slug).not.toContain(rec(slug).feeSummary);
+      // The visible FAQ and the FAQPage JSON-LD carry the same separately verified answer.
+      expect(JSON.stringify(faqPageLd(faqsFor(slug))), slug).toContain(JSON.stringify(answer).slice(1, -1));
+    }
+  });
+  it("Heathrow: no forecourt pick-ups; Terminal Parking, T4 Priority Pick-Up and T4 Zone A priced separately", () => {
+    const a = pickFor("heathrow");
+    expect(a).toMatch(/not allowed in the terminal forecourt drop-off areas/);
+    expect(a).toContain("£8.50 for up to 29 minutes in the Terminal Parking car park");
+    expect(a).toContain("£7 for up to 10 minutes in the Terminal 4 Priority Pick-Up Area");
+    expect(a).toContain("Zone A of the Park & Ride car park, which is free for up to 2 hours");
+  });
+  it("Heathrow's £7 drop-off charge is per entry, never 'for up to 1 minute'", () => {
+    const h = rec("heathrow");
+    expect(dropOffAllowanceNote(h)).toBe("per entry");
+    expect(dropOffComparisonLead(h, "Heathrow")).toBe("Heathrow Airport charges £7 each time a vehicle enters the drop-off zone.");
+    expect(dropOffComparisonLead(h, "Heathrow")).not.toMatch(/1 minute/);
+    expect(dropOffAllowanceNote(rec("gatwick"))).toBe("for up to 10 min");
+    expect(dropOffComparisonLead(rec("gatwick"), "Gatwick")).toBe("Gatwick Airport charges £10 to drop off, for up to 10 minutes.");
+  });
+  it("Gatwick: Short Stay or Express Pick-Up bays at the Short Stay table price, or Long Stay free for 2 hours", () => {
+    const a = pickFor("gatwick");
+    expect(a).toContain("Short Stay roll-up rates");
+    expect(a).toContain("Express Pick-Up");
+    expect(a).toContain("£10 for up to 30 minutes, £14 for 31–60 minutes and £18 for 1–2 hours");
+    expect(a).not.toContain("£8");
+    expect(a).not.toContain("£1 per additional minute");
+    expect(a).toContain("Long Stay car park can also be used to pick up: free for 120 minutes");
+  });
+  it("Stansted: recommends Green/Blue Short Stay or Mid Stay (60 minutes free); no Express Set Down advice either way", () => {
+    const a = pickFor("stansted");
+    expect(a).toContain("Green and Blue Short Stay car parks");
+    expect(a).toContain("£13 for up to 30 minutes");
+    expect(a).toContain("can also be used to pick up: free for 60 minutes");
+    expect(a).toContain("doesn't recommend the Express Set Down for collecting");
+    expect(a).not.toMatch(/Express Set Down is for drop-off only|don't collect there|can(?:no|')t (?:collect|pick up)/i);
+    expect(a).not.toContain("£10 for up to 15 minutes");
+  });
+  it("Bristol (regression): a genuinely shared Drop Off & Pick Up car park is still described as shared", () => {
+    const b = rec("bristol");
+    expect(b.pickUp!.sameZoneAsDropOff).toBe(true);
+    const a = pickFor("bristol");
+    expect(a).toContain("same Drop Off & Pick Up car park at the same tariff");
+    expect(a).toContain("£8.50 for up to 10 minutes");
+    expect(a).not.toMatch(/same forecourt/);
+  });
+});
+
 describe("site-wide invariants (every airport in the dataset)", () => {
   for (const r of records) {
     const name = nameOf(r.airportSlug);
@@ -195,7 +256,12 @@ describe("site-wide invariants (every airport in the dataset)", () => {
         expect(f.answer).not.toMatch(/same forecourt as drop-off|for free pick-up/i);
       }
       const pick = pickUpQ(buildDropOffFaqs(r, name));
-      if (!r.pickUp) expect(pick).toBeUndefined();
+      expect(pick).toBeDefined();
+      if (!r.pickUp) {
+        // Unverified: a pointer to the official page, never a price or a zone.
+        expect(pick!.answer).toContain(`Official page: ${r.sourceUrl}`);
+        expect(pick!.answer).not.toMatch(/£\d/);
+      }
       if (pick && r.freeAlternative && r.freeAlternative.pickUpAllowed !== true) {
         expect(pick.answer).not.toMatch(/can also be used to pick up/);
       }

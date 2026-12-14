@@ -37,14 +37,17 @@ describe("buildDropOffFaqs", () => {
   });
   it("omits data-driven optional questions when data is null, but still answers 'how to avoid' honestly", () => {
     // Bare charging record: no deadline / alt / penalty / verified pick-up. Q1 (how much) + Q2
-    // (conversational "how much does it cost") + Blue Badge + an honest "how do I avoid" answer (no
-    // free zone exists → say so). 4 FAQs: with no verified pick-up data there is NO pick-up Q — it
-    // used to assume "pick-up uses the same forecourt", which was wrong at Manchester and others.
+    // (conversational "how much does it cost") + Blue Badge + pick-up + an honest "how do I avoid"
+    // answer (no free zone exists → say so). 5 FAQs: with no verified pick-up data the pick-up Q only
+    // points to the official page — it used to assume "pick-up uses the same forecourt", which was
+    // wrong at Manchester, Heathrow, Gatwick, Stansted and others.
     const sparse: DropOffRecord = { ...record, paymentDeadline: null, freeAlternative: null, penaltyPence: null, penaltyNotes: null, maxStayMinutes: null, bands: [{ upToMinutes: 1, totalPence: 700 }] };
     const faqs = buildDropOffFaqs(sparse, "X");
-    expect(faqs).toHaveLength(4);
+    expect(faqs).toHaveLength(5);
     expect(faqs.some((f) => f.question.startsWith("How much does it cost to drop off at"))).toBe(true);
-    expect(faqs.some((f) => f.question.startsWith("How much is pick-up at"))).toBe(false);
+    const pick = faqs.find((f) => f.question.startsWith("How much is pick-up at"))!;
+    expect(pick.answer).toContain(`Official page: ${sparse.sourceUrl}`);
+    expect(pick.answer).not.toContain("£7");
     expect(faqs.some((f) => /same forecourt/i.test(f.answer))).toBe(false);
     const avoid = faqs.find((f) => f.question.includes("avoid"));
     expect(avoid?.answer).toContain("doesn't publish a free drop-off zone");

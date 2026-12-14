@@ -28,7 +28,7 @@
       "pickUp": {
         "sameZoneAsDropOff": false,
         "summary": "Picking up at Heathrow costs £8.50 for up to 29 minutes in the Terminal Parking car park at Terminals 2, 3 and 5 (£12.50 for 30–44 minutes, £16.00 for 45–59 minutes, then £8.50 for each further hour or part), or £7 for up to 10 minutes in the Terminal 4 Priority Pick-Up Area (£14 for 11–29 minutes, £25 for 30–60 minutes)",
-        "where": "Pick-ups and waiting are not allowed in the terminal forecourt drop-off areas. Use the Terminal Parking car park at your terminal and pay at the machine, or at Terminal 4 the Priority Pick-Up Area right outside the terminal; at Terminal 4, free pick-ups are from Zone A of the Park & Ride car park",
+        "where": "Pick-ups and waiting are not allowed in the terminal forecourt drop-off areas. Use the Terminal Parking car park at your terminal and pay at the machine, or at Terminal 4 the Priority Pick-Up Area right outside the terminal; at Terminal 4, free pick-ups are from Zone A of the Park & Ride car park, which is free for up to 2 hours",
         "notes": "Vehicles must not be left unattended in the Priority Pick-Up Area. In Park & Ride, Blue Badge holders get 2 hours free: press the intercom at the exit and show the badge",
         "sourceUrl": "https://www.heathrow.com/transport-and-directions/heathrow-parking/passenger-pick-up",
         "verifiedAt": "2026-12-12"
@@ -64,8 +64,8 @@
       },
       "pickUp": {
         "sameZoneAsDropOff": false,
-        "summary": "Picking up at Gatwick is charged at the standard Short Stay roll-up rates, whether you park in a Short Stay car park or wait in an Express Pick-Up bay; Gatwick's FAQ gives up to 30 minutes for £8",
-        "where": "Gatwick's pick-up page sends drivers to the Short Stay car parks or the Express Pick-Up bays inside them: North Terminal, Car Park 6, Level 4; South Terminal, Car Park 3, Ground Floor. Stay with your vehicle in the bays, as unattended cars may receive a parking charge notice",
+        "summary": "Picking up at Gatwick is charged at the standard Short Stay roll-up rates, whether you park in a Short Stay car park or wait in an Express Pick-Up bay. Gatwick's roll-up price table lists £10 for up to 30 minutes, £14 for 31–60 minutes and £18 for 1–2 hours",
+        "where": "Gatwick's pick-up page sends drivers to the Short Stay car parks or the Express Pick-Up bays inside them: North Terminal, Car Park 6, Level 4; South Terminal, Car Park 3, Level 0. Stay with your vehicle in the bays, as unattended cars may receive a parking charge notice",
         "notes": "Express Pick-Up bays must not be used for dropping off, and dropping off or picking up outside a designated area can bring a Parking Charge",
         "sourceUrl": "https://www.gatwickairport.com/transport-options/pick-up.html",
         "verifiedAt": "2026-12-12"
@@ -153,7 +153,7 @@
       "pickUp": {
         "sameZoneAsDropOff": false,
         "summary": "Collecting at Stansted costs £13 for up to 30 minutes in the Green or Blue Short Stay car park (£21 up to 1 hour, £25 up to 2 hours, £38 up to 4 hours)",
-        "where": "Express Set Down is for drop-off only, so don't collect there. Follow the signs for 'Short Stay Car Park': you can pick up in the Green and Blue Short Stay car parks only",
+        "where": "For collecting, Stansted's page points drivers to the Green and Blue Short Stay car parks (follow the signs for 'Short Stay Car Park') or the Mid Stay car park. ParkMath doesn't recommend the Express Set Down for collecting: the page heads it 'Drop off only' but its FAQ says it serves pick-ups too, and it has a 30-minute maximum stay",
         "notes": null,
         "sourceUrl": "https://www.stanstedairport.com/getting-to-and-from/pick-up-and-drop-off/",
         "verifiedAt": "2026-12-12"
