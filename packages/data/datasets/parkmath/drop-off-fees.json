@@ -75,14 +75,14 @@
         "sameZoneAsDropOff": false,
         "summary": "Picking up at Gatwick is charged at the standard Short Stay roll-up rates, whether you park in a Short Stay car park or wait in an Express Pick-Up bay. Gatwick's roll-up price table lists £10 for up to 30 minutes, £14 for 31–60 minutes and £18 for 1–2 hours",
         "where": "Gatwick's pick-up page sends drivers to the Short Stay car parks or the Express Pick-Up bays inside them: North Terminal, Car Park 6, Level 4; South Terminal, Car Park 3, Level 0. Stay with your vehicle in the bays, as unattended cars may receive a parking charge notice",
-        "notes": "Express Pick-Up bays must not be used for dropping off, and dropping off or picking up outside a designated area can bring a Parking Charge",
+        "notes": "Express Pick-Up bays must not be used for dropping off",
         "freeOption": {
           "name": "Long Stay car parks",
           "minutesFree": 120,
           "details": "Gatwick's pick-up page offers up to 2 hours free there, with a free shuttle bus to the terminal. After 2 hours, the standard Long Stay roll-up rates apply"
         },
         "sourceUrl": "https://www.gatwickairport.com/transport-options/pick-up.html",
-        "verifiedAt": "2026-12-12"
+        "verifiedAt": "2026-12-14"
       },
       "blueBadgeRegistration": {
         "url": "https://gatwick-app.zatpermit.com/app/login",
@@ -332,6 +332,19 @@
         "minutesFree": 60,
         "details": "Free for up to one hour, with a free shuttle bus to the terminal"
       },
+      "pickUp": {
+        "sameZoneAsDropOff": true,
+        "summary": "Pick-up at Glasgow uses the same Express Pick Up & Drop Off area at the same price: £7 for up to 15 minutes, then £1 a minute, and £50 after 30 minutes",
+        "where": "The area is directly outside the main terminal, in the terminal multi-storey. Glasgow describes it as very congested and suited only to a quick pick-up or drop-off; to meet passengers in the arrivals area, it points drivers to the Terminal Multi Storey car park, a few minutes from the terminal (£15 for 60 minutes)",
+        "notes": "Staying longer than 15 minutes brings a premium charge on exit. Payment is by card only, at the forecourt exit barrier",
+        "freeOption": {
+          "name": "Long Stay car park",
+          "minutesFree": 60,
+          "details": "Glasgow offers it as its free pick-up option: wait there for your passenger, or take the free shuttle bus to meet them at the terminal. The page doesn't say what a longer stay costs"
+        },
+        "sourceUrl": "https://www.glasgowairport.com/to-and-from/pick-up-and-drop-off/",
+        "verifiedAt": "2026-12-14"
+      },
       "priorYearFeePence": 600,
       "sourceUrl": "https://www.glasgowairport.com/to-and-from/pick-up-and-drop-off/",
       "verifiedAt": "2026-11-23",
@@ -429,6 +442,19 @@
         "minutesFree": 15,
         "details": "The Long Stay car park has a 15-minute grace period you can use as a free pick-up and drop-off point; after 15 minutes the normal gate rates apply."
       },
+      "pickUp": {
+        "sameZoneAsDropOff": false,
+        "summary": "To greet arriving passengers, Belfast International points drivers to its Short Stay car park (£5 for up to 10 minutes, £6 up to 20, £7 up to 30, £8 up to an hour) or its Main Car Park (£5 for up to 30 minutes, £7 up to an hour)",
+        "where": "Both car parks are listed on the airport's pick-up and drop-off page, which doesn't say whether the drop-off zone opposite the terminal can be used for collecting",
+        "notes": null,
+        "freeOption": {
+          "name": "Long Stay car park",
+          "minutesFree": 15,
+          "details": "Belfast International says its 15-minute grace period means it can be used as a pick-up and drop-off point. After 15 minutes, normal gate rates apply"
+        },
+        "sourceUrl": "https://www.belfastairport.com/parking/pick-up-and-drop-off",
+        "verifiedAt": "2026-12-14"
+      },
       "priorYearFeePence": null,
       "sourceUrl": "https://www.belfastairport.com/parking/pick-up-and-drop-off",
       "verifiedAt": "2026-11-23"
@@ -469,7 +495,7 @@
       "freeAlternative": {
         "name": "Airport Waiting Zone (Callerton Parkway)",
         "minutesFree": 90,
-        "details": "Free parking for up to 90 minutes at the Airport Waiting Zone at Callerton Parkway (postcode NE13 8DN); a shuttle bus operates between the terminal and the Waiting Zone"
+        "details": "Newcastle's drop-off and pick-up page lists the Airport Waiting Zone at Callerton Parkway (postcode NE13 8DN) as an alternative with up to 90 minutes free parking. The Waiting Zone's own page describes it as a safe area for vehicles to wait before picking passengers up, with up to 90 minutes free parking for taxis, minibuses and public vehicles. A free shuttle bus links it with the terminal daily from 3am until an hour after the last arrival, leaving the Waiting Zone at quarter past and quarter to."
       },
       "pickUp": {
         "sameZoneAsDropOff": true,
@@ -489,7 +515,7 @@
       "sourceUrl": "https://www.newcastleairport.com/car-parking/picking-up-dropping-off/",
       "verifiedAt": "2026-11-23",
       "seoTitle": "Newcastle airport drop-off charges — £6 fee 2026",
-      "seoDescription": "Newcastle Airport drop-off: £6 for up to 10 minutes, paid on exit by ANPR. Free 90-minute Waiting Zone with a free 24/7 shuttle bus.",
+      "seoDescription": "Newcastle Airport drop-off: £6 for up to 10 minutes, paid on exit by ANPR. Free 90-minute Waiting Zone at Callerton Parkway with a free shuttle bus.",
       "blueBadgeSeoTitle": "Newcastle Blue Badge drop-off — free 90-min zone",
       "blueBadgeSeoDescription": "Newcastle Airport publishes no Blue Badge drop-off concession, but the Waiting Zone at Callerton Parkway is free for 90 minutes, with a free shuttle."
     },

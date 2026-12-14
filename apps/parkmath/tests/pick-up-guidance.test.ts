@@ -321,3 +321,46 @@ describe("14 Dec 2026: free pick-up options restored from each airport's own pic
     expect(a).not.toMatch(/Park & Ride car parks, free for (up to )?(2 hours|120 minutes)/);
   });
 });
+
+describe("14 Dec 2026 follow-ups: Glasgow and Belfast International pick-up, Newcastle and Gatwick wording", () => {
+  const rec = (slug: string) => records.find((r) => r.airportSlug === slug)!;
+  const faqsFor = (slug: string) => buildDropOffFaqs(rec(slug), nameOf(slug));
+  const pickFor = (slug: string) => pickUpQ(faqsFor(slug))!.answer;
+
+  it("Glasgow's pick-up uses the same Express area and tariff, with the free Long Stay hour", () => {
+    expect(rec("glasgow").pickUp!.sameZoneAsDropOff).toBe(true);
+    const a = pickFor("glasgow");
+    expect(a).toMatch(/^Pick-up at Glasgow uses the same Express Pick Up & Drop Off area at the same price: £7 for up to 15 minutes/);
+    expect(a).toContain("Free option: the Long Stay car park, free for the first 60 minutes.");
+    expect(a).toMatch(/free shuttle bus to meet them at the terminal/);
+    expect(JSON.stringify(faqPageLd(faqsFor("glasgow")))).toContain(JSON.stringify(a).slice(1, -1));
+  });
+
+  it("Belfast International sends greeters to its car parks and never says the drop-off zone serves pick-up", () => {
+    const r = rec("belfast-international");
+    expect(r.pickUp!.sameZoneAsDropOff).toBe(false);
+    const a = pickFor("belfast-international");
+    expect(a).not.toContain(r.feeSummary);
+    expect(a).toMatch(/doesn't say whether the drop-off zone opposite the terminal can be used for collecting/);
+    expect(a).toMatch(/free for the first 15 minutes\. .*After 15 minutes, normal gate rates apply/);
+  });
+
+  it("Edinburgh's pick-up stays unverified and points to the official page", () => {
+    expect(rec("edinburgh").pickUp).toBeUndefined();
+    expect(pickFor("edinburgh")).toMatch(/^ParkMath hasn't verified where to pick up at Edinburgh/);
+  });
+
+  it("Newcastle's drop-off Waiting Zone carries the airport's own description and no 24/7 claim", () => {
+    const r = rec("newcastle");
+    expect(r.freeAlternative!.details).toContain("a safe area for vehicles to wait before picking passengers up");
+    expect(r.freeAlternative!.details).toContain("for taxis, minibuses and public vehicles");
+    expect(`${r.freeAlternative!.details} ${r.seoDescription ?? ""} ${r.blueBadgeSeoDescription ?? ""}`).not.toMatch(/24\/7|every 30 minutes/);
+  });
+
+  it("Gatwick's pick-up text keeps only what its pages state (no unconfirmed 'outside a designated area' charge)", () => {
+    const a = pickFor("gatwick");
+    expect(a).not.toMatch(/outside a designated area/);
+    expect(a).toContain("Express Pick-Up bays must not be used for dropping off.");
+    expect(a).toContain("£18 for 1–2 hours");
+  });
+});
