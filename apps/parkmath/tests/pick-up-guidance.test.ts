@@ -279,3 +279,45 @@ describe("site-wide invariants (every airport in the dataset)", () => {
     }
   });
 });
+
+describe("14 Dec 2026: free pick-up options restored from each airport's own pick-up guidance", () => {
+  const rec = (slug: string) => records.find((r) => r.airportSlug === slug)!;
+  const faqsFor = (slug: string) => buildDropOffFaqs(rec(slug), nameOf(slug));
+  const pickFor = (slug: string) => pickUpQ(faqsFor(slug))!.answer;
+
+  // Each row: the free minutes the airport publishes for picking up, and the condition that must
+  // travel with the offer (read from the airport's page on 14 Dec 2026).
+  const cases: [slug: string, minutes: number, condition: RegExp][] = [
+    ["aberdeen", 60, /free shuttle bus to meet them at the terminal/],
+    ["belfast-city", 10, /reinsert it at the exit barrier within 10 minutes.*£7 for up to one hour.*at least £8/],
+    ["exeter", 30, /£2 for up to an hour/],
+    ["gatwick", 120, /free shuttle bus to the terminal\. After 2 hours, the standard Long Stay roll-up rates apply/],
+    ["heathrow", 29, /every terminal.*30 minutes to 1 hour 59 minutes costs £10/],
+    ["inverness", 15, /can't return within one hour/],
+    ["leeds-bradford", 60, /exit and re-enter within the hour/],
+    ["liverpool", 20, /two hours: coming back in within that time is charged at least £9/],
+    ["newcastle", 90, /wait before picking passengers up.*taxis, minibuses and public vehicles/]
+  ];
+
+  it.each(cases)("%s offers its free pick-up option with its conditions", (slug, minutes, condition) => {
+    const free = rec(slug).pickUp!.freeOption!;
+    expect(free.minutesFree).toBe(minutes);
+    const answer = pickFor(slug);
+    expect(answer).toContain(`free for the first ${minutes} minutes`);
+    expect(answer).toMatch(condition);
+    // The visible section and the FAQPage JSON-LD carry the same answer.
+    expect(JSON.stringify(faqPageLd(faqsFor(slug)))).toContain(JSON.stringify(answer).slice(1, -1));
+  });
+
+  it("free options stated on a separate page link that page (Liverpool's Drop-off 2, Newcastle's Waiting Zone)", () => {
+    expect(rec("liverpool").pickUp!.freeOption!.sourceUrl).toBe("https://www.liverpoolairport.com/parking/drop-off-2");
+    expect(rec("newcastle").pickUp!.freeOption!.sourceUrl).toBe("https://www.newcastleairport.com/car-parking/airport-waiting-zone");
+  });
+
+  it("Heathrow's two free facilities stay apart: Park & Ride 29 minutes everywhere, Zone A 2 hours at Terminal 4 only", () => {
+    const a = pickFor("heathrow");
+    expect(a).toMatch(/at Terminal 4, free pick-ups are from Zone A of the Park & Ride car park, which is free for up to 2 hours/);
+    expect(a).toContain("Free option: the Park & Ride car parks, free for the first 29 minutes.");
+    expect(a).not.toMatch(/Park & Ride car parks, free for (up to )?(2 hours|120 minutes)/);
+  });
+});
