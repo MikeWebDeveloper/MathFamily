@@ -28,6 +28,16 @@ export const DropOffRecordSchema = z
     maxStayMinutes: z.number().int().positive().nullable(),
     perMinuteAfterPence: z.number().int().positive().nullable(),
     maxChargePence: z.number().int().positive().nullable(),
+    // A flat total the airport publishes for any stay past `afterMinutes`, paid like the rest of the
+    // tariff: Glasgow "After 30 mins £50.00", Aberdeen "Flat charge after 30 mins £50.00" (Dec 2026).
+    // It is a price, not a penalty, and implies no maximum stay. Until Dec 2026 both were stored as a
+    // 30-minute maximum stay with a £50 "penalty for overstaying".
+    flatChargeAfter: z
+      .strictObject({
+        afterMinutes: z.number().int().positive(),
+        totalPence: z.number().int().positive()
+      })
+      .optional(),
     penaltyPence: z.number().int().positive().nullable(),
     // What makes the airport issue `penaltyPence`, read from its own page: not paying by the deadline,
     // staying past the maximum stay, or stopping on red routes outside the paid area. Required with a

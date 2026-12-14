@@ -31,14 +31,19 @@ export function dropOffTimeLimitNote(record: DropOffRecord): string | null {
   if (!first) return null;
   const maxStay = record.maxStayMinutes !== null ? ` (max stay ${record.maxStayMinutes} minutes)` : "";
   const overage = record.perMinuteAfterPence !== null ? `${formatPence(record.perMinuteAfterPence)} per minute` : null;
+  // Glasgow and Aberdeen: "£50 after 30 minutes" is the price past that point, not a maximum or a penalty.
+  const flat = record.flatChargeAfter
+    ? `${formatPence(record.flatChargeAfter.totalPence)} after ${record.flatChargeAfter.afterMinutes} minutes`
+    : null;
   if (record.bands.length >= 2) {
     const next = record.bands[1]!;
-    return `The headline ${formatPence(first.totalPence)} covers up to ${first.upToMinutes} minutes; stay longer and it steps up to ${formatPence(next.totalPence)}${maxStay}.${overage ? ` After the last band it's ${overage}.` : ""}`;
+    const tail = overage ? ` After the last band it's ${overage}${flat ? `, and ${flat}` : ""}.` : flat ? ` It's ${flat}.` : "";
+    return `The headline ${formatPence(first.totalPence)} covers up to ${first.upToMinutes} minutes; stay longer and it steps up to ${formatPence(next.totalPence)}${maxStay}.${tail}`;
   }
   // A published per-minute overage means the single band is NOT the whole story (East Midlands:
   // £8 for 10 min, then £1/min, max stay 30) — never claim a 2-minute stop costs the full allowance.
   if (overage) {
-    return `The headline ${formatPence(first.totalPence)} covers up to ${first.upToMinutes} minutes; after that it's ${overage}${maxStay}.`;
+    return `The headline ${formatPence(first.totalPence)} covers up to ${first.upToMinutes} minutes; after that it's ${overage}${flat ? `, and ${flat}` : ""}${maxStay}.`;
   }
   // The first band is a price, not a time limit (Dec 2026): only call it the whole allowance when the
   // airport's maximum stay is the same length. Prestwick's £4.50 covers 60 minutes of a 24-hour
@@ -232,7 +237,14 @@ export function buildDropOffFaqs(record: DropOffRecord, airportName: string): { 
     // Covers the "how to avoid the <airport> drop-off charge" query the title targets (e.g. Southend).
     faqs.push({
       question: `How do I avoid the ${search} drop-off fee?`,
-      answer: `${airportName} doesn't publish a free drop-off zone, so there's no way to use the forecourt without paying ${formatPence(record.bands[0]?.totalPence ?? 0)}. The honest options are to keep the stop under the ${record.maxStayMinutes ?? record.bands[0]?.upToMinutes ?? "allowed"}-minute limit, pre-book parking if you're staying longer than a quick drop-off, or use public transport to the terminal. Don't stop on the surrounding red routes${record.penaltyPence !== null && record.penaltyTriggers?.includes("red-route") ? ` — that risks a ${formatPence(record.penaltyPence)} penalty` : ""}.`
+      answer: `${airportName} doesn't publish a free drop-off zone, so there's no way to use the forecourt without paying ${formatPence(record.bands[0]?.totalPence ?? 0)}. The honest options are to ${
+        record.maxStayMinutes !== null
+          ? `keep the stop under the ${record.maxStayMinutes}-minute limit`
+          : record.bands[0]
+            ? // No published maximum (Prestwick, Dec 2026): the first band is what the fee buys, not a limit.
+              `keep the stop within the ${record.bands[0].upToMinutes} minutes the ${formatPence(record.bands[0].totalPence)} covers`
+            : "keep the stop short"
+      }, pre-book parking if you're staying longer than a quick drop-off, or use public transport to the terminal. Don't stop on the surrounding red routes${record.penaltyPence !== null && record.penaltyTriggers?.includes("red-route") ? ` — that risks a ${formatPence(record.penaltyPence)} penalty` : ""}.`
     });
   }
   return faqs;
@@ -377,7 +389,7 @@ export function dearestDropOff(
  * price and gave no source for "now". Null when there's no step up. Pure.
  */
 export function dropOffStepUpNote(
-  record: Pick<DropOffRecord, "isFree" | "bands" | "maxChargePence" | "maxStayMinutes">,
+  record: Pick<DropOffRecord, "isFree" | "bands" | "maxChargePence" | "maxStayMinutes" | "flatChargeAfter">,
   airportName: string
 ): { lead: string; detail: string } | null {
   const first = record.bands[0];
@@ -395,23 +407,24 @@ export function dropOffStepUpNote(
  * the price-index headline buried by only reading `bands[0]`. This is the single most expensive
  * amount the airport ITSELF publishes for staying as long as the drop-off forecourt allows:
  *   - free airports → 0 (the forecourt is free however long you're allowed);
- *   - otherwise the GREATER of the explicit `maxChargePence` cap (e.g. Gatwick £30) and the
+ *   - otherwise the GREATEST of the explicit `maxChargePence` cap (e.g. Gatwick £30), the
  *     dearest published band (the LAST band's `totalPence` — Stansted £28, Manchester £25,
- *     Bristol £60);
+ *     Bristol £60) and a published flat charge past a threshold (Glasgow, Aberdeen: £50 after 30 min);
  *   - single-band airports → the headline fee itself (Heathrow £7, Southend £8): the headline IS
  *     the worst case, so the column never overstates.
  * NEVER extrapolates from `perMinuteAfterPence` (that would fabricate an unpublished figure). Every
  * value returned traces to a literal published number in the record. Pure + unit-tested.
  */
 export function dropOffWorstCasePence(
-  record: Pick<DropOffRecord, "isFree" | "bands" | "maxChargePence">
+  record: Pick<DropOffRecord, "isFree" | "bands" | "maxChargePence" | "flatChargeAfter">
 ): number | null {
   if (record.isFree) return 0;
   const lastBand = record.bands[record.bands.length - 1];
   const bandMax = lastBand?.totalPence ?? null;
   const cap = record.maxChargePence ?? null;
-  if (bandMax === null && cap === null) return null;
-  return Math.max(bandMax ?? 0, cap ?? 0);
+  const flat = record.flatChargeAfter?.totalPence ?? null;
+  if (bandMax === null && cap === null && flat === null) return null;
+  return Math.max(bandMax ?? 0, cap ?? 0, flat ?? 0);
 }
 
 /** The airport with the dearest HONEST worst-case drop-off cost (the over-stay / max tier), the
@@ -419,7 +432,7 @@ export function dropOffWorstCasePence(
  *  `dropOffWorstCasePence` so the index headline and table can never disagree. Returns null when
  *  nothing charges. Pure + unit-tested. */
 export function dearestWorstCase(
-  records: Pick<DropOffRecord, "airportSlug" | "isFree" | "bands" | "maxChargePence">[]
+  records: Pick<DropOffRecord, "airportSlug" | "isFree" | "bands" | "maxChargePence" | "flatChargeAfter">[]
 ): { airportSlug: string; pence: number } | null {
   let best: { airportSlug: string; pence: number } | null = null;
   for (const r of records) {
@@ -692,7 +705,7 @@ export function buildPriceIndex(
         ? "Free"
         : worstCasePence === null
           ? "—"
-          : r.perMinuteAfterPence !== null && r.maxChargePence === null
+          : r.perMinuteAfterPence !== null && r.maxChargePence === null && !r.flatChargeAfter
             ? `${formatPence(worstCasePence)} + ${formatPence(r.perMinuteAfterPence)}/min`
             : formatPence(worstCasePence),
       hasOverstayStep: !r.isFree && worstCasePence !== null && worstCasePence > feePence,

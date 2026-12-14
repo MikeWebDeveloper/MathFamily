@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "lastUpdated": "2026-12-14",
   "records": [
     {
@@ -310,21 +310,22 @@
     {
       "airportSlug": "glasgow",
       "isFree": false,
-      "feeSummary": "£7 for up to 15 minutes, then £1 per minute (£50 rate beyond 30 minutes)",
+      "feeSummary": "£7 for up to 15 minutes, then £1 per minute, and £50 after 30 minutes",
       "bands": [
         {
           "upToMinutes": 15,
           "totalPence": 700
         }
       ],
-      "maxStayMinutes": 30,
+      "maxStayMinutes": null,
       "perMinuteAfterPence": 100,
       "maxChargePence": null,
-      "penaltyPence": 5000,
-      "penaltyTriggers": [
-        "overstay"
-      ],
-      "penaltyNotes": "£50 rate applies for stays over 30 minutes",
+      "flatChargeAfter": {
+        "afterMinutes": 30,
+        "totalPence": 5000
+      },
+      "penaltyPence": null,
+      "penaltyNotes": null,
       "paymentDeadline": null,
       "blueBadgePolicy": "Blue Badge holders get a 30-minute free drop-off & pick-up window in the Terminal Multi Storey car park (buzzer at exit barrier, badge required; not for commercial/hire use)",
       "freeAlternative": {
@@ -706,21 +707,22 @@
     {
       "airportSlug": "aberdeen",
       "isFree": false,
-      "feeSummary": "£7 for up to 15 minutes (Express Drop Off), then £1 per minute",
+      "feeSummary": "£7 for up to 15 minutes (Express Drop Off), then £1 per minute, and a flat £50 after 30 minutes",
       "bands": [
         {
           "upToMinutes": 15,
           "totalPence": 700
         }
       ],
-      "maxStayMinutes": 30,
+      "maxStayMinutes": null,
       "perMinuteAfterPence": 100,
       "maxChargePence": null,
-      "penaltyPence": 5000,
-      "penaltyTriggers": [
-        "overstay"
-      ],
-      "penaltyNotes": "After 15 minutes the charge is £1 per minute; a flat £50 charge applies for staying beyond the 30-minute maximum",
+      "flatChargeAfter": {
+        "afterMinutes": 30,
+        "totalPence": 5000
+      },
+      "penaltyPence": null,
+      "penaltyNotes": null,
       "paymentDeadline": "Card only — pay at the forecourt exit barrier (contactless accepted)",
       "blueBadgePolicy": "Blue Badge holders should not use Express Drop Off; they get a 30-minute free drop-off/pick-up window in the Short Stay car park (enter the 13-digit Blue Badge number at the exit; not for commercial, hire or reward)",
       "freeAlternative": {
@@ -743,7 +745,8 @@
       },
       "priorYearFeePence": null,
       "sourceUrl": "https://www.aberdeenairport.com/transport-and-directions/dropping-off-at-aberdeen-airport/",
-      "verifiedAt": "2026-11-23"
+      "verifiedAt": "2026-11-23",
+      "seoDescription": "Aberdeen Airport drop-off: £7 for up to 15 minutes, then £1/min, and a flat £50 after 30 minutes. Free 1-hour Long Stay car park alternative."
     },
     {
       "airportSlug": "belfast-city",
@@ -1096,7 +1099,7 @@
           "totalPence": 3300
         }
       ],
-      "maxStayMinutes": 1440,
+      "maxStayMinutes": null,
       "perMinuteAfterPence": null,
       "maxChargePence": null,
       "penaltyPence": null,

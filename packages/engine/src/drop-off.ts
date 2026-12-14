@@ -8,9 +8,12 @@ export interface DropOffBand {
 export interface DropOffTariff {
   isFree: boolean;
   bands: DropOffBand[]; // cumulative totals; order-independent (smallest qualifying band wins)
-  maxStayMinutes: number | null; // display metadata from the tariff page; not used in quoting
+  maxStayMinutes: number | null; // the airport's published maximum stay; the per-minute tail stops there
   perMinuteAfterPence: number | null; // published per-minute rate after the last band
   maxChargePence: number | null; // published cap on the total charge
+  // A published flat total for any stay longer than `afterMinutes` (Glasgow and Aberdeen: £50 after
+  // 30 minutes, paid on exit). It replaces the per-minute tail past that point; it is not a penalty.
+  flatChargeAfter?: { afterMinutes: number; totalPence: number } | null;
   penaltyPence: number | null;
   // minutesFree is null for public-transport alternatives (rail/DLR to the terminal), which have
   // no "free minutes" concept; a positive integer for free car parks.
@@ -77,6 +80,20 @@ export function quoteDropOff(tariff: DropOffTariff, stayMinutes: number, now: Da
   let lastBand: DropOffBand | undefined;
   for (const b of tariff.bands) {
     if (lastBand === undefined || b.upToMinutes > lastBand.upToMinutes) lastBand = b;
+  }
+
+  // A published flat charge past a threshold (Glasgow, Aberdeen: £50 after 30 minutes) is the price,
+  // so quote it rather than a per-minute figure or a penalty. External data: ignore malformed values.
+  const flat = tariff.flatChargeAfter;
+  if (
+    flat &&
+    Number.isInteger(flat.afterMinutes) &&
+    flat.afterMinutes > 0 &&
+    Number.isInteger(flat.totalPence) &&
+    flat.totalPence > 0 &&
+    minutes > flat.afterMinutes
+  ) {
+    return { costPence: flat.totalPence, beyondTariff: false, warnings, effectiveMinutes: minutes };
   }
 
   // Honest per-minute continuation: when the published tariff continues at a per-minute rate

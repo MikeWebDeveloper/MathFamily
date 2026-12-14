@@ -186,3 +186,40 @@ describe("quoteDropOff", () => {
     });
   });
 });
+
+// Dec 2026: Glasgow and Aberdeen publish "£7 for 15 minutes, £1 per minute thereafter, £50 after 30
+// minutes" (Aberdeen: "Flat charge after 30 mins"). The £50 is the price on exit, not a penalty, and
+// neither airport publishes a maximum stay.
+describe("quoteDropOff — flat charge after N minutes", () => {
+  const glasgowLike: DropOffTariff = {
+    isFree: false,
+    bands: [{ upToMinutes: 15, totalPence: 700 }],
+    maxStayMinutes: null,
+    perMinuteAfterPence: 100,
+    maxChargePence: null,
+    flatChargeAfter: { afterMinutes: 30, totalPence: 5000 },
+    penaltyPence: null,
+    freeAlternative: null,
+    verifiedAt: "2026-06-01"
+  };
+
+  it("charges the band, then per minute up to the threshold, then the flat charge", () => {
+    expect(quoteDropOff(glasgowLike, 15, NOW).costPence).toBe(700);
+    expect(quoteDropOff(glasgowLike, 16, NOW).costPence).toBe(800);
+    expect(quoteDropOff(glasgowLike, 30, NOW).costPence).toBe(2200);
+    expect(quoteDropOff(glasgowLike, 31, NOW).costPence).toBe(5000);
+    expect(quoteDropOff(glasgowLike, 90, NOW).costPence).toBe(5000);
+  });
+
+  it("never treats the flat charge as beyond the tariff or as a penalty", () => {
+    const q = quoteDropOff(glasgowLike, 45, NOW);
+    expect(q.beyondTariff).toBe(false);
+    expect(q.warnings.map((w) => w.code)).not.toContain("PENALTY_RISK");
+    expect(q.warnings.map((w) => w.code)).not.toContain("BEYOND_TARIFF_UNKNOWN");
+  });
+
+  it("ignores a malformed flat charge", () => {
+    const bad = { ...glasgowLike, flatChargeAfter: { afterMinutes: 30, totalPence: -1 } };
+    expect(quoteDropOff(bad, 45, NOW).costPence).toBe(700 + 30 * 100);
+  });
+});

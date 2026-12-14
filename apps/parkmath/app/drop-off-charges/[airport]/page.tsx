@@ -135,6 +135,11 @@ export default async function DropOffPage({ params }: { params: Promise<{ airpor
       {!record.isFree ? (
         <div className="flex flex-wrap gap-2">
           {record.maxStayMinutes !== null ? <CaveatChip>Max stay {record.maxStayMinutes} min</CaveatChip> : null}
+          {record.flatChargeAfter ? (
+            <CaveatChip>
+              {formatPence(record.flatChargeAfter.totalPence)} after {record.flatChargeAfter.afterMinutes} min
+            </CaveatChip>
+          ) : null}
           {penaltyChip(record) ? <CaveatChip>{penaltyChip(record)}</CaveatChip> : null}
           {record.paymentDeadline && /online/i.test(record.paymentDeadline) ? <CaveatChip>Pay online — no barrier</CaveatChip> : null}
           {paymentDeadlineChip(record) ? <CaveatChip>{paymentDeadlineChip(record)}</CaveatChip> : null}
