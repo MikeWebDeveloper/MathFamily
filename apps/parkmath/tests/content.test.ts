@@ -152,14 +152,21 @@ describe("dearestDropOff", () => {
   const mk = (slug: string, isFree: boolean, bands: { upToMinutes: number; totalPence: number }[]) =>
     ({ airportSlug: slug, isFree, bands }) as Pick<DropOffRecord, "airportSlug" | "isFree" | "bands">;
   it("ranks by the headline band (bands[0]), ignoring long-stay tiers / overstay bands", () => {
-    // Bristol's £60/120-min tier must NOT win — its headline (bands[0]) is £8.50; Gatwick £10 wins.
+    // Bristol's £60/120-min tier must NOT win — its headline (bands[0]) is £8.50. Gatwick and Stansted
+    // both start at £10, so both are named (Dec 2026: the home page used to name Gatwick alone).
     const d = dearestDropOff([
       mk("bristol", false, [{ upToMinutes: 10, totalPence: 850 }, { upToMinutes: 60, totalPence: 3000 }, { upToMinutes: 120, totalPence: 6000 }]),
       mk("gatwick", false, [{ upToMinutes: 10, totalPence: 1000 }]),
       mk("stansted", false, [{ upToMinutes: 15, totalPence: 1000 }, { upToMinutes: 30, totalPence: 2800 }]),
       mk("inverness", true, [])
     ]);
-    expect(d).toEqual({ airportSlug: "gatwick", pence: 1000, upToMinutes: 10 });
+    expect(d).toEqual({
+      pence: 1000,
+      airports: [
+        { airportSlug: "gatwick", upToMinutes: 10 },
+        { airportSlug: "stansted", upToMinutes: 15 }
+      ]
+    });
   });
   it("returns null when every airport is free", () => {
     expect(dearestDropOff([mk("x", true, [])])).toBeNull();

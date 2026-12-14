@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { isPublicTransportAlt, loadAirports, loadDropOffDataset } from "@mathfamily/data";
+import { loadAirports, loadDropOffDataset } from "@mathfamily/data";
 import { formatPence } from "@mathfamily/engine";
 import { breadcrumbLd, datasetLd, itemListLd, JsonLd, speakableLd, tableLd } from "@mathfamily/geo";
 import { AnswerPassage, FreshnessBadge, OpenDataBand, PageHeading, StatStrip } from "@mathfamily/ui";
-import { buildDropOffLeague, dropOffHubAnswer, dropOffIndexSummary, dropOffPerMinutePence, dropOffWorstCasePence, isPerEntryTariff } from "@/lib/content";
+import { andList, buildDropOffLeague, dropOffHubAnswer, dropOffIndexSummary, dropOffPerMinutePence, dropOffStepUpNote, dropOffTableCells, tiedHeadline } from "@/lib/content";
+import { DROP_OFF_TABLE_COLUMNS } from "@/lib/drop-off-table";
 import { SortableFeeTable, type DropOffRow } from "@/components/sortable-fee-table";
 import { DropOffLeagueTable } from "@/components/dropoff-league-table";
 import { HubBookingCta } from "@/components/hub-booking-cta";
@@ -67,55 +68,39 @@ export default function MasterTablePage() {
       fee: r.isFree ? "Free" : formatPence(r.bands[0]?.totalPence ?? 0)
     }));
 
-  // Stansted keystone wedge — the flagship example for the hub's body-level internal link. The
-  // £28 worst-case is read honestly from the dataset (dropOffWorstCasePence → last band /
-  // maxChargePence) and the "from 19 March 2026" fact verbatim from penaltyNotes; renders only when
-  // a genuine over-stay step exists, so it never overstates.
+  // Stansted keystone wedge — the flagship example for the hub's body-level internal link. Built by
+  // dropOffStepUpNote, which keeps the first band (£10 for up to 15 minutes), the top band (£28) and
+  // the maximum stay (30 minutes) apart. Until Dec 2026 this said "London Stansted now charges £28 to
+  // drop off", with an unsourced "now". Renders only when a genuine step up exists.
   const stanstedRecord = records.find((r) => r.airportSlug === "stansted") ?? null;
-  const stanstedHeadlinePence = stanstedRecord && !stanstedRecord.isFree ? stanstedRecord.bands[0]?.totalPence ?? 0 : 0;
-  const stanstedWorstPence = stanstedRecord ? dropOffWorstCasePence(stanstedRecord) : null;
-  const stanstedWedge =
-    stanstedRecord && stanstedWorstPence !== null && stanstedWorstPence > stanstedHeadlinePence
-      ? {
-          name: nameFor("stansted"),
-          headline: formatPence(stanstedHeadlinePence),
-          worst: formatPence(stanstedWorstPence),
-          timeIncluded: stanstedRecord.bands[0]?.upToMinutes ?? null,
-          effectiveDate:
-            stanstedRecord.penaltyNotes && /19 March 2026/.test(stanstedRecord.penaltyNotes)
-              ? "19 March 2026"
-              : null
-        }
-      : null;
+  const stanstedWedge = stanstedRecord ? dropOffStepUpNote(stanstedRecord, nameFor("stansted")) : null;
 
   // Headline stats for the strip (the data-PR "most & least expensive" hook).
   const charging = league.filter((e) => !e.isFree);
-  const byFee = [...charging].sort((a, b) => a.feePence - b.feePence);
-  const cheapest = byFee[0];
-  const dearest = byFee[byFee.length - 1];
+  // Every airport tied at either end, not whichever sorts last (London Gatwick and London Stansted both
+  // start at £10).
+  const cheapestTied = tiedHeadline(charging, "cheapest");
+  const dearestTied = tiedHeadline(charging, "dearest");
+  const cheapest = cheapestTied[0];
+  const dearest = dearestTied[0];
   const worstPerMin = league.find((e) => e.perMinutePence !== null);
   const freeCount = league.filter((e) => e.isFree).length;
 
   const rows: DropOffRow[] = records.map((r) => {
     const airport = airports.get(r.airportSlug);
-    const perMinPence = dropOffPerMinutePence(r);
     return {
       airportSlug: r.airportSlug,
       airportName: airport?.name ?? r.airportSlug,
       iata: airport?.iata ?? "???",
       feePence: r.isFree ? 0 : (r.bands[0]?.totalPence ?? 0),
-      perMinutePence: perMinPence,
-      fee: r.isFree ? "Free" : formatPence(r.bands[0]?.totalPence ?? 0),
-      perMin: perMinPence !== null ? `${formatPence(Math.round(perMinPence))}/min` : r.isFree ? "Free" : "Flat",
-      timeLimit: r.isFree ? "—" : isPerEntryTariff(r) ? "Per entry" : `${r.bands[0]?.upToMinutes ?? "—"} min`,
-      penalty: r.penaltyPence !== null ? formatPence(r.penaltyPence) : "—",
-      freeAlt: r.freeAlternative ? (isPublicTransportAlt(r.freeAlternative) ? `${r.freeAlternative.name} (public transport)` : `${r.freeAlternative.name} (${r.freeAlternative.minutesFree} min)`) : "—",
+      perMinutePence: dropOffPerMinutePence(r),
+      ...dropOffTableCells(r),
       sourceUrl: r.sourceUrl,
       verifiedAt: r.verifiedAt
     };
   });
 
-  const tableColumns = ["Airport", "Fee", "£/min", "Time limit", "Penalty", "Free alternative", "Verified"];
+  const tableColumns = [...DROP_OFF_TABLE_COLUMNS];
 
   return (
     <article className="space-y-8">
@@ -128,7 +113,7 @@ export default function MasterTablePage() {
       <JsonLd
         data={datasetLd({
           name: "UK airport drop-off charges 2026",
-          description: `Drop-off fees, time limits, £-per-minute, penalties and free alternatives at ${records.length} UK airports, each verified against the airport's official page.`,
+          description: `Drop-off fees, the time each fee covers, maximum stays, £-per-minute, penalties and what triggers them, and free alternatives at ${records.length} UK airports, each verified against the airport's official page.`,
           url: `${siteUrl}/drop-off-charges`,
           dateModified: latestVerified,
           siteUrl,
@@ -170,8 +155,8 @@ export default function MasterTablePage() {
       {dearest && cheapest ? (
         <StatStrip
           stats={[
-            { label: "Most expensive", value: formatPence(dearest.feePence), note: dearest.name },
-            { label: "Cheapest charge", value: formatPence(cheapest.feePence), note: cheapest.name },
+            { label: dearestTied.length > 1 ? "Most expensive (joint)" : "Most expensive", value: formatPence(dearest.feePence), note: andList(dearestTied.map((e) => e.name)) },
+            { label: cheapestTied.length > 1 ? "Cheapest charge (joint)" : "Cheapest charge", value: formatPence(cheapest.feePence), note: andList(cheapestTied.map((e) => e.name)) },
             ...(worstPerMin && worstPerMin.perMinutePence !== null
               ? [{ label: "Worst £/min", value: `${formatPence(Math.round(worstPerMin.perMinutePence))}`, note: worstPerMin.name }]
               : []),
@@ -243,14 +228,7 @@ export default function MasterTablePage() {
       {stanstedWedge ? (
         <aside className="rounded-lg border border-amber-300/70 bg-amber-50/70 px-4 py-3 text-sm dark:border-amber-400/30 dark:bg-amber-400/[0.07]">
           <p className="text-ink">
-            <span className="font-semibold text-ink">
-              {stanstedWedge.name} now charges {stanstedWedge.worst} to drop off.
-            </span>{" "}
-            The {stanstedWedge.headline} forecourt teaser
-            {stanstedWedge.timeIncluded ? ` (up to ${stanstedWedge.timeIncluded} minutes)` : ""} steps up to{" "}
-            <strong className="text-ink">{stanstedWedge.worst}</strong> for longer stays
-            {stanstedWedge.effectiveDate ? ` from ${stanstedWedge.effectiveDate}` : ""} &mdash; while
-            most guides still quote the old figure.{" "}
+            <span className="font-semibold text-ink">{stanstedWedge.lead}</span> {stanstedWedge.detail}{" "}
             <Link href="/drop-off-charges/stansted" className="font-semibold text-accent-strong underline underline-offset-4 hover:opacity-80">
               See the full Stansted drop-off breakdown →
             </Link>

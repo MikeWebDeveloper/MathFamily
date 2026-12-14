@@ -8,6 +8,7 @@ import { AnswerLead, AnswerPassage, Callout, CaveatChip, EmailCaptureSlot, FaqAc
 import { BookingBridge } from "@/components/booking-bridge";
 import { HolidayExtrasCard } from "@/components/holiday-extras-card";
 import { freshnessDelta } from "@/lib/content";
+import { penaltyChip, penaltyIsForNonPayment, penaltySentence } from "@/lib/penalty";
 import { avoidAnswer, avoidLeadFacts, buildAvoidFaqs, buildAvoidSteps, qualifiesForAvoidPage } from "@/lib/avoid-content";
 import { airportHasParkingVsDropOff } from "@/lib/parking-vs-drop-off-content";
 import { resolveAllParkingMerchants } from "@/lib/partners";
@@ -95,7 +96,7 @@ export default async function AvoidDropOffPage({ params }: { params: Promise<{ a
       <div className="flex flex-wrap gap-2">
         <CaveatChip>Forecourt charge: {formatPence(fee)}</CaveatChip>
         <CaveatChip>{isPublicTransportAlt(alt) ? `Free alternative: ${alt.name}` : `Free for ${alt.minutesFree} min at ${alt.name}`}</CaveatChip>
-        {record.penaltyPence !== null ? <CaveatChip>{formatPence(record.penaltyPence)} penalty if unpaid</CaveatChip> : null}
+        {penaltyChip(record) ? <CaveatChip>{penaltyChip(record)}</CaveatChip> : null}
       </div>
 
       <AnswerLead answer={avoidAnswer(record, airport.name)}>{avoidLeadFacts(record)}</AnswerLead>
@@ -108,7 +109,7 @@ export default async function AvoidDropOffPage({ params }: { params: Promise<{ a
         ) : (
           <>park in the {alt.name}, which gives you {alt.minutesFree} minutes free. {alt.details} That saves the full {formatPence(fee)} per drop-off.</>
         )}
-        {record.penaltyPence !== null ? <> If you do use the forecourt and don&apos;t pay, the penalty is {formatPence(record.penaltyPence)}.</> : null} All
+        {record.penaltyPence !== null ? (penaltyIsForNonPayment(record) ? <> If you do use the forecourt and don&apos;t pay, the penalty is {formatPence(record.penaltyPence)}.</> : <> {penaltySentence(record)}</>) : null} All
         figures are official, date-stamped snapshots read from the airport&apos;s own published page and verified {record.verifiedAt}.
       </AnswerPassage>
 

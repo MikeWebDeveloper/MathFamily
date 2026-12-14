@@ -62,14 +62,16 @@ describe("pick-up FAQ template", () => {
     expect(answer).not.toContain("£9");
     expect(answer).toContain("Verified 2026-12-12");
   });
-  it("offers the free alternative for pick-up only when the airport allows it", () => {
-    const unknown = pickUpAnswer({ ...base, pickUp }, "X")!;
-    expect(unknown).not.toContain("Long Stay");
-    const allowed = pickUpAnswer({ ...base, pickUp, freeAlternative: { ...base.freeAlternative!, pickUpAllowed: true } }, "X")!;
-    expect(allowed).toContain("Long Stay car park can also be used to pick up");
-    const dropOnly = pickUpAnswer({ ...base, pickUp, freeAlternative: { ...base.freeAlternative!, pickUpAllowed: false } }, "X")!;
-    expect(dropOnly).toContain("Long Stay car park is for drop-off only");
-    expect(dropOnly).not.toMatch(/can also be used to pick up/);
+  it("takes a free pick-up option only from the pick-up block, never from the drop-off alternative", () => {
+    const none = pickUpAnswer({ ...base, pickUp }, "X")!;
+    expect(none).not.toContain("Long Stay");
+    expect(none).not.toMatch(/free/i);
+    const withOption = pickUpAnswer(
+      { ...base, pickUp: { ...pickUp, freeOption: { name: "Waiting car park", minutesFree: 45, details: "A bus runs to the terminal" } } },
+      "X"
+    )!;
+    expect(withOption).toContain("Free option: the Waiting car park, free for the first 45 minutes. A bus runs to the terminal.");
+    expect(withOption).not.toContain("Long Stay");
   });
 });
 
@@ -89,8 +91,9 @@ describe("Manchester (real record)", () => {
   it("shows JetParks 1 as 60 minutes free, drop-off only, with the 30-minute re-entry rule kept separate", () => {
     const alt = man.freeAlternative!;
     expect(alt.minutesFree).toBe(60);
-    expect(alt.pickUpAllowed).toBe(false);
     expect(alt.details).toMatch(/drop-off only/i);
+    // The pick-up rule lives in the pick-up block, not as a flag on the drop-off alternative.
+    expect(man.pickUp!.notes).toMatch(/JetParks 1, the free drop-off car park, is drop-off only/);
     expect(alt.details).toMatch(/re-entering within 30 minutes/i);
     expect(alt.details).toMatch(/£25 overstay charge/);
   });
@@ -103,7 +106,7 @@ describe("Manchester (real record)", () => {
   it("pick-up answer never recommends JetParks 1 or the paid Drop Off Zone for collecting", () => {
     expect(pick.answer).not.toMatch(/same forecourt|same charge|for free pick-up/i);
     expect(pick.answer).not.toMatch(/JetParks 1[^.]*can also be used to pick up/);
-    expect(pick.answer).toMatch(/JetParks 1 free drop-off is for drop-off only/);
+    expect(pick.answer).toMatch(/JetParks 1, the free drop-off car park, is drop-off only: it can't be used to pick anyone up/);
     expect(pick.answer).toMatch(/not in the Drop Off Zone/);
     expect(pick.answer).toMatch(/£100 charge to anyone picking up passengers in the Drop Off Zone/);
     // The drop-off tariff must not be presented as the pick-up price.
@@ -145,20 +148,17 @@ describe("site-wide audit fixes (Dec 2026, checked against each airport's offici
     expect(pickFor("birmingham")).toMatch(/Premium Set Down is only for dropping off/);
     expect(pickFor("cardiff")).toContain("£6.00 for 10–20 minutes");
   });
-  it("a free alternative offered for pick-up always carries its conditions (re-entry charges, no-return rules)", () => {
+  it("a free pick-up option always carries its conditions (re-entry charges, no-return rules)", () => {
     for (const r of records) {
-      if (!r.pickUp || r.freeAlternative?.pickUpAllowed !== true) continue;
-      expect(pickFor(r.airportSlug), r.airportSlug).toContain(r.freeAlternative.details.replace(/[.!?]$/, ""));
+      if (!r.pickUp?.freeOption) continue;
+      expect(pickFor(r.airportSlug), r.airportSlug).toContain(r.pickUp.freeOption.details.replace(/[.!?]$/, ""));
     }
     expect(pickFor("stansted")).toContain("£48");
     expect(pickFor("bristol")).toMatch(/returns within 30 minutes gets an automatic Parking Charge Notice/);
-    expect(pickFor("liverpool")).toMatch(/re-entering within that time is charged at least £9/);
   });
   it("Heathrow's Park & Ride is free for 29 minutes, not 30 (both official pages charge from minute 30)", () => {
     const alt = rec("heathrow").freeAlternative!;
     expect(alt.minutesFree).toBe(29);
-    expect(alt.pickUpAllowed).toBe(true);
-    expect(pickFor("heathrow")).toContain("can also be used to pick up: free for 29 minutes");
     expect(pickFor("heathrow")).not.toMatch(/30 minutes free|free for 30 minutes/);
     expect(quoteDropOff(rec("heathrow"), 1, new Date("2026-12-12T12:00:00Z")).warnings.find((w) => w.code === "FREE_ALTERNATIVE_EXISTS")!.message).toContain("29 minutes");
   });
@@ -215,20 +215,19 @@ describe("Dec 2026 addendum: Heathrow, Gatwick, Stansted pick-up and Bristol's s
     expect(dropOffAllowanceNote(rec("gatwick"))).toBe("for up to 10 min");
     expect(dropOffComparisonLead(rec("gatwick"), "Gatwick")).toBe("Gatwick Airport charges £10 to drop off, for up to 10 minutes.");
   });
-  it("Gatwick: Short Stay or Express Pick-Up bays at the Short Stay table price, or Long Stay free for 2 hours", () => {
+  it("Gatwick: Short Stay or Express Pick-Up bays at the Short Stay table price", () => {
     const a = pickFor("gatwick");
     expect(a).toContain("Short Stay roll-up rates");
     expect(a).toContain("Express Pick-Up");
     expect(a).toContain("£10 for up to 30 minutes, £14 for 31–60 minutes and £18 for 1–2 hours");
     expect(a).not.toContain("£8");
     expect(a).not.toContain("£1 per additional minute");
-    expect(a).toContain("Long Stay car park can also be used to pick up: free for 120 minutes");
   });
   it("Stansted: recommends Green/Blue Short Stay or Mid Stay (60 minutes free); no Express Set Down advice either way", () => {
     const a = pickFor("stansted");
     expect(a).toContain("Green and Blue Short Stay car parks");
     expect(a).toContain("£13 for up to 30 minutes");
-    expect(a).toContain("can also be used to pick up: free for 60 minutes");
+    expect(a).toContain("Free option: the Mid Stay car park, free for the first 60 minutes");
     expect(a).toContain("doesn't recommend the Express Set Down for collecting");
     expect(a).not.toMatch(/Express Set Down is for drop-off only|don't collect there|can(?:no|')t (?:collect|pick up)/i);
     expect(a).not.toContain("£10 for up to 15 minutes");
@@ -262,19 +261,14 @@ describe("site-wide invariants (every airport in the dataset)", () => {
         expect(pick!.answer).toContain(`Official page: ${r.sourceUrl}`);
         expect(pick!.answer).not.toMatch(/£\d/);
       }
-      if (pick && r.freeAlternative && r.freeAlternative.pickUpAllowed !== true) {
-        expect(pick.answer).not.toMatch(/can also be used to pick up/);
-      }
+      // Nothing in the pick-up answer comes from the drop-off alternative (Dec 2026, 14th).
+      expect(pick!.answer).not.toMatch(/can also be used to pick up/);
+      if (r.freeAlternative) expect(pick!.answer).not.toContain(r.freeAlternative.details.replace(/[.!?]$/, ""));
       // A separate pick-up zone must not be priced with the drop-off fee summary.
       if (pick && r.pickUp && !r.pickUp.sameZoneAsDropOff) {
         expect(pick.answer).not.toContain(r.feeSummary);
       }
     });
-    if (r.freeAlternative?.pickUpAllowed === false) {
-      it(`${r.airportSlug}: a drop-off-only free alternative says so wherever its details render`, () => {
-        expect(r.freeAlternative!.details).toMatch(/drop-off only/i);
-      });
-    }
   }
   it("options-page FAQs never add a pick-up offer of their own (only the verified details may mention it)", () => {
     for (const r of records) {

@@ -1,6 +1,6 @@
 {
   "version": "1.5.0",
-  "lastUpdated": "2026-12-12",
+  "lastUpdated": "2026-12-14",
   "records": [
     {
       "airportSlug": "heathrow",
@@ -16,14 +16,16 @@
       "perMinuteAfterPence": null,
       "maxChargePence": null,
       "penaltyPence": 8000,
+      "penaltyTriggers": [
+        "non-payment"
+      ],
       "penaltyNotes": "£80 Parking Charge Notice for non-payment, reduced to £40 if paid within 14 days",
       "paymentDeadline": "Midnight the day after your visit (can also pay in advance or on the day)",
       "blueBadgePolicy": "Blue Badge holders can apply for a 100% discount using the vehicle registration number, up to 3 months in advance, during the trip, or by midnight the day after",
       "freeAlternative": {
         "name": "Park & Ride (formerly Long Stay)",
         "minutesFree": 29,
-        "details": "Free for the first 29 minutes in Park & Ride car parks (a stay of 30 minutes or more is charged, from £10), with a free shuttle bus to the terminal doors every 15 minutes",
-        "pickUpAllowed": true
+        "details": "Free for the first 29 minutes in Park & Ride car parks (a stay of 30 minutes or more is charged, from £10), with a free shuttle bus to the terminal doors every 15 minutes"
       },
       "pickUp": {
         "sameZoneAsDropOff": false,
@@ -53,14 +55,16 @@
       "perMinuteAfterPence": 100,
       "maxChargePence": 3000,
       "penaltyPence": 10000,
+      "penaltyTriggers": [
+        "non-payment"
+      ],
       "penaltyNotes": "£100 Parking Charge Notice for non-payment, reduced to £60 if paid within 14 days",
       "paymentDeadline": "Midnight the day after your visit",
       "blueBadgePolicy": "Blue Badge holders dropped off by friends or taxi are exempt from the charge if they register the vehicle number plate in advance (free 30-minute session)",
       "freeAlternative": {
         "name": "Long Stay car park",
         "minutesFree": 120,
-        "details": "Free for up to two hours, with a free shuttle bus to the terminals",
-        "pickUpAllowed": true
+        "details": "Free for up to two hours, with a free shuttle bus to the terminals"
       },
       "pickUp": {
         "sameZoneAsDropOff": false,
@@ -115,20 +119,23 @@
       "perMinuteAfterPence": null,
       "maxChargePence": null,
       "penaltyPence": 10000,
+      "penaltyTriggers": [
+        "non-payment",
+        "overstay"
+      ],
       "penaltyNotes": "£100 Parking Charge for non-payment, reduced to £60 if paid within 14 days; staying beyond the 30-minute maximum can also bring a Parking Charge of up to £100. A debt-recovery fee of up to £70 may be added only if a charge is still unpaid after 28 days",
       "paymentDeadline": "Midnight the day after you use the Drop Off Zone",
       "blueBadgePolicy": "The Drop Off Zone is free of charge where the passenger being dropped off holds a valid Blue Badge; the passenger must show their badge to a traffic marshal on entry. This is for drop-off only: Blue Badge holders pay the normal Express Pick Up tariff when collecting",
       "freeAlternative": {
         "name": "JetParks 1 free drop-off",
         "minutesFree": 60,
-        "details": "Drop-off only: it can't be used to pick anyone up, and breaking its terms can bring a £100 charge. A free 24/7 shuttle bus takes passengers to the terminals in about 6 minutes (one way only). Stays over 60 minutes incur a £25 overstay charge (Blue Badge holders displaying a valid badge are exempt), and re-entering within 30 minutes of leaving incurs a £25 recirculation fee.",
-        "pickUpAllowed": false
+        "details": "Drop-off only: it can't be used to pick anyone up, and breaking its terms can bring a £100 charge. A free 24/7 shuttle bus takes passengers to the terminals in about 6 minutes (one way only). Stays over 60 minutes incur a £25 overstay charge (Blue Badge holders displaying a valid badge are exempt), and re-entering within 30 minutes of leaving incurs a £25 recirculation fee."
       },
       "pickUp": {
         "sameZoneAsDropOff": false,
         "summary": "Collecting at Manchester costs £6.60 for up to 15 minutes in the Express Pick Up zone at Terminal 2 or Terminal 3 (maximum stay 15 minutes), paid by midnight the following day online, by phone or with AutoPay",
         "where": "Pick-up is not in the Drop Off Zone. Terminal 2: follow the signs for P3 (postcode M90 5PR). Terminal 3: follow the signs for T3 Express Pick Up, in the T3 Multi Storey (P14) (postcode M90 1QX)",
-        "notes": "The airport applies a £100 charge to anyone picking up passengers in the Drop Off Zone. Staying beyond 15 minutes at Express Pick Up incurs a £60 overstay charge (its terms allow a Parking Charge of up to £100), and Blue Badge holders pay the normal pick-up tariff",
+        "notes": "The airport applies a £100 charge to anyone picking up passengers in the Drop Off Zone. Staying beyond 15 minutes at Express Pick Up incurs a £60 overstay charge (its terms allow a Parking Charge of up to £100), and Blue Badge holders pay the normal pick-up tariff. JetParks 1, the free drop-off car park, is drop-off only: it can't be used to pick anyone up",
         "sourceUrl": "https://www.manchesterairport.co.uk/getting-to-and-from/pick-up-and-drop-off/",
         "verifiedAt": "2026-12-12"
       },
@@ -156,22 +163,29 @@
       "perMinuteAfterPence": null,
       "maxChargePence": null,
       "penaltyPence": 10000,
+      "penaltyTriggers": [
+        "non-payment"
+      ],
       "penaltyNotes": "£100 Parking Charge Notice for non-payment, reduced to £60 if paid within 14 days. Maximum stay is 30 minutes, and a £28 charge applies for re-entering within 30 minutes of first entering.",
       "paymentDeadline": "23:59 the day after your visit",
       "blueBadgePolicy": "All vehicles using the Express Set Down area must pay for their visit; if you need longer than the 15-minute period, speak to a traffic marshal on site for guidance",
       "freeAlternative": {
         "name": "Mid Stay car park free drop-off",
         "minutesFree": 60,
-        "details": "Free for up to 60 minutes for pick-up or drop-off at the Mid Stay car park, with a free shuttle bus to the terminal. The second hour costs £5, then a day rate applies, and re-entering within 1 hour of first entering costs £48",
-        "pickUpAllowed": true
+        "details": "Free for up to 60 minutes for pick-up or drop-off at the Mid Stay car park, with a free shuttle bus to the terminal. The second hour costs £5, then a day rate applies, and re-entering within 1 hour of first entering costs £48"
       },
       "pickUp": {
         "sameZoneAsDropOff": false,
         "summary": "Collecting at Stansted costs £13 for up to 30 minutes in the Green or Blue Short Stay car park (£21 up to 1 hour, £25 up to 2 hours, £38 up to 4 hours)",
         "where": "For collecting, Stansted's page points drivers to the Green and Blue Short Stay car parks (follow the signs for 'Short Stay Car Park') or the Mid Stay car park. ParkMath doesn't recommend the Express Set Down for collecting: the page heads it 'Drop off only' but its FAQ says it serves pick-ups too, and it has a 30-minute maximum stay",
         "notes": null,
+        "freeOption": {
+          "name": "Mid Stay car park",
+          "minutesFree": 60,
+          "details": "Stansted lists it for pick-up or drop-off, a short ride from the terminal on the free shuttle bus. The second hour costs £5, then a day rate applies, and re-entering within 1 hour of first entering costs £48"
+        },
         "sourceUrl": "https://www.stanstedairport.com/getting-to-and-from/pick-up-and-drop-off/",
-        "verifiedAt": "2026-12-12"
+        "verifiedAt": "2026-12-14"
       },
       "priorYearFeePence": null,
       "sourceUrl": "https://www.stanstedairport.com/getting-to-and-from/pick-up-and-drop-off/",
@@ -195,26 +209,33 @@
       "perMinuteAfterPence": 100,
       "maxChargePence": null,
       "penaltyPence": 9500,
+      "penaltyTriggers": [
+        "overstay"
+      ],
       "penaltyNotes": "£95 enforcement charge for staying past 30 minutes, reduced to £55 if paid within 14 days",
       "paymentDeadline": "Midnight the day after your visit",
       "blueBadgePolicy": "No concessions are available for Blue Badge holders in the main Express Drop Off area",
       "freeAlternative": {
         "name": "Long Stay car park",
         "minutesFree": 120,
-        "details": "Free for up to two hours, with a free shuttle bus (around 10 minutes, every 20 minutes) to the terminal",
-        "pickUpAllowed": true
+        "details": "Free for up to two hours, with a free shuttle bus (around 10 minutes, every 20 minutes) to the terminal"
       },
       "pickUp": {
         "sameZoneAsDropOff": true,
         "summary": "Pick-up at Luton uses the same combined Drop Off and Pick Up Zone at the same tariff: £9 for up to 12 minutes, then £1 per minute, maximum stay 30 minutes",
-        "where": "Follow the signs for the Drop Off and Pick Up Zone; if you need longer than 30 minutes to pick someone up, Luton recommends its Long Stay car park",
+        "where": "Follow the signs for the Drop Off and Pick Up Zone (postcode LU2 9QT). Payment is online only, by midnight the following day, and you need to leave within 30 minutes to avoid penalty charges",
         "notes": null,
+        "freeOption": {
+          "name": "Long Stay car park",
+          "minutesFree": 120,
+          "details": "Luton suggests it if you need longer than 30 minutes. It's a 10-minute ride on the free shuttle bus, which runs every 20 minutes, 24 hours a day; passengers catch it from Bus Bay B outside the terminal. After 2 hours it's £7 for up to 3 hours, paid at a machine before you leave"
+        },
         "sourceUrl": "https://www.london-luton.co.uk/to-and-from-lla/picking-up",
-        "verifiedAt": "2026-12-12"
+        "verifiedAt": "2026-12-14"
       },
       "priorYearFeePence": null,
       "sourceUrl": "https://www.london-luton.co.uk/to-and-from-lla/dropping-off",
-      "verifiedAt": "2026-11-23"
+      "verifiedAt": "2026-12-14"
     },
     {
       "airportSlug": "edinburgh",
@@ -290,6 +311,9 @@
       "perMinuteAfterPence": 100,
       "maxChargePence": null,
       "penaltyPence": 5000,
+      "penaltyTriggers": [
+        "overstay"
+      ],
       "penaltyNotes": "£50 rate applies for stays over 30 minutes",
       "paymentDeadline": null,
       "blueBadgePolicy": "Blue Badge holders get a 30-minute free drop-off & pick-up window in the Terminal Multi Storey car park (buzzer at exit barrier, badge required; not for commercial/hire use)",
@@ -334,26 +358,33 @@
       "perMinuteAfterPence": null,
       "maxChargePence": null,
       "penaltyPence": 10000,
-      "penaltyNotes": "Red Route enforcement charge £100, reduced to £60 if paid within 14 days",
-      "paymentDeadline": null,
+      "penaltyTriggers": [
+        "red-route"
+      ],
+      "penaltyNotes": "Drivers mustn't stop, unload or park on Bristol Airport's roads or Red Routes, even to drop off or pick up; the £100 charge is reduced to £60 if paid within 14 days",
+      "paymentDeadline": "Cashless and ticketless (ANPR): payment is taken at the exit barrier with contactless or Chip & PIN; Apple Pay and Google Pay are accepted",
       "blueBadgePolicy": "Blue Badge holders: up to 40 minutes in the Drop Off & Pick Up car park for £8.50 — scan the badge at the exit barrier",
       "freeAlternative": {
         "name": "Waiting Zone",
         "minutesFree": 60,
-        "details": "Free for up to 1 hour, then £20 for 1–2 hours and £20 for each further hour or part. You can wait here before collecting from the Drop Off & Pick Up car park (charges apply there), and passengers travel between the terminal and the Waiting Zone on the Car Rental Centre bus. Number plates are recorded on entry and exit: a vehicle that returns within 30 minutes gets an automatic Parking Charge Notice. From 19 October to 18 December 2026 the Waiting Zone is temporarily relocated during refurbishment works",
-        "pickUpAllowed": true
+        "details": "Free for up to 1 hour, then £20 for 1–2 hours and £20 for each further hour or part. You can wait here before collecting from the Drop Off & Pick Up car park (charges apply there), and passengers travel between the terminal and the Waiting Zone on the Car Rental Centre bus. Number plates are recorded on entry and exit: a vehicle that returns within 30 minutes gets an automatic Parking Charge Notice. From 19 October to 18 December 2026 the Waiting Zone is temporarily relocated during refurbishment works"
       },
       "pickUp": {
         "sameZoneAsDropOff": true,
         "summary": "Pick-up at Bristol uses the same Drop Off & Pick Up car park at the same tariff: £8.50 for up to 10 minutes, £10.50 up to 20 minutes, £13 up to 40 minutes, £30 up to 60 minutes and £60 for 1–2 hours (maximum stay two hours)",
-        "where": "The car park is designed for express drop-offs and pick-ups; payment is taken at the exit by contactless or Chip & PIN",
-        "notes": null,
+        "where": "The Drop Off & Pick Up car park is on the Transport Interchange close to the terminal, designed for express drop-offs and pick-ups. Payment is taken at the exit barrier with contactless or Chip & PIN (Apple Pay and Google Pay accepted)",
+        "notes": "Don't stop on Bristol Airport's roads or Red Routes to collect anyone: that brings a £100 charge (£60 if paid within 14 days)",
+        "freeOption": {
+          "name": "Waiting Zone",
+          "minutesFree": 60,
+          "details": "Bristol describes it as a place to wait before collecting from the Drop Off & Pick Up car park, where charges apply. It isn't at the terminal: a passenger who meets you there takes the Car Rental Centre bus from Bus Stop 1 in the Transport Interchange. After the first hour it's £20 for 1–2 hours, and a vehicle that returns within 30 minutes gets an automatic Parking Charge Notice. From 19 October to 18 December 2026 it's at a temporary site: follow the signs to Silver Zone parking and take the first left after Lulsgate House car park"
+        },
         "sourceUrl": "https://www.bristolairport.co.uk/parking/drop-off-and-pick-up/",
-        "verifiedAt": "2026-12-12"
+        "verifiedAt": "2026-12-14"
       },
       "priorYearFeePence": 700,
       "sourceUrl": "https://www.bristolairport.co.uk/parking/drop-off-and-pick-up/",
-      "verifiedAt": "2026-11-23",
+      "verifiedAt": "2026-12-14",
       "seoTitle": "Bristol Airport drop-off charge 2026 — £8.50 fee",
       "seoDescription": "Bristol Airport drop-off: £8.50 for up to 10 minutes in the Drop Off & Pick Up car park, £100 penalty if unpaid. Free option: the Waiting Zone (1 hour)."
     },
@@ -386,8 +417,7 @@
         "name": "Long Stay car park (15-minute grace period)",
         "kind": "car-park",
         "minutesFree": 15,
-        "details": "The Long Stay car park has a 15-minute grace period you can use as a free pick-up and drop-off point; after 15 minutes the normal gate rates apply.",
-        "pickUpAllowed": true
+        "details": "The Long Stay car park has a 15-minute grace period you can use as a free pick-up and drop-off point; after 15 minutes the normal gate rates apply."
       },
       "priorYearFeePence": null,
       "sourceUrl": "https://www.belfastairport.com/parking/pick-up-and-drop-off",
@@ -429,8 +459,7 @@
       "freeAlternative": {
         "name": "Airport Waiting Zone (Callerton Parkway)",
         "minutesFree": 90,
-        "details": "Free parking for up to 90 minutes at the Airport Waiting Zone at Callerton Parkway (postcode NE13 8DN); a shuttle bus operates between the terminal and the Waiting Zone",
-        "pickUpAllowed": true
+        "details": "Free parking for up to 90 minutes at the Airport Waiting Zone at Callerton Parkway (postcode NE13 8DN); a shuttle bus operates between the terminal and the Waiting Zone"
       },
       "pickUp": {
         "sameZoneAsDropOff": true,
@@ -477,8 +506,7 @@
         "name": "Drop-off 2 car park (free for 20 minutes)",
         "kind": "car-park",
         "minutesFree": 20,
-        "details": "The Drop-off 2 car park is free for up to 20 minutes and is a seven-minute walk from the terminal; stay longer than 20 minutes and charges apply (£9 for 20 minutes to 1 hour). After you leave, you can't park there free again for two hours: re-entering within that time is charged at least £9.",
-        "pickUpAllowed": true
+        "details": "The Drop-off 2 car park is free for up to 20 minutes and is a seven-minute walk from the terminal; stay longer than 20 minutes and charges apply (£9 for 20 minutes to 1 hour). After you leave, you can't park there free again for two hours: re-entering within that time is charged at least £9."
       },
       "pickUp": {
         "sameZoneAsDropOff": true,
@@ -508,7 +536,10 @@
       "perMinuteAfterPence": 100,
       "maxChargePence": null,
       "penaltyPence": 10000,
-      "penaltyNotes": "After the first 5 minutes the charge is £1 per minute up to the 10-minute maximum stay; a £100 enforcement charge is payable by drivers who stay past 10 minutes, reduced to £60 if paid within 14 days (strictly enforced with CCTV)",
+      "penaltyTriggers": [
+        "overstay"
+      ],
+      "penaltyNotes": "If you don't pay and don't have a Blue Badge exemption, London City issues a Parking Charge Notice; its page doesn't give the amount. The £100 charge for staying past the 10-minute maximum is reduced to £60 if paid within 14 days, and the limit is strictly enforced with CCTV cameras",
       "paymentDeadline": "Midnight the following day (online, barrierless ANPR)",
       "blueBadgePolicy": "Blue Badge holders may register to get 10 minutes' free parking in the Drop-off area; use the Main Stay car park instead for 1 hour free parking if more time is needed",
       "freeAlternative": {
@@ -517,9 +548,17 @@
         "minutesFree": null,
         "details": "The DLR serves London City Airport directly: a lift connects the London City Airport DLR station platforms to the main terminal, so arriving by train reaches the terminal without ever using the paid drop-off forecourt."
       },
+      "pickUp": {
+        "sameZoneAsDropOff": false,
+        "summary": "Collecting at London City costs £10 for up to 20 minutes in the Pick-Up area (£16.90 for 20–30 minutes, £21.90 for 30 minutes to 1 hour, £29.90 for 1–2 hours, £39.90 for 2–4 hours, £59.90 for 4–8 hours and £97.90 for 8–24 hours)",
+        "where": "Follow the 'Pick-Up' signs to the designated area close to the terminal; if you need more than 20 minutes, London City says to move to the Main Stay car park. It's a cashless car park: all major credit cards are accepted except American Express",
+        "notes": null,
+        "sourceUrl": "https://www.londoncityairport.com/parking/pick-up",
+        "verifiedAt": "2026-12-14"
+      },
       "priorYearFeePence": 0,
       "sourceUrl": "https://www.londoncityairport.com/parking/drop-off",
-      "verifiedAt": "2026-11-20"
+      "verifiedAt": "2026-12-14"
     },
     {
       "airportSlug": "leeds-bradford",
@@ -553,8 +592,7 @@
       "freeAlternative": {
         "name": "One Hour Free Parking Zone",
         "minutesFree": 60,
-        "details": "Free for up to one hour, in the Mid Stay car park (follow signs for 'Mid Stay & 1 Hour Free'); approximately a five-minute walk to the terminal, including a slight incline. Charges apply if you exceed an hour or exit and re-enter",
-        "pickUpAllowed": true
+        "details": "Free for up to one hour, in the Mid Stay car park (follow signs for 'Mid Stay & 1 Hour Free'); approximately a five-minute walk to the terminal, including a slight incline. Charges apply if you exceed an hour or exit and re-enter"
       },
       "pickUp": {
         "sameZoneAsDropOff": true,
@@ -584,25 +622,32 @@
       "perMinuteAfterPence": 100,
       "maxChargePence": null,
       "penaltyPence": 10000,
+      "penaltyTriggers": [
+        "non-payment"
+      ],
       "penaltyNotes": "Rapid Drop-Off is £8 for up to 10 minutes, then £1 per minute; maximum stay 30 minutes (charges changed from 29 September 2026). A £100 Parking Charge is issued if payment is not received by midnight the day after your visit, reduced to £60 if paid within 14 days",
       "paymentDeadline": "Barrier-free — pay online by midnight the day after your visit (payment cannot be made on exit; no cash or cheque)",
       "blueBadgePolicy": "Blue Badge holders park free for up to 30 minutes at Short Stay 1 (nearest the terminal) and up to 60 minutes at Long Stay 2, for both drop-off and pick-up. General drivers pay £12 for up to 30 minutes at Short Stay 1 (£14 up to 1 hour). No separate Blue Badge concession is published for the barrierless Rapid Drop-off lane",
       "freeAlternative": {
         "name": "Long Stay 2 car park",
         "minutesFree": 60,
-        "details": "Free for up to 60 minutes for drop-off and pick-up, then £1 per minute. Long Stay 2 is a 15–20 minute walk from the terminal; the shuttle service is currently unavailable and is expected to resume in spring 2027",
-        "pickUpAllowed": true
+        "details": "Free for up to 60 minutes for drop-off and pick-up, then £1 per minute. Long Stay 2 is a 15–20 minute walk from the terminal; the shuttle service is currently unavailable and is expected to resume in spring 2027"
       },
       "pickUp": {
         "sameZoneAsDropOff": false,
         "summary": "Collecting at East Midlands costs £12 for up to 30 minutes in the Short Stay 1 car park (£14 up to 1 hour, £18 up to 2 hours, £22 up to 3 hours); Blue Badge holders park free there for the first 30 minutes",
         "where": "Rapid Drop Off is for drop-off only. Follow the signs for 'Short Stay Car Park': you can pick up or drop off in the Short Stay 1 car park",
         "notes": null,
-        "sourceUrl": "https://www.eastmidlandsairport.com/parking/pick-up-and-drop-off/",
-        "verifiedAt": "2026-12-12"
+        "freeOption": {
+          "name": "Long Stay 2 car park",
+          "minutesFree": 60,
+          "details": "East Midlands lists it for pick-up or drop-off. Take a token at the entry; after the first hour it's £1 per minute, paid by card at the exit. Long Stay 2 is a 15–20 minute walk from the terminal: the shuttle bus is currently unavailable and is expected to resume in spring 2027"
+        },
+        "sourceUrl": "https://www.eastmidlandsairport.com/getting-to-and-from/pick-up-and-drop-off/",
+        "verifiedAt": "2026-12-14"
       },
       "priorYearFeePence": null,
-      "sourceUrl": "https://www.eastmidlandsairport.com/parking/pick-up-and-drop-off/",
+      "sourceUrl": "https://www.eastmidlandsairport.com/getting-to-and-from/pick-up-and-drop-off/",
       "verifiedAt": "2026-11-20"
     },
     {
@@ -619,14 +664,16 @@
       "perMinuteAfterPence": 100,
       "maxChargePence": null,
       "penaltyPence": 5000,
+      "penaltyTriggers": [
+        "overstay"
+      ],
       "penaltyNotes": "After 15 minutes the charge is £1 per minute; a flat £50 charge applies for staying beyond the 30-minute maximum",
       "paymentDeadline": "Card only — pay at the forecourt exit barrier (contactless accepted)",
       "blueBadgePolicy": "Blue Badge holders should not use Express Drop Off; they get a 30-minute free drop-off/pick-up window in the Short Stay car park (enter the 13-digit Blue Badge number at the exit; not for commercial, hire or reward)",
       "freeAlternative": {
         "name": "Long Stay car park",
         "minutesFree": 60,
-        "details": "Free for up to one hour, with a free shuttle bus to the terminal",
-        "pickUpAllowed": true
+        "details": "Free for up to one hour, with a free shuttle bus to the terminal"
       },
       "pickUp": {
         "sameZoneAsDropOff": false,
@@ -660,8 +707,7 @@
       "freeAlternative": {
         "name": "Long Stay car park",
         "minutesFree": 10,
-        "details": "Take a ticket on entry and reinsert it at the exit barrier within 10 minutes to avoid a charge; longer stays are charged at £7 for up to one hour. Leaving and coming back in within 15 minutes is charged at least £8",
-        "pickUpAllowed": true
+        "details": "Take a ticket on entry and reinsert it at the exit barrier within 10 minutes to avoid a charge; longer stays are charged at £7 for up to one hour. Leaving and coming back in within 15 minutes is charged at least £8"
       },
       "pickUp": {
         "sameZoneAsDropOff": true,
@@ -775,8 +821,7 @@
       "freeAlternative": {
         "name": "Car Park P4 free drop-off",
         "minutesFree": 30,
-        "details": "Free for up to 30 minutes in Car Park P4 (then £2 for 30–60 minutes)",
-        "pickUpAllowed": true
+        "details": "Free for up to 30 minutes in Car Park P4 (then £2 for 30–60 minutes)"
       },
       "pickUp": {
         "sameZoneAsDropOff": true,
@@ -908,8 +953,7 @@
       "freeAlternative": {
         "name": "Free Drop Off area (Short Stay car parks)",
         "minutesFree": 15,
-        "details": "Five-minute walk to the terminal; no return within one hour. Standard rates apply beyond 15 minutes (£3.90 up to 30 minutes, tariff from 1 June 2026)",
-        "pickUpAllowed": true
+        "details": "Five-minute walk to the terminal; no return within one hour. Standard rates apply beyond 15 minutes (£3.90 up to 30 minutes, tariff from 1 June 2026)"
       },
       "pickUp": {
         "sameZoneAsDropOff": true,

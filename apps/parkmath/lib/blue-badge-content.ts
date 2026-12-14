@@ -1,6 +1,7 @@
 import { formatPence } from "@mathfamily/engine";
 import { isPublicTransportAlt, type DropOffRecord } from "@mathfamily/data";
 import { payInstruction, payInstructionWithPenalty } from "./payment";
+import { penaltyFact, penaltySentence } from "./penalty";
 
 /** How the airport's published Blue Badge policy resolves, classified ONLY from the verbatim
  *  `blueBadgePolicy` prose the dataset carries. We never invent a policy: when the official page
@@ -133,7 +134,8 @@ export function blueBadgeLeadFacts(record: DropOffRecord): string[] {
   if (record.freeAlternative) {
     facts.push(`Free for everyone: ${record.freeAlternative.name}${isPublicTransportAlt(record.freeAlternative) ? " (public transport)" : ` (${record.freeAlternative.minutesFree} min)`}`);
   }
-  if (record.penaltyPence !== null) facts.push(`Penalty if a charge goes unpaid: ${formatPence(record.penaltyPence)}`);
+  const penalty = penaltyFact(record);
+  if (penalty) facts.push(penalty);
   return facts;
 }
 
@@ -226,7 +228,7 @@ export function buildBlueBadgeFaqs(
   if (!record.isFree && record.penaltyPence !== null) {
     faqs.push({
       question: `What if I drop off without using the Blue Badge concession at ${airportName}?`,
-      answer: `The standard rules apply: ${record.penaltyNotes ?? `a penalty of ${formatPence(record.penaltyPence)} may be charged for an unpaid visit`}.${
+      answer: `The standard rules apply: ${record.penaltyNotes ?? (penaltySentence(record) ?? "").replace(/\.$/, "")}.${
         record.paymentDeadline ? ` ${payInstruction(record, airportName)}.` : ""
       } (Verified ${record.verifiedAt}.)`
     });

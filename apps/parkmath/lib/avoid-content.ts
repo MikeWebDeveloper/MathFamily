@@ -1,6 +1,7 @@
 import { formatPence } from "@mathfamily/engine";
 import { isPublicTransportAlt, type DropOffRecord, type FreeAlternative } from "@mathfamily/data";
 import { dropOffPaymentMode, payByPhrase, payInstruction, penaltyClause } from "./payment";
+import { penaltyFact, penaltyIsForNonPayment, penaltySentence } from "./penalty";
 
 /** "free for N minutes" for a car-park alternative, or the honest transport phrasing otherwise.
  *  Centralises the difference so no page hard-codes "free for {minutesFree} minutes". */
@@ -53,7 +54,8 @@ export function avoidLeadFacts(record: DropOffRecord): string[] {
           : `If you do use the forecourt: ${record.paymentDeadline}`
     );
   }
-  if (record.penaltyPence !== null) facts.push(`Penalty for an unpaid forecourt visit: ${formatPence(record.penaltyPence)}`);
+  const penalty = penaltyFact(record);
+  if (penalty) facts.push(penalty);
   return facts;
 }
 
@@ -132,7 +134,7 @@ export function buildAvoidFaqs(
     faqs.push({
       question: `If I use the ${airportName} forecourt, when do I have to pay?`,
       answer: `${whenToPay(record)}${
-        record.penaltyPence !== null ? ` Otherwise you risk a ${formatPence(record.penaltyPence)} penalty.` : ""
+        record.penaltyPence === null ? "" : penaltyIsForNonPayment(record) ? ` Otherwise you risk a ${formatPence(record.penaltyPence)} penalty.` : ` ${penaltySentence(record)}`
       } ${record.penaltyNotes ?? ""}`.trim()
     });
   }

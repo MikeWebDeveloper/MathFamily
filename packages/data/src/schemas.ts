@@ -29,6 +29,11 @@ export const DropOffRecordSchema = z
     perMinuteAfterPence: z.number().int().positive().nullable(),
     maxChargePence: z.number().int().positive().nullable(),
     penaltyPence: z.number().int().positive().nullable(),
+    // What makes the airport issue `penaltyPence`, read from its own page: not paying by the deadline,
+    // staying past the maximum stay, or stopping on red routes outside the paid area. Required with a
+    // penalty amount (refine below), so no page calls a red-route or overstay charge a penalty for
+    // not paying (Dec 2026: Bristol's £100 red-route charge was labelled "penalty if unpaid").
+    penaltyTriggers: z.array(z.enum(["non-payment", "overstay", "red-route"])).min(1).optional(),
     penaltyNotes: z.string().nullable(),
     paymentDeadline: z.string().nullable(),
     blueBadgePolicy: z.string().min(1),
@@ -45,11 +50,9 @@ export const DropOffRecordSchema = z
         name: z.string().min(1),
         kind: z.enum(["car-park", "public-transport"]).optional(),
         minutesFree: z.number().int().positive().nullable(),
-        details: z.string().min(1),
-        // Whether the airport's own page lets drivers use this free alternative to PICK UP, not only
-        // to drop off. true = the page says pick-up is allowed; false = the page says drop-off only;
-        // absent = the page doesn't say. Copy only ever offers it for pick-up when this is true.
-        pickUpAllowed: z.boolean().optional()
+        details: z.string().min(1)
+        // No pick-up flag here: this block is about dropping off. A free place to collect from lives
+        // in `pickUp.freeOption`, read from the airport's pick-up guidance (Dec 2026).
       })
       .refine((a) => (a.kind === "public-transport" ? a.minutesFree === null : a.minutesFree !== null), {
         message: "car-park free alternatives need minutesFree; public-transport ones must have minutesFree null"
@@ -70,6 +73,16 @@ export const DropOffRecordSchema = z
         where: z.string().min(1),
         // Pick-up-specific overstay or penalty rules and "don't collect in the drop-off zone" warnings.
         notes: z.string().min(1).nullable(),
+        // A free place to collect from or wait in, as the airport's pick-up guidance describes it, with
+        // its conditions (how far from the terminal, how passengers get there, charges after the free
+        // period). Absent = none verified; copy never borrows the drop-off `freeAlternative` instead.
+        freeOption: z
+          .strictObject({
+            name: z.string().min(1),
+            minutesFree: z.number().int().positive(),
+            details: z.string().min(1)
+          })
+          .optional(),
         sourceUrl: HttpUrl,
         verifiedAt: IsoDate
       })
@@ -113,8 +126,12 @@ export const DropOffRecordSchema = z
     optionsSeoTitle: z.string().min(1).optional(),
     optionsSeoDescription: z.string().min(1).optional()
   })
-  .refine((r) => r.isFree || r.bands.length > 0, { message: "non-free airports need at least one tariff band" });
+  .refine((r) => r.isFree || r.bands.length > 0, { message: "non-free airports need at least one tariff band" })
+  .refine((r) => (r.penaltyPence === null ? r.penaltyTriggers === undefined : r.penaltyTriggers !== undefined), {
+    message: "a penalty amount needs penaltyTriggers (what the airport issues it for); no amount, no triggers"
+  });
 export type DropOffRecord = z.infer<typeof DropOffRecordSchema>;
+export type PenaltyTrigger = NonNullable<DropOffRecord["penaltyTriggers"]>[number];
 export type FreeAlternative = NonNullable<DropOffRecord["freeAlternative"]>;
 export type PickUpInfo = NonNullable<DropOffRecord["pickUp"]>;
 export type BlueBadgeRegistration = NonNullable<DropOffRecord["blueBadgeRegistration"]>;

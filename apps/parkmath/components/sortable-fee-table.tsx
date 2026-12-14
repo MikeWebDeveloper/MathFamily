@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { FeeGrid, IataTile, SegmentedControl, VerifiedStamp } from "@mathfamily/ui";
+import { DROP_OFF_TABLE_COLUMNS } from "@/lib/drop-off-table";
 
 type SortKey = "fee" | "cheap" | "permin" | "az";
 
@@ -17,7 +18,11 @@ export interface DropOffRow {
   /** Display cells (already formatted strings) — indices match columns[1..n] */
   fee: string;
   perMin: string;
-  timeLimit: string;
+  /** What the headline fee covers (the first band): "15 min" | "Per entry" | "—". Not a time limit. */
+  timeIncluded: string;
+  /** The airport's maximum stay: "30 min" | "2 hours" | "—" (none recorded). */
+  maxStay: string;
+  /** Amount and what triggers it: "£100 (unpaid)" | "£100 (red route)" | "—". */
   penalty: string;
   freeAlt: string;
   /** Official airport source URL — the per-row "verified [date]" link (the freshness moat). */
@@ -67,7 +72,8 @@ export function SortableFeeTable({ rows: initialRows }: { rows: DropOffRow[] }) 
     </Link>,
     r.fee,
     r.perMin,
-    r.timeLimit,
+    r.timeIncluded,
+    r.maxStay,
     r.penalty,
     r.freeAlt,
     <VerifiedStamp
@@ -91,8 +97,8 @@ export function SortableFeeTable({ rows: initialRows }: { rows: DropOffRow[] }) 
       </div>
       <FeeGrid
         caption="Every figure is read from each airport's own official page — tap the ✓ date in any row to open the source. Click an airport for the full breakdown and the free alternative."
-        columns={["Airport", "Fee", "£/min", "Time limit", "Penalty", "Free alternative", "Verified"]}
-        numericColumns={[1, 2, 3, 4]}
+        columns={[...DROP_OFF_TABLE_COLUMNS]}
+        numericColumns={[1, 2, 3, 4, 5]}
         rows={feeGridRows}
       />
     </div>
