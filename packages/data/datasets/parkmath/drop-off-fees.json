@@ -70,6 +70,21 @@
         "sourceUrl": "https://www.gatwickairport.com/transport-options/pick-up.html",
         "verifiedAt": "2026-12-12"
       },
+      "blueBadgeRegistration": {
+        "url": "https://gatwick-app.zatpermit.com/app/login",
+        "deadline": "the day before you travel",
+        "details": [
+          "Register each time you fly, any time from three months before your flight up to the day before you travel. Gatwick says applications made on or after the day of travel may not be accepted.",
+          "Registration is on the Times24 site, which runs Gatwick's drop-off charge: create an account there the first time.",
+          "Register the number plate of the vehicle that will actually drop you off. Its owner can register it for you if they can show evidence of your Blue Badge.",
+          "Going by taxi? Ask the taxi company for the taxi's number plate in advance and register that.",
+          "Keep the confirmation email you get when the registration succeeds. In a taxi, show it to the driver as proof you're exempt.",
+          "If that vehicle has a Gatwick AutoPay account, turn AutoPay off when you use the exemption, or the drop-off charge will be taken automatically.",
+          "The exemption covers one free 30-minute drop-off session. It doesn't cover picking up: Gatwick recommends collecting from the Short Stay car parks, where normal charges apply."
+        ],
+        "sourceUrl": "https://www.gatwickairport.com/To_and_From_the_Airport",
+        "verifiedAt": "2026-12-13"
+      },
       "priorYearFeePence": null,
       "sourceUrl": "https://www.gatwickairport.com/transport-options/drop-off.html",
       "verifiedAt": "2026-11-23",

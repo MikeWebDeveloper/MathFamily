@@ -73,6 +73,22 @@ describe("DropOffRecordSchema", () => {
     expect(() => DropOffRecordSchema.parse({ ...validRecord, pentaltyPence: 5000 })).toThrow();
   });
 
+  // Blue Badge registration block (Gatwick, Dec 2026): optional, strict, at least one rule.
+  const registration = {
+    url: "https://example.com/register",
+    deadline: "the day before you travel",
+    details: ["Register each time you fly."],
+    sourceUrl: "https://example.com/faq",
+    verifiedAt: "2026-12-13"
+  };
+  it("accepts a Blue Badge registration block", () => {
+    expect(() => DropOffRecordSchema.parse({ ...validRecord, blueBadgeRegistration: registration })).not.toThrow();
+  });
+  it("rejects a Blue Badge registration block with no rules or an unknown field", () => {
+    expect(() => DropOffRecordSchema.parse({ ...validRecord, blueBadgeRegistration: { ...registration, details: [] } })).toThrow();
+    expect(() => DropOffRecordSchema.parse({ ...validRecord, blueBadgeRegistration: { ...registration, link: "x" } })).toThrow();
+  });
+
   // Public-transport free alternative: minutesFree must be null, kind set.
   it("accepts a public-transport free alternative with null minutesFree", () => {
     expect(() =>

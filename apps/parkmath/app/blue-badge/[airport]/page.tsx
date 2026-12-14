@@ -65,6 +65,8 @@ export default async function BlueBadgePage({ params }: { params: Promise<{ airp
   const { airport, record } = data;
   const kind = classifyBlueBadge(record.blueBadgePolicy);
   const fee = record.isFree ? null : record.bands[0]?.totalPence ?? null;
+  // Airport-specific registration rules (Gatwick only today); absent everywhere else.
+  const registration = record.blueBadgeRegistration;
 
   const steps = buildBlueBadgeSteps(record, airport.name);
   const faqs = buildBlueBadgeFaqs(record, airport.name);
@@ -118,11 +120,32 @@ export default async function BlueBadgePage({ params }: { params: Promise<{ airp
       <AnswerLead answer={blueBadgeAnswer(record, airport.name)}>{blueBadgeLeadFacts(record)}</AnswerLead>
       <MiniAnswerBar summary={`${airport.iata} · Blue Badge: ${blueBadgeStatusLabel(record)}`} verified />
 
+      {registration ? (
+        <Callout variant="warning" title={`Register by ${registration.deadline}`}>
+          <a href={registration.url} rel="noopener noreferrer" target="_blank" className="font-semibold text-accent-strong underline underline-offset-4">
+            Register for the free Blue Badge drop-off ↗
+          </a>{" "}
+          by {registration.deadline}.
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            {registration.details.map((detail) => (
+              <li key={detail}>{detail}</li>
+            ))}
+          </ul>
+          <span className="mt-2 block text-xs">
+            From the{" "}
+            <a href={registration.sourceUrl} rel="noopener noreferrer" target="_blank" className="underline decoration-dotted underline-offset-4 hover:text-accent-strong">
+              official {airport.name} FAQ
+            </a>
+            , verified {registration.verifiedAt}.
+          </span>
+        </Callout>
+      ) : null}
+
       <AnswerPassage question={`Is drop-off free for Blue Badge holders at ${airport.name}?`}>
         {record.isFree ? (
           <>Dropping off at {airport.name} is free for everyone, so there is no forecourt charge for a Blue Badge holder to be exempt from. {record.blueBadgePolicy}.</>
         ) : kind === "exempt" ? (
-          <>Yes — {airport.name} waives the{fee !== null ? <> {formatPence(fee)}</> : null} forecourt drop-off charge for Blue Badge holders, {blueBadgeNeedsRegistration(record.blueBadgePolicy) ? "provided the exemption is registered as the airport requires" : "provided the airport's condition is met"}. {record.blueBadgePolicy}.</>
+          <>Yes — {airport.name} waives the{fee !== null ? <> {formatPence(fee)}</> : null} forecourt drop-off charge for Blue Badge holders, {registration ? `provided the vehicle is registered by ${registration.deadline}` : blueBadgeNeedsRegistration(record.blueBadgePolicy) ? "provided the exemption is registered as the airport requires" : "provided the airport's condition is met"}. {record.blueBadgePolicy}.</>
         ) : kind === "none" ? (
           <>No — {airport.name} publishes no Blue Badge concession for the{fee !== null ? <> {formatPence(fee)}</> : null} drop-off forecourt. {record.blueBadgePolicy}.</>
         ) : (
@@ -234,7 +257,12 @@ export default async function BlueBadgePage({ params }: { params: Promise<{ airp
       })()}
 
       <SourcesBlock
-        sources={[{ label: `Official ${airport.name} drop-off page`, url: record.sourceUrl, verifiedAt: record.verifiedAt }]}
+        sources={[
+          { label: `Official ${airport.name} drop-off page`, url: record.sourceUrl, verifiedAt: record.verifiedAt },
+          ...(registration && registration.sourceUrl !== record.sourceUrl
+            ? [{ label: `Official ${airport.name} FAQ (Blue Badge registration)`, url: registration.sourceUrl, verifiedAt: registration.verifiedAt }]
+            : [])
+        ]}
         method="The Blue Badge policy, the forecourt charge and any free alternative are read verbatim from the airport's official page and re-verified on the date shown. We classify the outcome (exempt, free window, concession or none) only from that published wording — we never invent a concession the airport doesn't publish."
       />
     </article>

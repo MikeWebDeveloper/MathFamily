@@ -9,6 +9,7 @@ import {
   blueBadgeSortRank,
   blueBadgeStatusLabel,
   buildBlueBadgeFaqs,
+  blueBadgeRegistrationText,
   buildBlueBadgeSteps,
   classifyBlueBadge,
   qualifiesForBlueBadgePage,
@@ -242,5 +243,66 @@ describe("real dataset honesty guard", () => {
         expect(answer).not.toMatch(/can drop off free|are exempt|charge is waived/i);
       }
     }
+  });
+});
+
+/** Dec 2026: the Gatwick page said "register in advance" with no deadline or link, so a reader could
+ *  leave it to the day they fly and miss the exemption. The rules come from Gatwick's official FAQ
+ *  and live only on the Gatwick record. */
+describe("Gatwick Blue Badge registration (Dec 2026)", () => {
+  async function real() {
+    const { loadDropOffDataset, loadAirports } = await import("@mathfamily/data");
+    const names = new Map(loadAirports().map((a) => [a.slug, a.name]));
+    return loadDropOffDataset().records.map((r) => ({ r, name: names.get(r.airportSlug) ?? r.airportSlug }));
+  }
+
+  it("states the deadline, link and each rule in the top answer, the steps and the FAQ", async () => {
+    const { r, name } = (await real()).find((x) => x.r.airportSlug === "gatwick")!;
+    const reg = r.blueBadgeRegistration!;
+    expect(reg.url).toBe("https://gatwick-app.zatpermit.com/app/login");
+    expect(reg.sourceUrl).toBe("https://www.gatwickairport.com/To_and_From_the_Airport");
+
+    const text = blueBadgeRegistrationText(r)!;
+    expect(text).toContain(`Register for the free Blue Badge drop-off at ${reg.url} by the day before you travel.`);
+    expect(text).toMatch(/each time you fly/);
+    expect(text).toMatch(/on or after the day of travel may not be accepted/);
+    expect(text).toMatch(/number plate of the vehicle that will actually drop you off/);
+    expect(text).toMatch(/taxi's number plate in advance/);
+    expect(text).toMatch(/Keep the confirmation email/);
+    expect(text).toMatch(/turn AutoPay off/);
+    expect(text).toMatch(/one free 30-minute drop-off session\. It doesn't cover picking up/);
+
+    expect(blueBadgeAnswer(r, name)).toContain("when the vehicle is registered by the day before you travel");
+    expect(blueBadgeLeadFacts(r)).toContain("How: register online by the day before you travel (details below)");
+    expect(buildBlueBadgeSteps(r, name)[1]?.text).toBe(text);
+
+    const faqs = buildBlueBadgeFaqs(r, name);
+    expect(faqs[0]?.answer).toContain("once the vehicle is registered by the day before you travel");
+    expect(faqs[0]?.answer).toContain(`registration rules verified ${reg.verifiedAt}`);
+    const claim = faqs.find((f) => f.question.startsWith("How do Blue Badge holders claim"))!;
+    expect(claim.answer).toBe(`${text} (Verified ${reg.verifiedAt}, per the official ${name} guidance.)`);
+  });
+
+  it("keeps Gatwick's registration rules off every other airport", async () => {
+    const others = (await real()).filter((x) => x.r.airportSlug !== "gatwick");
+    expect(others.length).toBeGreaterThan(0);
+    for (const { r, name } of others) {
+      expect(r.blueBadgeRegistration).toBeUndefined();
+      expect(blueBadgeRegistrationText(r)).toBeNull();
+      const out = [
+        blueBadgeAnswer(r, name),
+        ...blueBadgeLeadFacts(r),
+        ...buildBlueBadgeSteps(r, name).map((s) => s.text),
+        ...buildBlueBadgeFaqs(r, name).map((f) => f.answer)
+      ].join("\n");
+      expect(out, r.airportSlug).not.toMatch(/zatpermit|Times24|AutoPay|day before you travel|each time you fly/i);
+    }
+  });
+
+  it("leaves the wording unchanged for an airport that needs registration but publishes no block", () => {
+    expect(exemptRecord.blueBadgeRegistration).toBeUndefined();
+    expect(blueBadgeAnswer(exemptRecord, "Heathrow")).toContain("when the exemption is registered as the airport requires");
+    expect(blueBadgeLeadFacts(exemptRecord)).toContain("How: register the vehicle/badge as the airport's page requires");
+    expect(buildBlueBadgeFaqs(exemptRecord, "Heathrow")[0]?.answer).toContain("once the exemption is registered as required");
   });
 });

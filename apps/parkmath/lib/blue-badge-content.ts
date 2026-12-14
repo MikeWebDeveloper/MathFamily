@@ -45,6 +45,15 @@ export function blueBadgeNeedsRegistration(policy: string): boolean {
   return /\bregist(?:er|ered|ration)\b|\bapply\b/i.test(policy);
 }
 
+/** The airport's own registration rules as one paragraph, link and deadline first. Only a record
+ *  that carries `blueBadgeRegistration` gets one (Gatwick); null for every other airport, so no
+ *  airport inherits another's deadline, link or AutoPay rule. */
+export function blueBadgeRegistrationText(record: Pick<DropOffRecord, "blueBadgeRegistration">): string | null {
+  const reg = record.blueBadgeRegistration;
+  if (!reg) return null;
+  return `Register for the free Blue Badge drop-off at ${reg.url} by ${reg.deadline}. ${reg.details.join(" ")}`;
+}
+
 /** The headline drop-off fee (first/standard band), or null when free / unbanded. */
 function headlinePence(record: Pick<DropOffRecord, "isFree" | "bands">): number | null {
   if (record.isFree) return null;
@@ -74,7 +83,13 @@ export function blueBadgeAnswer(record: DropOffRecord, airportName: string): str
     case "exempt":
       return `Blue Badge holders can drop off free at ${airportName}${
         feeStr ? ` — the ${feeStr} forecourt charge is waived` : ""
-      } ${blueBadgeNeedsRegistration(record.blueBadgePolicy) ? "when the exemption is registered as the airport requires" : "when the airport's condition is met"}: ${record.blueBadgePolicy}.`;
+      } ${
+        record.blueBadgeRegistration
+          ? `when the vehicle is registered by ${record.blueBadgeRegistration.deadline}`
+          : blueBadgeNeedsRegistration(record.blueBadgePolicy)
+            ? "when the exemption is registered as the airport requires"
+            : "when the airport's condition is met"
+      }: ${record.blueBadgePolicy}.`;
     case "free-window":
       return `${airportName} gives Blue Badge holders a free window rather than waiving the${
         feeStr ? ` ${feeStr}` : ""
@@ -113,7 +128,8 @@ export function blueBadgeLeadFacts(record: DropOffRecord): string[] {
 
   facts.push(`Blue Badge outcome: ${blueBadgeStatusLabel(record)}`);
   if (fee !== null) facts.push(`Standard forecourt charge: ${formatPence(fee)}`);
-  if (kind === "exempt" && blueBadgeNeedsRegistration(record.blueBadgePolicy)) facts.push("How: register the vehicle/badge as the airport's page requires");
+  if (kind === "exempt" && record.blueBadgeRegistration) facts.push(`How: register online by ${record.blueBadgeRegistration.deadline} (details below)`);
+  else if (kind === "exempt" && blueBadgeNeedsRegistration(record.blueBadgePolicy)) facts.push("How: register the vehicle/badge as the airport's page requires");
   if (record.freeAlternative) {
     facts.push(`Free for everyone: ${record.freeAlternative.name}${isPublicTransportAlt(record.freeAlternative) ? " (public transport)" : ` (${record.freeAlternative.minutesFree} min)`}`);
   }
@@ -153,7 +169,7 @@ export function buildBlueBadgeSteps(
         : kind === "free-window"
           ? "Use the named car park and validate the badge"
           : "Follow the published concession",
-    text: record.blueBadgePolicy
+    text: blueBadgeRegistrationText(record) ?? record.blueBadgePolicy
   });
 
   if (record.paymentDeadline) {
@@ -180,15 +196,20 @@ export function buildBlueBadgeFaqs(
     answer: record.isFree
       ? `Dropping off at ${airportName} is free for everyone, Blue Badge or not. ${record.blueBadgePolicy}. (Verified ${record.verifiedAt}, per the official ${airportName} page.)`
       : kind === "exempt"
-        ? `Yes — Blue Badge holders can drop off free${fee !== null ? ` (the ${formatPence(fee)} charge is waived)` : ""} ${blueBadgeNeedsRegistration(record.blueBadgePolicy) ? "once the exemption is registered as required" : "when the airport's condition is met"}. ${record.blueBadgePolicy}. (Verified ${record.verifiedAt}.)`
+        ? record.blueBadgeRegistration
+          ? `Yes — Blue Badge holders can drop off free${fee !== null ? ` (the ${formatPence(fee)} charge is waived)` : ""} once the vehicle is registered by ${record.blueBadgeRegistration.deadline}. ${record.blueBadgePolicy}. (Verified ${record.verifiedAt}; registration rules verified ${record.blueBadgeRegistration.verifiedAt}.)`
+          : `Yes — Blue Badge holders can drop off free${fee !== null ? ` (the ${formatPence(fee)} charge is waived)` : ""} ${blueBadgeNeedsRegistration(record.blueBadgePolicy) ? "once the exemption is registered as required" : "when the airport's condition is met"}. ${record.blueBadgePolicy}. (Verified ${record.verifiedAt}.)`
         : kind === "none"
           ? `No — ${airportName} publishes no Blue Badge concession for the drop-off forecourt. ${record.blueBadgePolicy}. (Verified ${record.verifiedAt}.)`
           : `Not outright — ${airportName} doesn't waive the${fee !== null ? ` ${formatPence(fee)}` : ""} charge, but publishes a concession: ${record.blueBadgePolicy}. (Verified ${record.verifiedAt}.)`
   });
 
+  const registration = blueBadgeRegistrationText(record);
   faqs.push({
     question: `How do Blue Badge holders claim the concession at ${airportName}?`,
-    answer: blueBadgeHasProcess(record)
+    answer: registration && record.blueBadgeRegistration
+      ? `${registration} (Verified ${record.blueBadgeRegistration.verifiedAt}, per the official ${airportName} guidance.)`
+      : blueBadgeHasProcess(record)
       ? `${record.blueBadgePolicy}. (Verified ${record.verifiedAt}, per the official ${airportName} page.)`
       : `${airportName}'s official page describes no specific process. ${record.blueBadgePolicy}. (Verified ${record.verifiedAt}.)`
   });

@@ -74,6 +74,22 @@ export const DropOffRecordSchema = z
         verifiedAt: IsoDate
       })
       .optional(),
+    // How to register for a Blue Badge drop-off exemption, for airports that require it in advance,
+    // read from the airport's own guidance (Gatwick: register by the day before you travel, each
+    // time you fly). Absent = the page falls back to the `blueBadgePolicy` prose alone. Rules here
+    // belong to this airport only and are never copied to another record.
+    blueBadgeRegistration: z
+      .strictObject({
+        // Where the airport's own page sends holders to register (its link followed to the end).
+        url: HttpUrl,
+        // The last day the airport accepts a registration, in its own terms.
+        deadline: z.string().min(1),
+        // Each rule as a full sentence, in the order a holder needs them.
+        details: z.array(z.string().min(1)).min(1),
+        sourceUrl: HttpUrl,
+        verifiedAt: IsoDate
+      })
+      .optional(),
     priorYearFeePence: z.number().int().nonnegative().nullable(),
     sourceUrl: HttpUrl,
     verifiedAt: IsoDate,
@@ -101,6 +117,7 @@ export const DropOffRecordSchema = z
 export type DropOffRecord = z.infer<typeof DropOffRecordSchema>;
 export type FreeAlternative = NonNullable<DropOffRecord["freeAlternative"]>;
 export type PickUpInfo = NonNullable<DropOffRecord["pickUp"]>;
+export type BlueBadgeRegistration = NonNullable<DropOffRecord["blueBadgeRegistration"]>;
 
 /** A free alternative is "public transport" (rail/DLR/tram to the terminal) when its kind says so.
  *  Absent kind is treated as the legacy default: a car park with free minutes. */
