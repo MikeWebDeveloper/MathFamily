@@ -101,8 +101,8 @@ export default function PressPage() {
             <>
               The most you can now pay to drop off at a UK airport is{" "}
               <strong className="text-ink">{dearestOverstay.worstCaseLabel}</strong> at{" "}
-              {dearestOverstay.airportName} &mdash; the {dearestOverstay.fee} forecourt price is a
-              teaser that steps up once you pass the included window. Meanwhile {freeCount} of{" "}
+              {dearestOverstay.airportName} &mdash; the {dearestOverstay.fee} headline fee steps up once
+              you pass the included window. Meanwhile {freeCount} of{" "}
               {rows.length} major UK airports still let you drop off free.{" "}
             </>
           ) : (
@@ -146,7 +146,7 @@ export default function PressPage() {
             <li>
               Dearest worst-case drop-off in the UK:{" "}
               <strong className="text-ink">{dearestOverstay.worstCaseLabel}</strong> at{" "}
-              {dearestOverstay.airportName} (the {dearestOverstay.fee} forecourt price steps up past the
+              {dearestOverstay.airportName} (the {dearestOverstay.fee} headline fee steps up past the
               included window).
             </li>
           ) : null}

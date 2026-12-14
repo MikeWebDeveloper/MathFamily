@@ -33,7 +33,9 @@ export function DropOffCalculator({
       className="mf-edge rounded-card bg-card p-6"
       style={{ boxShadow: "var(--shadow-card)" }}
     >
-      <h2 className="text-lg font-semibold text-ink">How long will you stop?</h2>
+      {/* "to drop off": on pages where it follows the pick-up section (London City, Dec 2026) a bare
+          "How long will you stop?" read as if the drop-off price applied to collecting. */}
+      <h2 className="text-lg font-semibold text-ink">How long will you stop to drop off?</h2>
       <div className="mt-5 flex items-center gap-4">
         <RangeSlider
           min={1}

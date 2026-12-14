@@ -10,7 +10,8 @@ import { DropOffCalculatorBridge } from "@/components/drop-off-calculator-bridge
 import { DropOffParkingBridge } from "@/components/drop-off-bridge";
 import { HolidayExtrasCard } from "@/components/holiday-extras-card";
 import { StickyBookingBar } from "@/components/sticky-booking-bar";
-import { bandPriceParenthetical, buildDropOffFaqs, dropOffChangeNote, dropOffHowToPay, dropOffPaymentMode, dropOffTimeLimitNote, freshnessDelta, isPerEntryTariff, nearbyDropOffComparison, payByPhrase, paymentDeadlineChip, searchName, trendNote } from "@/lib/content";
+import { bandPriceParenthetical, buildDropOffFaqs, dropOffAllowanceNote, dropOffChangeNote, dropOffComparisonLead, dropOffHowToPay, dropOffPaymentMode, dropOffTimeLimitNote, freshnessDelta, isPerEntryTariff, nearbyDropOffComparison, payByPhrase, paymentDeadlineChip, pickUpAnswer, pickUpUnverifiedAnswer, searchName, trendNote } from "@/lib/content";
+import { penaltyChip, penaltyFact, penaltyTriggerSentence, penaltyTriggerShort } from "@/lib/penalty";
 import { airportHasParkingVsDropOff, dropOffParkingBridge } from "@/lib/parking-vs-drop-off-content";
 import { dropOffMeta } from "@/lib/seo-meta";
 import { dropOffVerifiedSentence, pageDates } from "@/lib/page-dates";
@@ -60,6 +61,11 @@ export default async function DropOffPage({ params }: { params: Promise<{ airpor
   const faqs = buildDropOffFaqs(record, airport.name);
   const timeLimitNote = dropOffTimeLimitNote(record);
   const payGuide = dropOffHowToPay(record, airport.name);
+  // Collecting is often a different zone, tariff and time limit from dropping off: shown from the
+  // separately verified pickUp block (the same text the pick-up FAQ / FAQPage JSON-LD uses), or, when
+  // pick-up isn't verified, a pointer to the airport's official page with no price or zone guessed.
+  const pickUpText = pickUpAnswer(record, airport.name);
+  const pickUpUnverified = record.pickUp ? null : pickUpUnverifiedAnswer(record, airport.name);
   const payBy = payByPhrase(record);
   const payMode = dropOffPaymentMode(record);
   const trend = trendNote(record);
@@ -129,7 +135,7 @@ export default async function DropOffPage({ params }: { params: Promise<{ airpor
       {!record.isFree ? (
         <div className="flex flex-wrap gap-2">
           {record.maxStayMinutes !== null ? <CaveatChip>Max stay {record.maxStayMinutes} min</CaveatChip> : null}
-          {record.penaltyPence !== null ? <CaveatChip>{formatPence(record.penaltyPence)} penalty if unpaid</CaveatChip> : null}
+          {penaltyChip(record) ? <CaveatChip>{penaltyChip(record)}</CaveatChip> : null}
           {record.paymentDeadline && /online/i.test(record.paymentDeadline) ? <CaveatChip>Pay online — no barrier</CaveatChip> : null}
           {paymentDeadlineChip(record) ? <CaveatChip>{paymentDeadlineChip(record)}</CaveatChip> : null}
         </div>
@@ -138,12 +144,12 @@ export default async function DropOffPage({ params }: { params: Promise<{ airpor
       <AnswerLead
         answer={
           record.isFree
-            ? `Dropping off at ${airport.name} is free at the forecourt.`
+            ? `Dropping off at ${airport.name} is free in the designated drop-off area.`
             : `Dropping off at ${airport.name} costs ${record.feeSummary.charAt(0).toLowerCase()}${record.feeSummary.slice(1)}.`
         }
       >
         {[
-          ...(record.penaltyPence !== null ? [`Penalty if unpaid: ${formatPence(record.penaltyPence)}`] : []),
+          ...(penaltyFact(record) ? [penaltyFact(record)!] : []),
           ...(record.freeAlternative ? [`Free alternative: ${record.freeAlternative.name}${isPublicTransportAlt(record.freeAlternative) ? " (public transport)" : ` (${record.freeAlternative.minutesFree} min)`}`] : []),
           ...(paymentDeadlineChip(record) ? [paymentDeadlineChip(record)!] : [])
         ]}
@@ -153,7 +159,7 @@ export default async function DropOffPage({ params }: { params: Promise<{ airpor
         <AnswerCard
           label="Current drop-off charge"
           value={record.isFree ? "Free" : formatPence(record.bands[0]?.totalPence ?? 0)}
-          note={record.isFree ? "No forecourt charge" : record.bands[0] ? `for up to ${record.bands[0].upToMinutes} min` : undefined}
+          note={record.isFree ? "No forecourt charge" : (dropOffAllowanceNote(record) ?? undefined)}
           footer={
             <span className="inline-block rounded bg-white/90 dark:bg-card/90 px-1.5">
               <VerifiedStamp verifiedAt={record.verifiedAt} sourceUrl={record.sourceUrl} sourceLabel={`Official ${airport.name} page`} />
@@ -195,7 +201,7 @@ export default async function DropOffPage({ params }: { params: Promise<{ airpor
         <div className="flex flex-wrap gap-3" role="region" aria-label="Charge and penalty at a glance">
           <div className="flex items-center gap-2 rounded-lg border border-ink/10 bg-surface-muted px-3 py-2 text-sm">
             <span className="font-bold text-ink">{formatPence(record.bands[0]?.totalPence ?? 0)}</span>
-            {record.bands[0] ? <span className="text-ink-muted">· {record.bands[0].upToMinutes} min</span> : null}
+            {record.bands[0] ? <span className="text-ink-muted">· {isPerEntryTariff(record) ? "per entry" : `${record.bands[0].upToMinutes} min`}</span> : null}
             <span className="text-xs text-ink-muted ml-1">charge</span>
           </div>
           <div className="flex items-center gap-2 rounded-lg border border-warning/30 bg-warning/8 px-3 py-2 text-sm">
@@ -205,7 +211,7 @@ export default async function DropOffPage({ params }: { params: Promise<{ airpor
               <line x1="12" y1="17" x2="12.01" y2="17"/>
             </svg>
             <span className="font-bold text-warning-strong">{formatPence(record.penaltyPence)}</span>
-            <span className="text-xs text-ink-muted">penalty if unpaid</span>
+            <span className="text-xs text-ink-muted">penalty {penaltyTriggerShort(record)}</span>
           </div>
         </div>
       ) : null}
@@ -225,8 +231,8 @@ export default async function DropOffPage({ params }: { params: Promise<{ airpor
 
       <AnswerPassage question={`What does it cost to drop someone off at ${airport.name}?`}>
         {record.isFree
-          ? <>Dropping off at {airport.name} is free at the forecourt — no charge applies when using the designated drop-off zone. This is an official, date-stamped snapshot read directly from the airport's published page and verified {record.verifiedAt}.{record.freeAlternative ? <> The {record.freeAlternative.name} also provides free waiting for up to {record.freeAlternative.minutesFree} minutes.</> : " Always check the airport's own page for any changes before you travel."}</>
-          : <>{airport.name} levies a charge to use the drop-off forecourt: {record.feeSummary.charAt(0).toLowerCase()}{record.feeSummary.slice(1)}{bandPriceParenthetical(record) ? <> ({bandPriceParenthetical(record)})</> : ""}{record.penaltyPence !== null ? <>; unpaid visits incur a {formatPence(record.penaltyPence)} penalty charge</> : ""}. {record.freeAlternative ? (isPublicTransportAlt(record.freeAlternative) ? <>A free alternative is to arrive by the {record.freeAlternative.name}, which reaches the terminal without using the forecourt.</> : <>A free alternative, {record.freeAlternative.name}, is available for {record.freeAlternative.minutesFree} minutes.</>) : <>No published free-forecourt alternative is available.</>} All figures are official, date-stamped snapshots read from the airport's own published page and verified {record.verifiedAt}.</>}
+          ? <>{airport.name} has a free drop-off option: {record.feeSummary.charAt(0).toLowerCase()}{record.feeSummary.slice(1)}. This is an official, date-stamped snapshot read directly from the airport's published page and verified {record.verifiedAt}.{record.freeAlternative && !isPublicTransportAlt(record.freeAlternative) ? <> {record.freeAlternative.details.trim().replace(/([^.!?])$/, "$1.")}</> : " Always check the airport's own page for any changes before you travel."}</>
+          : <>{airport.name} levies a charge to use the drop-off forecourt: {record.feeSummary.charAt(0).toLowerCase()}{record.feeSummary.slice(1)}{bandPriceParenthetical(record) ? <> ({bandPriceParenthetical(record)})</> : ""}{record.penaltyPence !== null ? <>; a {formatPence(record.penaltyPence)} penalty applies {penaltyTriggerSentence(record)}</> : ""}. {record.freeAlternative ? (isPublicTransportAlt(record.freeAlternative) ? <>A free alternative is to arrive by the {record.freeAlternative.name}, which reaches the terminal without using the forecourt.</> : <>A free alternative, {record.freeAlternative.name}, is available for {record.freeAlternative.minutesFree} minutes.</>) : <>No published free-forecourt alternative is available.</>} All figures are official, date-stamped snapshots read from the airport's own published page and verified {record.verifiedAt}.</>}
       </AnswerPassage>
 
       {trend ? <p className="text-sm font-medium text-warning">{trend}</p> : null}
@@ -241,6 +247,18 @@ export default async function DropOffPage({ params }: { params: Promise<{ airpor
         <Callout variant="free" title={`The free alternative: ${record.freeAlternative.name}`}>
           {isPublicTransportAlt(record.freeAlternative) ? <>{record.freeAlternative.details}</> : <>Free for {record.freeAlternative.minutesFree} minutes. {record.freeAlternative.details}</>}
         </Callout>
+      ) : null}
+
+      {(pickUpText && record.pickUp) || pickUpUnverified ? (
+        <section className="space-y-2" aria-labelledby="picking-up">
+          <h2 id="picking-up" className="mf-underline-grow text-xl font-semibold text-ink">Picking someone up at {sn} Airport</h2>
+          <p className="text-sm text-ink-muted">{pickUpText ?? pickUpUnverified?.text}</p>
+          <p className="text-sm">
+            <a href={record.pickUp?.sourceUrl ?? pickUpUnverified?.url} rel="noopener" className="font-medium text-accent-strong underline underline-offset-2 hover:text-ink">
+              {record.pickUp ? "Pick-up options on the official" : "Check the official"} {airport.name} page
+            </a>
+          </p>
+        </section>
       ) : null}
 
       {!record.isFree && !isPerEntryTariff(record) ? (
@@ -273,9 +291,7 @@ export default async function DropOffPage({ params }: { params: Promise<{ airpor
       {comparisonRows.length > 0 ? (
         <section className="space-y-3">
           <AnswerPassage question={`How does ${sn} compare to other UK airports for drop-off charges?`}>
-            {record.isFree
-              ? `${sn} Airport lets you drop off free.`
-              : `${sn} Airport charges ${formatPence(record.bands[0]?.totalPence ?? 0)} to drop off, for up to ${record.bands[0]?.upToMinutes ?? 0} minutes.`}{" "}
+            {dropOffComparisonLead(record, sn)}{" "}
             Here&apos;s how that compares to the UK&apos;s busiest airport and the nearest other airports — every figure read from that airport&apos;s own official page.
           </AnswerPassage>
           <ul className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-3">

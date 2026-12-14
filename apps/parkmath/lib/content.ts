@@ -1,5 +1,7 @@
 import { formatPence, loungeBreakEven, nearestAirports } from "@mathfamily/engine";
 import { dropOffPaymentMode, payByPhrase } from "./payment";
+import { penaltyCell, penaltyIsForNonPayment, penaltySentence, penaltyTriggerSentence } from "./penalty";
+import { formatMaxStay } from "./drop-off-table";
 export { dropOffPaymentMode, payByPhrase, paymentDeadlineChip, type DropOffPaymentMode } from "./payment";
 import { isPublicTransportAlt, type Airport, type DropOffRecord, type LoungeRecord, type PriorityPassTier } from "@mathfamily/data";
 
@@ -38,8 +40,98 @@ export function dropOffTimeLimitNote(record: DropOffRecord): string | null {
   if (overage) {
     return `The headline ${formatPence(first.totalPence)} covers up to ${first.upToMinutes} minutes; after that it's ${overage}${maxStay}.`;
   }
-  const cap = record.maxStayMinutes ?? first.upToMinutes;
-  return `You get up to ${cap} minutes for the ${formatPence(first.totalPence)} charge — there is no cheaper shorter band, so a 2-minute stop costs the same as the full ${cap} minutes.`;
+  // The first band is a price, not a time limit (Dec 2026): only call it the whole allowance when the
+  // airport's maximum stay is the same length. Prestwick's £4.50 covers 60 minutes of a 24-hour
+  // maximum stay; Newcastle publishes no maximum stay at all.
+  const fee = formatPence(first.totalPence);
+  if (record.maxStayMinutes === first.upToMinutes) {
+    return `You get up to ${first.upToMinutes} minutes for the ${fee} charge, which is also the maximum stay — there is no cheaper shorter band, so a 2-minute stop costs the same as the full ${first.upToMinutes} minutes.`;
+  }
+  const limit =
+    record.maxStayMinutes !== null
+      ? `The maximum stay is ${record.maxStayMinutes} minutes.`
+      : "ParkMath hasn't recorded a maximum stay, so check the official page before staying longer.";
+  return `The ${fee} charge covers up to ${first.upToMinutes} minutes — there is no cheaper shorter band, so a 2-minute stop costs the same. ${limit}`;
+}
+
+function asSentence(text: string): string {
+  const t = text.trim();
+  return /[.!?]$/.test(t) ? t : `${t}.`;
+}
+
+/**
+ * What a driver collecting someone needs, read only from the record's separately verified `pickUp`
+ * block: the pick-up tariff and limit, where to go, pick-up-specific charges, and any free option
+ * the airport's pick-up guidance gives. Null when pick-up isn't verified for the airport, so no page
+ * ever falls back to the drop-off zone or its tariff. Nothing here is built from a drop-off field:
+ * until Dec 2026 the drop-off `freeAlternative` was offered as "can also be used to pick up: free
+ * for N minutes", which promised Bristol drivers free pick-up at a Waiting Zone the airport describes
+ * as a place to wait before collecting from its paid car park. Shared by the visible section and the
+ * FAQ/JSON-LD.
+ */
+export function pickUpAnswer(record: DropOffRecord, airportName: string): string | null {
+  const p = record.pickUp;
+  if (!p) return null;
+  // The details carry the conditions (distance, bus, charges after the free period, re-entry rules),
+  // so they always travel with the offer.
+  const free = p.freeOption
+    ? ` Free option: the ${p.freeOption.name}, free for the first ${p.freeOption.minutesFree} minutes. ${asSentence(p.freeOption.details)}`
+    : "";
+  return `${asSentence(p.summary)} ${asSentence(p.where)}${p.notes ? ` ${asSentence(p.notes)}` : ""}${free} Verified ${p.verifiedAt} against the official ${airportName} page.`;
+}
+
+/**
+ * The pick-up answer for an airport whose pick-up arrangements haven't been verified: no price, no
+ * zone and no assumption that collecting works like dropping off, only a pointer to the airport's
+ * own official page (`sourceUrl`, the page the rest of the record is read from).
+ */
+export function pickUpUnverifiedAnswer(record: DropOffRecord, airportName: string): { text: string; url: string } {
+  return {
+    text: `ParkMath hasn't verified where to pick up at ${airportName} or what it costs. Collecting can use a different area, price and time limit from dropping off, so don't assume the drop-off zone or its charge applies: check the official ${airportName} page before you go.`,
+    url: record.sourceUrl
+  };
+}
+
+/**
+ * What the headline drop-off fee buys: "per entry" for a flat per-entry tariff (Heathrow's £7 is
+ * charged each time a vehicle enters a drop-off zone, so "for up to 1 min" misstates it), otherwise
+ * "for up to N min". Null when the record is free or has no band.
+ */
+export function dropOffAllowanceNote(record: DropOffRecord): string | null {
+  const first = record.bands[0];
+  if (record.isFree || !first) return null;
+  return isPerEntryTariff(record) ? "per entry" : `for up to ${first.upToMinutes} min`;
+}
+
+/** Lead sentence of the "How does <airport> compare …?" passage on the drop-off page. */
+export function dropOffComparisonLead(record: DropOffRecord, sn: string): string {
+  if (record.isFree) return `${sn} Airport lets you drop off free.`;
+  const fee = formatPence(record.bands[0]?.totalPence ?? 0);
+  if (isPerEntryTariff(record)) return `${sn} Airport charges ${fee} each time a vehicle enters the drop-off zone.`;
+  return `${sn} Airport charges ${fee} to drop off, for up to ${record.bands[0]?.upToMinutes ?? 0} minutes.`;
+}
+
+/**
+ * The answer to "What happens if you don't pay the <airport> drop-off fee?". States a penalty for not
+ * paying only when the airport issues the recorded penalty for that; otherwise says how payment works
+ * (at a barrier there's no deadline to miss) or that ParkMath hasn't recorded a non-payment penalty,
+ * then what the recorded penalty is actually for. Pure.
+ */
+export function dropOffNonPaymentAnswer(record: DropOffRecord, airportName: string): string {
+  if (penaltyIsForNonPayment(record)) {
+    return `The penalty is ${formatPence(record.penaltyPence!)}. ${record.penaltyNotes ?? ""}`.trim();
+  }
+  // Free airports: only the airport's own notes (no charge to pay).
+  if (record.isFree) return record.penaltyNotes ?? "";
+  const search = searchName(airportName);
+  const how =
+    dropOffPaymentMode(record) === "pay-on-exit"
+      ? "You pay as you leave the drop-off zone, so there's no payment deadline to miss."
+      : `ParkMath hasn't recorded a penalty amount for not paying the ${search} drop-off charge: check the official ${airportName} page.`;
+  const why =
+    record.penaltyPence !== null ? ` ${airportName}'s ${formatPence(record.penaltyPence)} penalty is ${penaltyTriggerSentence(record)}.` : "";
+  const notes = record.penaltyNotes ? ` ${record.penaltyPence !== null ? "" : "Also note: "}${asSentence(record.penaltyNotes)}` : "";
+  return `${how}${why}${notes}`;
 }
 
 export function buildDropOffFaqs(record: DropOffRecord, airportName: string): { question: string; answer: string }[] {
@@ -47,7 +139,7 @@ export function buildDropOffFaqs(record: DropOffRecord, airportName: string): { 
   // Number-first headline used by the conversational/AEO Q (matches "how much does it cost to drop
   // off at <airport>" pos 9, the exact phrasing answer engines extract — intel §1).
   const headline = record.isFree
-    ? `Dropping off at ${search} Airport is free at the forecourt`
+    ? `Dropping off at ${search} Airport is free in the designated drop-off area`
     : `It costs ${formatPence(record.bands[0]?.totalPence ?? 0)} to drop off at ${search} Airport — ${record.feeSummary.charAt(0).toLowerCase()}${record.feeSummary.slice(1)}`;
   const faqs: { question: string; answer: string }[] = [
     // Q1 matches the dominant query phrasing ("how much is it to drop off at <airport>") and uses the
@@ -98,13 +190,14 @@ export function buildDropOffFaqs(record: DropOffRecord, airportName: string): { 
     });
   }
 
-  // Penalty / PCN question — distinct per airport (Heathrow £80→£40 PCN, Bristol/Southend red-route
-  // £100). Surfaces the real consequence of not paying, a high-intent query.
+  // Penalty / PCN question — a high-intent query. The answer states a penalty for not paying only when
+  // the airport issues it for that (`penaltyTriggers`). Until Dec 2026 it answered "The penalty is
+  // £100" for Bristol, whose £100 is for stopping on red routes while its car park takes payment at
+  // the exit barrier; overstay-only charges (Luton, London City) were presented the same way.
   if (record.penaltyPence !== null || record.penaltyNotes) {
-    const penaltyLine = record.penaltyPence !== null ? `The penalty is ${formatPence(record.penaltyPence)}. ` : "";
     faqs.push({
       question: `What happens if you don't pay the ${search} drop-off fee?`,
-      answer: `${penaltyLine}${record.penaltyNotes ?? "A Parking Charge Notice may be issued for non-payment."}`.trim()
+      answer: dropOffNonPaymentAnswer(record, airportName)
     });
   }
 
@@ -113,23 +206,18 @@ export function buildDropOffFaqs(record: DropOffRecord, airportName: string): { 
     answer: record.blueBadgePolicy
   });
 
-  // Pick-up Q-match. GSC shows real, unaddressed pick-up demand on these pages ("free pick up
-  // <airport>", "how much is pick up at <airport>") — the official source page covers BOTH actions
-  // ("…/pick-up-and-drop-off/"), and pick-up uses the same forecourt charge. Answer is built only
-  // from verified fields: the forecourt charge applies equally, and any free alternative doubles as
-  // a free pick-up/waiting zone. Never fabricates a separate pick-up tariff.
-  if (!record.isFree) {
-    const alt = record.freeAlternative;
-    const freeLine = alt
-      ? isPublicTransportAlt(alt)
-        ? ` For a free pick-up, arrive by the ${alt.name} instead of the forecourt.`
-        : ` For free pick-up, the ${alt.name} gives ${alt.minutesFree} minutes free.`
-      : "";
-    faqs.push({
-      question: `How much is pick-up at ${search} Airport?`,
-      answer: `Pick-up uses the same forecourt as drop-off, so the same charge applies: ${record.feeSummary.charAt(0).toLowerCase()}${record.feeSummary.slice(1)}.${freeLine} Verified ${record.verifiedAt} against the official ${airportName} page.`.trim()
-    });
-  }
+  // Pick-up Q-match. GSC shows real pick-up demand on these pages ("free pick up <airport>", "how
+  // much is pick up at <airport>"). Until Dec 2026 this answered "pick-up uses the same forecourt as
+  // drop-off" for EVERY charging airport and offered the free drop-off alternative for pick-up, which
+  // sent Manchester drivers to the Drop Off Zone (£100 charge for collecting there) and to the
+  // drop-off-only JetParks 1. The answer is now built only from the record's separately verified
+  // `pickUp` block. With no verified pick-up data it points to the airport's official page instead
+  // of guessing (no price, no zone, no "same as drop-off").
+  const unverified = pickUpUnverifiedAnswer(record, airportName);
+  faqs.push({
+    question: `How much is pick-up at ${search} Airport?`,
+    answer: pickUpAnswer(record, airportName) ?? `${unverified.text} Official page: ${unverified.url}`
+  });
 
   if (record.freeAlternative) {
     const alt = record.freeAlternative;
@@ -144,7 +232,7 @@ export function buildDropOffFaqs(record: DropOffRecord, airportName: string): { 
     // Covers the "how to avoid the <airport> drop-off charge" query the title targets (e.g. Southend).
     faqs.push({
       question: `How do I avoid the ${search} drop-off fee?`,
-      answer: `${airportName} doesn't publish a free drop-off zone, so there's no way to use the forecourt without paying ${formatPence(record.bands[0]?.totalPence ?? 0)}. The honest options are to keep the stop under the ${record.maxStayMinutes ?? record.bands[0]?.upToMinutes ?? "allowed"}-minute limit, pre-book parking if you're staying longer than a quick drop-off, or use public transport to the terminal. Don't stop on the surrounding red routes${record.penaltyPence !== null ? ` — that risks a ${formatPence(record.penaltyPence)} penalty` : ""}.`
+      answer: `${airportName} doesn't publish a free drop-off zone, so there's no way to use the forecourt without paying ${formatPence(record.bands[0]?.totalPence ?? 0)}. The honest options are to keep the stop under the ${record.maxStayMinutes ?? record.bands[0]?.upToMinutes ?? "allowed"}-minute limit, pre-book parking if you're staying longer than a quick drop-off, or use public transport to the terminal. Don't stop on the surrounding red routes${record.penaltyPence !== null && record.penaltyTriggers?.includes("red-route") ? ` — that risks a ${formatPence(record.penaltyPence)} penalty` : ""}.`
     });
   }
   return faqs;
@@ -200,34 +288,106 @@ export function buildLoungeFaqs(
   return faqs;
 }
 
-/** Answer-first summary for the drop-off index page: how many airports are free, and the
- *  cheapest/most-expensive of those that charge. Pure + unit-tested. */
-export function dropOffIndexSummary(rows: { name: string; isFree: boolean; feePence: number }[]): string {
-  const freeCount = rows.filter((r) => r.isFree).length;
-  const paid = rows.filter((r) => !r.isFree).sort((a, b) => a.feePence - b.feePence);
-  if (paid.length === 0) return `All ${rows.length} major UK airports let you drop off free.`;
-  const cheapest = paid[0]!;
-  const dearest = paid[paid.length - 1]!;
-  return `${freeCount} of ${rows.length} major UK airports let you drop off free. Of those that charge, the cheapest is ${cheapest.name} at ${formatPence(cheapest.feePence)}; the most expensive is ${dearest.name} at ${formatPence(dearest.feePence)} (per drop-off, 2026).`;
+/**
+ * The display cells of one row of the hub comparison table, in DROP_OFF_TABLE_COLUMNS order after
+ * "Airport": fee, £/min, time included, max stay, penalty, free alternative. "Time included" is what the
+ * headline fee buys (Stansted's £10 covers 15 minutes); "Max stay" is the airport's time limit (30
+ * minutes); the penalty names its trigger. Pure, so the table can be tested without rendering.
+ */
+export function dropOffTableCells(r: DropOffRecord): { fee: string; perMin: string; timeIncluded: string; maxStay: string; penalty: string; freeAlt: string } {
+  const perMinPence = dropOffPerMinutePence(r);
+  return {
+    fee: r.isFree ? "Free" : formatPence(r.bands[0]?.totalPence ?? 0),
+    perMin: perMinPence !== null ? `${formatPence(Math.round(perMinPence))}/min` : r.isFree ? "Free" : "Flat",
+    timeIncluded: r.isFree ? "—" : isPerEntryTariff(r) ? "Per entry" : `${r.bands[0]?.upToMinutes ?? "—"} min`,
+    maxStay: r.isFree ? "—" : formatMaxStay(r.maxStayMinutes),
+    penalty: penaltyCell(r),
+    freeAlt: r.freeAlternative
+      ? isPublicTransportAlt(r.freeAlternative)
+        ? `${r.freeAlternative.name} (public transport)`
+        : `${r.freeAlternative.name} (${r.freeAlternative.minutesFree} min)`
+      : "—"
+  };
 }
 
-/** The airport with the highest HEADLINE drop-off charge — the first/standard band (`bands[0]`),
- *  NOT a long-stay tier or overstay penalty. Mirrors how the table, trendNote and feeBySlug all
- *  rank (always `bands[0]`), so the home hero can't accidentally headline a 2-hour tariff (e.g.
- *  Bristol's £60/120-min band) instead of the real drop-off fee. Returns null when nothing charges. */
+/** "A", "A and B", "A, B and C". */
+export function andList(names: string[]): string {
+  if (names.length <= 1) return names[0] ?? "";
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}
+
+/**
+ * Every charging entry tied for the highest ("dearest") or lowest ("cheapest") headline fee, sorted by
+ * name. Rankings name all of them: until Dec 2026 the pages named whichever tied airport happened to
+ * sort last, so the hub called London Stansted the most expensive while the home page called London
+ * Gatwick it, and both charge £10. Empty when nothing charges. Pure.
+ */
+export function tiedHeadline<T extends { name: string; isFree: boolean; feePence: number }>(
+  rows: T[],
+  which: "dearest" | "cheapest"
+): T[] {
+  const paid = rows.filter((r) => !r.isFree);
+  if (paid.length === 0) return [];
+  const fees = paid.map((r) => r.feePence);
+  const target = which === "dearest" ? Math.max(...fees) : Math.min(...fees);
+  return paid.filter((r) => r.feePence === target).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** "London Gatwick and London Stansted at £10 each" or "Teesside International at £2.50". */
+function tiedPhrase(rows: { name: string; feePence: number }[]): string {
+  const fee = formatPence(rows[0]?.feePence ?? 0);
+  return `${andList(rows.map((r) => r.name))} at ${fee}${rows.length > 1 ? " each" : ""}`;
+}
+
+/** Answer-first summary for the drop-off index page: how many airports are free, and the
+ *  cheapest/most-expensive of those that charge (every airport tied at either end). Pure + unit-tested. */
+export function dropOffIndexSummary(rows: { name: string; isFree: boolean; feePence: number }[]): string {
+  const freeCount = rows.filter((r) => r.isFree).length;
+  const cheapest = tiedHeadline(rows, "cheapest");
+  const dearest = tiedHeadline(rows, "dearest");
+  if (dearest.length === 0) return `All ${rows.length} major UK airports let you drop off free.`;
+  return `${freeCount} of ${rows.length} major UK airports let you drop off free. Of those that charge, the cheapest ${cheapest.length > 1 ? "are" : "is"} ${tiedPhrase(cheapest)}; the most expensive ${dearest.length > 1 ? "are" : "is"} ${tiedPhrase(dearest)} (per drop-off, 2026).`;
+}
+
+/** Every airport tied for the highest HEADLINE drop-off charge — the first/standard band
+ *  (`bands[0]`), NOT a long-stay tier or overstay penalty. Mirrors how the table, trendNote and
+ *  feeBySlug all rank (always `bands[0]`), so the home hero can't accidentally headline a 2-hour
+ *  tariff (e.g. Bristol's £60/120-min band) instead of the real drop-off fee, and names every
+ *  airport on that fee rather than one of them. Returns null when nothing charges. */
 export function dearestDropOff(
   records: Pick<DropOffRecord, "airportSlug" | "isFree" | "bands">[]
-): { airportSlug: string; pence: number; upToMinutes: number } | null {
-  let best: { airportSlug: string; pence: number; upToMinutes: number } | null = null;
+): { pence: number; airports: { airportSlug: string; upToMinutes: number }[] } | null {
+  let best: { pence: number; airports: { airportSlug: string; upToMinutes: number }[] } | null = null;
   for (const r of records) {
     if (r.isFree) continue;
     const headline = r.bands[0];
     if (!headline) continue;
-    if (best === null || headline.totalPence > best.pence) {
-      best = { airportSlug: r.airportSlug, pence: headline.totalPence, upToMinutes: headline.upToMinutes };
-    }
+    const entry = { airportSlug: r.airportSlug, upToMinutes: headline.upToMinutes };
+    if (best === null || headline.totalPence > best.pence) best = { pence: headline.totalPence, airports: [entry] };
+    else if (headline.totalPence === best.pence) best.airports.push(entry);
   }
   return best;
+}
+
+/**
+ * The step-up callout for an airport whose first band is cheaper than its top band (Stansted: £10 for
+ * up to 15 minutes, £28 over 15 minutes, 30-minute maximum stay). Keeps the three facts apart: the
+ * first band's price and length, the top band's price, and the maximum stay. Until Dec 2026 the
+ * comparison pages said "London Stansted now charges £28 to drop off", which made the top band the
+ * price and gave no source for "now". Null when there's no step up. Pure.
+ */
+export function dropOffStepUpNote(
+  record: Pick<DropOffRecord, "isFree" | "bands" | "maxChargePence" | "maxStayMinutes">,
+  airportName: string
+): { lead: string; detail: string } | null {
+  const first = record.bands[0];
+  const worst = dropOffWorstCasePence(record);
+  if (record.isFree || !first || worst === null || worst <= first.totalPence) return null;
+  const max = record.maxStayMinutes !== null ? `, up to the ${record.maxStayMinutes}-minute maximum stay` : "";
+  return {
+    lead: `${airportName} charges ${formatPence(first.totalPence)} for up to ${first.upToMinutes} minutes and ${formatPence(worst)} for longer${max}.`,
+    detail: `The ${first.upToMinutes}-minute band sets the price, not the time limit.`
+  };
 }
 
 /**
@@ -324,7 +484,8 @@ export function dropOffHowToPay(record: DropOffRecord, airportName: string): Dro
   // Dataset notes don't always end in a full stop ("Red Route … on airport roads"); each point is a sentence.
   const asSentence = (s: string) => (/[.!?]$/.test(s.trim()) ? s.trim() : `${s.trim()}.`);
   if (record.penaltyPence !== null) {
-    points.push(`If you don't pay or overstay: ${formatPence(record.penaltyPence)}.${record.penaltyNotes ? ` ${asSentence(record.penaltyNotes)}` : ""}`);
+    // Worded by what triggers it (non-payment, overstay, red routes), never "if you don't pay" by default.
+    points.push(`${penaltySentence(record)}${record.penaltyNotes ? ` ${asSentence(record.penaltyNotes)}` : ""}`);
   } else if (record.penaltyNotes) {
     // Without an amount the notes are other rules (red routes, re-entry), not a non-payment penalty.
     points.push(`Also note: ${asSentence(record.penaltyNotes)}`);
@@ -404,9 +565,13 @@ export function dropOffHubAnswer(
 ): string {
   const charging = league.filter((e) => !e.isFree);
   const free = league.filter((e) => e.isFree);
-  const byFee = [...charging].sort((a, b) => a.feePence - b.feePence);
-  const cheapest = byFee[0];
-  const dearest = byFee[byFee.length - 1];
+  const cheapest = tiedHeadline(league, "cheapest");
+  const dearest = tiedHeadline(league, "dearest");
+  // "X at £10", or "£10, shared by X and Y" when airports tie on the fee.
+  const atFee = (rows: LeagueEntry[]) =>
+    rows.length > 1
+      ? `${formatPence(rows[0]!.feePence)}, shared by ${andList(rows.map((r) => r.name))}`
+      : `${rows[0]!.name} at ${formatPence(rows[0]!.feePence)}`;
   const perMin = league.filter((e) => e.perMinutePence !== null);
   const worstPerMin = perMin[0]; // league is already £/min-descending
   const fmtVerified = new Date(`${verifiedDate}T00:00:00Z`).toLocaleDateString("en-GB", {
@@ -417,10 +582,8 @@ export function dropOffHubAnswer(
   parts.push(
     `As of ${fmtVerified}, ${charging.length} of the ${total} largest UK airports charge to drop a passenger off at the terminal${free.length ? `; ${free.length} still let you drop off free` : ""}.`
   );
-  if (dearest && cheapest) {
-    parts.push(
-      `The most expensive headline fee is ${dearest.name} at ${formatPence(dearest.feePence)}, and the cheapest charge is ${cheapest.name} at ${formatPence(cheapest.feePence)}.`
-    );
+  if (dearest.length && cheapest.length) {
+    parts.push(`The most expensive headline fee is ${atFee(dearest)}, and the cheapest charge is ${atFee(cheapest)}.`);
   }
   if (worstPerMin && worstPerMin.perMinutePence !== null) {
     parts.push(
@@ -470,13 +633,15 @@ export interface PriceIndexRow {
   /** The honest worst-case (max / over-stay) cost in pence — the dearest tier the airport itself
    *  publishes (last band or maxChargePence). 0 when free; equals feePence for single-band airports. */
   worstCasePence: number | null;
-  /** Display label for the worst-case cost: "Free" | "£28.00" | "—" (when no max is published). */
+  /** Display label for the worst-case cost: "Free" | "£28" | "£9 + £1/min" (per-minute overage, no
+   *  published cap) | "—" (when no max is published). */
   worstCaseLabel: string;
   /** True when the worst case is strictly dearer than the headline (a hidden over-stay step exists,
    *  e.g. Stansted £10→£28) — lets the UI flag the airports whose real top price the headline hid. */
   hasOverstayStep: boolean;
   upToMinutes: number | null; // band[0].upToMinutes; null when free/per-entry
-  timeLabel: string; // "10 min" | "Per entry" | "—"
+  timeLabel: string; // "10 min" | "Per entry" | "—" — what the headline fee buys, not a time limit
+  maxStayLabel: string; // "30 min" | "2 hours" | "—" — the airport's maximum stay, its own column
   perMinutePence: number | null;
   perMinLabel: string; // "£1.00/min" | "Flat" | "Free"
   penaltyPence: number | null;
@@ -522,14 +687,22 @@ export function buildPriceIndex(
       feePence,
       fee: r.isFree ? "Free" : formatPence(feePence),
       worstCasePence,
-      worstCaseLabel: r.isFree ? "Free" : worstCasePence !== null ? formatPence(worstCasePence) : "—",
+      // A per-minute overage with no published cap has no top figure to show: "£9 + £1/min", not £9.
+      worstCaseLabel: r.isFree
+        ? "Free"
+        : worstCasePence === null
+          ? "—"
+          : r.perMinuteAfterPence !== null && r.maxChargePence === null
+            ? `${formatPence(worstCasePence)} + ${formatPence(r.perMinuteAfterPence)}/min`
+            : formatPence(worstCasePence),
       hasOverstayStep: !r.isFree && worstCasePence !== null && worstCasePence > feePence,
       upToMinutes: r.isFree || perEntry ? null : (first?.upToMinutes ?? null),
       timeLabel: r.isFree ? "—" : perEntry ? "Per entry" : first ? `${first.upToMinutes} min` : "—",
+      maxStayLabel: r.isFree ? "—" : formatMaxStay(r.maxStayMinutes),
       perMinutePence: perMin,
       perMinLabel: perMin !== null ? `${formatPence(Math.round(perMin))}/min` : r.isFree ? "Free" : "Flat",
       penaltyPence: r.penaltyPence,
-      penaltyLabel: r.penaltyPence !== null ? formatPence(r.penaltyPence) : "—",
+      penaltyLabel: penaltyCell(r),
       freeAlternative: r.freeAlternative
         ? isPublicTransportAlt(r.freeAlternative)
           ? `${r.freeAlternative.name} (public transport)`

@@ -10,6 +10,7 @@ const validRecord = {
   perMinuteAfterPence: null,
   maxChargePence: null,
   penaltyPence: 10000,
+  penaltyTriggers: ["non-payment"],
   penaltyNotes: "Reduced to £50 if paid within 14 days",
   paymentDeadline: "23:59 the day after drop-off",
   blueBadgePolicy: "Exempt if registered with the airport in advance",
@@ -73,6 +74,22 @@ describe("DropOffRecordSchema", () => {
     expect(() => DropOffRecordSchema.parse({ ...validRecord, pentaltyPence: 5000 })).toThrow();
   });
 
+  // Blue Badge registration block (Gatwick, Dec 2026): optional, strict, at least one rule.
+  const registration = {
+    url: "https://example.com/register",
+    deadline: "the day before you travel",
+    details: ["Register each time you fly."],
+    sourceUrl: "https://example.com/faq",
+    verifiedAt: "2026-12-13"
+  };
+  it("accepts a Blue Badge registration block", () => {
+    expect(() => DropOffRecordSchema.parse({ ...validRecord, blueBadgeRegistration: registration })).not.toThrow();
+  });
+  it("rejects a Blue Badge registration block with no rules or an unknown field", () => {
+    expect(() => DropOffRecordSchema.parse({ ...validRecord, blueBadgeRegistration: { ...registration, details: [] } })).toThrow();
+    expect(() => DropOffRecordSchema.parse({ ...validRecord, blueBadgeRegistration: { ...registration, link: "x" } })).toThrow();
+  });
+
   // Public-transport free alternative: minutesFree must be null, kind set.
   it("accepts a public-transport free alternative with null minutesFree", () => {
     expect(() =>
@@ -105,5 +122,34 @@ describe("DropOffRecordSchema", () => {
         freeAlternative: { name: "Long Stay", minutesFree: 30, details: "Free for 30 min." }
       })
     ).not.toThrow();
+  });
+
+  // What triggers a penalty (Dec 2026): required with an amount, absent without one, known values only.
+  it("requires penaltyTriggers with a penalty amount and rejects them without one", () => {
+    const { penaltyTriggers: _omit, ...noTriggers } = validRecord;
+    expect(() => DropOffRecordSchema.parse(noTriggers)).toThrow();
+    expect(() => DropOffRecordSchema.parse({ ...validRecord, penaltyPence: null })).toThrow();
+    expect(() => DropOffRecordSchema.parse({ ...validRecord, penaltyPence: null, penaltyTriggers: undefined })).not.toThrow();
+    expect(() => DropOffRecordSchema.parse({ ...validRecord, penaltyTriggers: [] })).toThrow();
+    expect(() => DropOffRecordSchema.parse({ ...validRecord, penaltyTriggers: ["unpaid"] })).toThrow();
+    expect(() => DropOffRecordSchema.parse({ ...validRecord, penaltyTriggers: ["red-route"] })).not.toThrow();
+  });
+
+  // Free pick-up options live in the pick-up block; the drop-off alternative has no pick-up flag.
+  const pickUp = {
+    sameZoneAsDropOff: true,
+    summary: "Same zone, same tariff",
+    where: "Follow the signs",
+    notes: null,
+    sourceUrl: "https://example.com/pick-up",
+    verifiedAt: "2026-12-14"
+  };
+  it("accepts a pick-up free option and rejects a pick-up flag on the drop-off alternative", () => {
+    const freeOption = { name: "Waiting Zone", minutesFree: 60, details: "A place to wait before collecting." };
+    expect(() => DropOffRecordSchema.parse({ ...validRecord, pickUp: { ...pickUp, freeOption } })).not.toThrow();
+    expect(() => DropOffRecordSchema.parse({ ...validRecord, pickUp: { ...pickUp, freeOption: { ...freeOption, minutesFree: null } } })).toThrow();
+    expect(() =>
+      DropOffRecordSchema.parse({ ...validRecord, freeAlternative: { ...validRecord.freeAlternative, pickUpAllowed: true } })
+    ).toThrow();
   });
 });

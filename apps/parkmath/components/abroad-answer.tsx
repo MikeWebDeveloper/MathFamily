@@ -9,7 +9,7 @@ export function AbroadAnswer({ model, roammathUrl }: { model: AbroadModel; roamm
       ? `a week's parking is ${formatPence(cheapestParkingPence)} (cheapest verified pre-book${cheapestParkingName ? `, ${cheapestParkingName}` : ""})`
       : null;
   const dropClause = dropOff.isFree
-    ? "drop-off is free at the forecourt"
+    ? "drop-off is free in the designated drop-off area"
     : dropOff.chargePence !== null
       ? `drop-off costs ${formatPence(dropOff.chargePence)}`
       : null;
