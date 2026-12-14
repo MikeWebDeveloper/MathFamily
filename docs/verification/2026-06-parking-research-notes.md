@@ -861,3 +861,24 @@ Judged on the rolling branch `freshness/rolling-2026-12-04`. No dataset value ch
     - Belfast City (9 Dec: aviation development team)
     - Manchester and East Midlands (10–11 Dec items, already noted)
   - Not readable today: Glasgow, Edinburgh, Birmingham, Luton and London City newsrooms (error or near-empty pages via r.jina.ai). Their fee pages were not due.
+
+## 2026-12-14: daily ParkMath data check (read-only, 0 changed)
+
+Judged on the rolling branch `freshness/rolling-2026-12-04`. No dataset value changed and no `verifiedAt` was bumped.
+
+- **Staleness (46-day threshold):** only `parking:teesside` (verified 2026-10-07, now 68 days). Every other ParkMath drop-off, parking, lounge and Priority Pass record is 24 days old or newer (oldest 2026-11-20).
+  - Re-read https://www.teessideinternational.com/teesside-airport-parking/ via r.jina.ai. It still shows only the drop-off table (0–10 minutes £2.50, 10–60 minutes £5.00, then £7 per hour) and the £5-spend free-parking offer. There is still no turn-up-and-park table to check 8200 / 10500 / 21000 against. Value kept, not re-stamped.
+- **Standing target parking:newcastle** (https://www.newcastleairport.com/car-parking/car-parking-options/, via r.jina.ai): Long Stay up to 24 hours £50.00, 2 days £80.00, 3 days £120.00, 4 days £160.00, then £40.00 per day or part. Matches. Not re-stamped (verified 2026-11-20).
+- **Standing target drop-off:london-city** (https://www.londoncityairport.com/parking/drop-off, via r.jina.ai): 0–5 minutes £8.00, then £1 per minute, maximum stay 10 minutes, £100 enforcement charge. Matches. Not re-stamped (verified 2026-11-20).
+- **Heathrow** drop-off page still states £7 per entry to a terminal drop-off zone, PCN £80 / £40. Matches `drop-off:heathrow`.
+- **Gatwick** drop-off page (read today, no block page) still states "£10 for 10 minutes". Matches `drop-off:gatwick`.
+- **Stansted** pick-up/drop-off page: today's plain r.jina.ai render did not include the Express Set Down price table (only the separate Short Stay pick-up/drop-off car-park table, £13 for 30 minutes up to £38 for 4 hours, which is not the `drop-off:stansted` record). Set Down last confirmed 2026-12-12; not due; no change.
+- **pendingSince:** only the BA and Emirates baggage pages (RoamMath, out of daily scope).
+- **News sweep:** `watchdog:news` returned `changed: [], errors: []` (known blind).
+  - Newsrooms read directly. No fee, parking-tariff or drop-off change in any item new since 12 Dec:
+    - Leeds Bradford (10 Dec: legal-team award)
+    - Belfast International (9 Dec: ACA Level 4 accreditation; 3 Dec: Translink Air Xpress buses)
+    - Belfast City (8–9 Dec: Christmas readiness, aviation development team)
+    - East Midlands and Manchester (8–11 Dec passenger/festive items, already noted)
+  - Highway works (out of scope, unchanged): Exeter M5 closure 24–26 Dec, Liverpool A561 night closures.
+  - Not readable today: Glasgow, Edinburgh and Birmingham newsrooms (near-empty pages via r.jina.ai); Luton's dropping-off page rendered only its cookie banner. None of their fee records is due.
