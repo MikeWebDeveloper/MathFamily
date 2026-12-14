@@ -80,7 +80,11 @@ export const DropOffRecordSchema = z
           .strictObject({
             name: z.string().min(1),
             minutesFree: z.number().int().positive(),
-            details: z.string().min(1)
+            details: z.string().min(1),
+            // The airport page that states the free option's terms, when it isn't the pick-up page in
+            // `sourceUrl` below (Liverpool's Drop-off 2 and Newcastle's Waiting Zone each have their own
+            // page), so a reader can check every condition at its source.
+            sourceUrl: HttpUrl.optional()
           })
           .optional(),
         sourceUrl: HttpUrl,

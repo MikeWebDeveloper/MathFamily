@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "lastUpdated": "2026-12-14",
   "records": [
     {
@@ -32,8 +32,13 @@
         "summary": "Picking up at Heathrow costs £8.50 for up to 29 minutes in the Terminal Parking car park at Terminals 2, 3 and 5 (£12.50 for 30–44 minutes, £16.00 for 45–59 minutes, then £8.50 for each further hour or part), or £7 for up to 10 minutes in the Terminal 4 Priority Pick-Up Area (£14 for 11–29 minutes, £25 for 30–60 minutes)",
         "where": "Pick-ups and waiting are not allowed in the terminal forecourt drop-off areas. Use the Terminal Parking car park at your terminal and pay at the machine, or at Terminal 4 the Priority Pick-Up Area right outside the terminal; at Terminal 4, free pick-ups are from Zone A of the Park & Ride car park, which is free for up to 2 hours",
         "notes": "Vehicles must not be left unattended in the Priority Pick-Up Area. In Park & Ride, Blue Badge holders get 2 hours free: press the intercom at the exit and show the badge",
+        "freeOption": {
+          "name": "Park & Ride car parks",
+          "minutesFree": 29,
+          "details": "This applies at every terminal. Shuttle buses run every 15 minutes from the terminal doors, and a stay of 30 minutes to 1 hour 59 minutes costs £10"
+        },
         "sourceUrl": "https://www.heathrow.com/transport-and-directions/heathrow-parking/passenger-pick-up",
-        "verifiedAt": "2026-12-12"
+        "verifiedAt": "2026-12-14"
       },
       "priorYearFeePence": 600,
       "sourceUrl": "https://www.heathrow.com/transport-and-directions/terminal-drop-off-charge",
@@ -71,6 +76,11 @@
         "summary": "Picking up at Gatwick is charged at the standard Short Stay roll-up rates, whether you park in a Short Stay car park or wait in an Express Pick-Up bay. Gatwick's roll-up price table lists £10 for up to 30 minutes, £14 for 31–60 minutes and £18 for 1–2 hours",
         "where": "Gatwick's pick-up page sends drivers to the Short Stay car parks or the Express Pick-Up bays inside them: North Terminal, Car Park 6, Level 4; South Terminal, Car Park 3, Level 0. Stay with your vehicle in the bays, as unattended cars may receive a parking charge notice",
         "notes": "Express Pick-Up bays must not be used for dropping off, and dropping off or picking up outside a designated area can bring a Parking Charge",
+        "freeOption": {
+          "name": "Long Stay car parks",
+          "minutesFree": 120,
+          "details": "Gatwick's pick-up page offers up to 2 hours free there, with a free shuttle bus to the terminal. After 2 hours, the standard Long Stay roll-up rates apply"
+        },
         "sourceUrl": "https://www.gatwickairport.com/transport-options/pick-up.html",
         "verifiedAt": "2026-12-12"
       },
@@ -466,8 +476,14 @@
         "summary": "Pick-up at Newcastle can use the same Express car park at the same tariff: £6 for up to 10 minutes, £12 up to 30 minutes, £20 up to 1 hour; the same page lists Short Stay 2 at £4 for up to 15 minutes",
         "where": "Newcastle lists the Express car park, Short Stay 1 and Short Stay 2 as options when dropping off or collecting passengers",
         "notes": "Red Route zones apply across the airport's roads, so don't stop on them",
+        "freeOption": {
+          "name": "Airport Waiting Zone at Callerton Parkway",
+          "minutesFree": 90,
+          "details": "Newcastle describes it as a safe area for vehicles to wait before picking passengers up, with up to 90 minutes free parking for taxis, minibuses and public vehicles. It's at postcode NE13 8DN, next to Callerton Parkway Metro station, a few minutes' drive from the terminal. A free shuttle bus links it with the terminal daily from 3am until an hour after the last arrival, leaving the terminal on the hour and at half past, and the Waiting Zone at quarter past and quarter to",
+          "sourceUrl": "https://www.newcastleairport.com/car-parking/airport-waiting-zone"
+        },
         "sourceUrl": "https://www.newcastleairport.com/car-parking/picking-up-dropping-off/",
-        "verifiedAt": "2026-12-12"
+        "verifiedAt": "2026-12-14"
       },
       "priorYearFeePence": null,
       "sourceUrl": "https://www.newcastleairport.com/car-parking/picking-up-dropping-off/",
@@ -513,8 +529,14 @@
         "summary": "Pick-up at Liverpool uses the same Express Drop-off and Pick-up car park at the same tariff: £7 for up to 10 minutes, £10 up to 20 minutes, £25 up to 1 hour",
         "where": "The Express Drop-off and Pick-up car park is directly opposite the terminal and is the closest pick-up point; spaces can't be reserved, so pull up on the day and pay as you leave",
         "notes": null,
+        "freeOption": {
+          "name": "Drop-off 2 car park",
+          "minutesFree": 20,
+          "details": "Liverpool offers it as a free alternative for passengers being dropped off or picked up, a seven-minute walk from the terminal. After 20 minutes it's £9 for up to an hour. Once you leave, you can't park there free again for two hours: coming back in within that time is charged at least £9",
+          "sourceUrl": "https://www.liverpoolairport.com/parking/drop-off-2"
+        },
         "sourceUrl": "https://www.liverpoolairport.com/parking/express-drop-off",
-        "verifiedAt": "2026-12-12"
+        "verifiedAt": "2026-12-14"
       },
       "priorYearFeePence": 500,
       "sourceUrl": "https://www.liverpoolairport.com/parking/express-drop-off",
@@ -599,8 +621,13 @@
         "summary": "Pick-up at Leeds Bradford uses the same Pick Up & Drop Off car park at the same tariff: £8 for up to 10 minutes, £10 up to 20 minutes, £13.50 up to 30 minutes, £16.50 up to 60 minutes, then £16.50 for each further hour or part",
         "where": "The Pick Up & Drop Off car park is a minute's walk from the terminal; don't drop off or pick up on the roadways around the airport",
         "notes": null,
+        "freeOption": {
+          "name": "One Hour Free Parking Zone",
+          "minutesFree": 60,
+          "details": "Leeds Bradford says it's ideal for picking up or dropping off. It's in the Mid Stay car park: follow the red signs for 'Mid Stay & 1 Hour Free' from Whitehouse Lane, and if the zone is full, park in any Mid Stay bay. The terminal is about a five-minute walk, including a slight incline. It's free for one visit of up to an hour: stay longer, or exit and re-enter within the hour, and the standard Mid Stay hourly tariff applies"
+        },
         "sourceUrl": "https://www.leedsbradfordairport.co.uk/parking",
-        "verifiedAt": "2026-12-12"
+        "verifiedAt": "2026-12-14"
       },
       "priorYearFeePence": 700,
       "sourceUrl": "https://www.leedsbradfordairport.co.uk/parking",
@@ -680,8 +707,13 @@
         "summary": "To meet arrivals, Aberdeen points drivers to its Short Stay car parks, a few minutes from the terminal; the Short Stay tariff isn't given on the official drop-off page",
         "where": "The Express Drop Off forecourt is described as very congested and suited only to a quick drop-off",
         "notes": null,
+        "freeOption": {
+          "name": "Long Stay car park",
+          "minutesFree": 60,
+          "details": "Aberdeen offers it as its free pick-up option: wait there for your passenger, or take the free shuttle bus to meet them at the terminal. The page doesn't say what a longer stay costs"
+        },
         "sourceUrl": "https://www.aberdeenairport.com/transport-and-directions/dropping-off-at-aberdeen-airport/",
-        "verifiedAt": "2026-12-12"
+        "verifiedAt": "2026-12-14"
       },
       "priorYearFeePence": null,
       "sourceUrl": "https://www.aberdeenairport.com/transport-and-directions/dropping-off-at-aberdeen-airport/",
@@ -714,8 +746,13 @@
         "summary": "Pick-up at Belfast City uses the same Express Drop-Off & Pick-Up area at the same price: from £4.00 for up to 10 minutes",
         "where": "Cameras read your number plate on entry, and you pay at the exit with a contactless bank card or digital wallet. Anyone who stops in the no-stopping zones is subject to a parking charge as shown on the signs",
         "notes": null,
+        "freeOption": {
+          "name": "Long Stay car park",
+          "minutesFree": 10,
+          "details": "It's five minutes from the terminal. Take a ticket on entry and reinsert it at the exit barrier within 10 minutes to avoid a charge; staying longer costs £7 for up to one hour. Leaving and coming back in within 15 minutes is charged at least £8"
+        },
         "sourceUrl": "https://www.belfastcityairport.com/Parking/Drop-Off-and-Pick-Up",
-        "verifiedAt": "2026-12-12"
+        "verifiedAt": "2026-12-14"
       },
       "priorYearFeePence": null,
       "sourceUrl": "https://www.belfastcityairport.com/Parking/Drop-Off-and-Pick-Up",
@@ -828,8 +865,13 @@
         "summary": "Pick-up at Exeter uses the same Car Park P1 drop-off and pick-up bays at the same tariff: £8 for up to 15 minutes",
         "where": "The Car Park P1 drop-off and pick-up bays are opposite the Main Terminal",
         "notes": null,
+        "freeOption": {
+          "name": "P4 car park",
+          "minutesFree": 30,
+          "details": "Exeter offers Car Park P4 for dropping off or picking up. After 30 minutes it's £2 for up to an hour, then £5 for 1–4 hours"
+        },
         "sourceUrl": "https://exeter-airport.co.uk/car-parking/",
-        "verifiedAt": "2026-12-12"
+        "verifiedAt": "2026-12-14"
       },
       "priorYearFeePence": null,
       "sourceUrl": "https://exeter-airport.co.uk/car-parking/",
@@ -958,10 +1000,15 @@
       "pickUp": {
         "sameZoneAsDropOff": true,
         "summary": "Pick-up at Inverness uses the same Free Drop Off area as drop-off",
-        "where": "Follow the green directional signs to the Free Drop Off area in one of the Short Stay car parks",
+        "where": "Follow the green directional signs to it; it's in one of the Short Stay car parks",
         "notes": null,
+        "freeOption": {
+          "name": "Free Drop Off area",
+          "minutesFree": 15,
+          "details": "It's a five-minute walk from the terminal. After 15 minutes, standard car park charges apply, and you can't return within one hour"
+        },
         "sourceUrl": "https://www.hial.co.uk/inverness-airport/airport-information-8/4",
-        "verifiedAt": "2026-12-12"
+        "verifiedAt": "2026-12-14"
       },
       "priorYearFeePence": null,
       "sourceUrl": "https://www.hial.co.uk/inverness-airport/airport-information-8/4",

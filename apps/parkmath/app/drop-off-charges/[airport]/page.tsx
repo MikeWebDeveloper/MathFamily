@@ -257,6 +257,14 @@ export default async function DropOffPage({ params }: { params: Promise<{ airpor
             <a href={record.pickUp?.sourceUrl ?? pickUpUnverified?.url} rel="noopener" className="font-medium text-accent-strong underline underline-offset-2 hover:text-ink">
               {record.pickUp ? "Pick-up options on the official" : "Check the official"} {airport.name} page
             </a>
+            {record.pickUp?.freeOption?.sourceUrl ? (
+              <>
+                {" · "}
+                <a href={record.pickUp.freeOption.sourceUrl} rel="noopener" className="font-medium text-accent-strong underline underline-offset-2 hover:text-ink">
+                  {record.pickUp.freeOption.name} terms on the official {airport.name} page
+                </a>
+              </>
+            ) : null}
           </p>
         </section>
       ) : null}

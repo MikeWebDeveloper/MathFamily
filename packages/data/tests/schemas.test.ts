@@ -148,6 +148,11 @@ describe("DropOffRecordSchema", () => {
     const freeOption = { name: "Waiting Zone", minutesFree: 60, details: "A place to wait before collecting." };
     expect(() => DropOffRecordSchema.parse({ ...validRecord, pickUp: { ...pickUp, freeOption } })).not.toThrow();
     expect(() => DropOffRecordSchema.parse({ ...validRecord, pickUp: { ...pickUp, freeOption: { ...freeOption, minutesFree: null } } })).toThrow();
+    // A free option read from its own airport page carries that page; it must be a real URL.
+    expect(() =>
+      DropOffRecordSchema.parse({ ...validRecord, pickUp: { ...pickUp, freeOption: { ...freeOption, sourceUrl: "https://example.com/waiting-zone" } } })
+    ).not.toThrow();
+    expect(() => DropOffRecordSchema.parse({ ...validRecord, pickUp: { ...pickUp, freeOption: { ...freeOption, sourceUrl: "waiting-zone" } } })).toThrow();
     expect(() =>
       DropOffRecordSchema.parse({ ...validRecord, freeAlternative: { ...validRecord.freeAlternative, pickUpAllowed: true } })
     ).toThrow();
