@@ -1,5 +1,6 @@
 import { loadAirports, loadDropOffDataset } from "@mathfamily/data";
 import { toCsv } from "@/lib/csv";
+import { penaltyTriggerCsv } from "@/lib/penalty";
 
 export const dynamic = "force-static";
 
@@ -8,7 +9,7 @@ export const dynamic = "force-static";
 export function GET() {
   const airports = new Map(loadAirports().map((a) => [a.slug, a]));
   const header = [
-    "airport", "iata", "fee", "max_stay_minutes", "penalty_gbp", "free_alternative", "verified_at", "source_url"
+    "airport", "iata", "fee", "max_stay_minutes", "penalty_gbp", "penalty_trigger", "free_alternative", "verified_at", "source_url"
   ];
   const rows = loadDropOffDataset().records.map((r) => {
     const a = airports.get(r.airportSlug);
@@ -18,6 +19,7 @@ export function GET() {
       r.isFree ? "Free" : r.feeSummary,
       r.maxStayMinutes ?? "",
       r.penaltyPence !== null ? (r.penaltyPence / 100).toFixed(2) : "",
+      penaltyTriggerCsv(r),
       r.freeAlternative?.name ?? "",
       r.verifiedAt,
       r.sourceUrl

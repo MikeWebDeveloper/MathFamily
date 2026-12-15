@@ -49,7 +49,7 @@ export default function BlueBadgeIndexPage() {
         (() => {
           const exempt = rows.filter((r) => !r.isFree && r.kind === "exempt").map((r) => r.name);
           return exempt.length
-            ? `${exempt.join(", ")} waive the charge for registered Blue Badge holders (verified ${latestVerified}). Most other airports instead offer a free time window in a named car park, or only a concession.`
+            ? `${exempt.join(", ")} waive the charge for Blue Badge holders who follow the airport's steps (verified ${latestVerified}). Most other airports instead offer a free time window in a named car park, or only a concession.`
             : "No tracked UK airport currently waives the charge outright; most offer a free window in a named car park instead.";
         })()
     }

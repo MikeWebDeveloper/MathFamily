@@ -4,7 +4,7 @@ import { loadAirports, loadDropOffDataset } from "@mathfamily/data";
 import { formatPence } from "@mathfamily/engine";
 import { breadcrumbLd, datasetLd, newsArticleLd, tableLd, JsonLd } from "@mathfamily/geo";
 import { FreshnessBadge, OpenDataBand, PageHeading, SourcesBlock, StatStrip } from "@mathfamily/ui";
-import { buildPriceIndex, dearestWorstCase, dropOffIndexSummary } from "@/lib/content";
+import { buildPriceIndex, dearestWorstCase, dropOffIndexSummary, dropOffStepUpNote } from "@/lib/content";
 import { buildIframeSnippet } from "@/lib/embed";
 import { HUB_META } from "@/lib/seo-meta";
 
@@ -68,6 +68,8 @@ export default function PriceIndexPage() {
   // over-stay step (worstCasePence > headline) so we never overstate.
   const stanstedRecord = records.find((r) => r.airportSlug === "stansted") ?? null;
   const stanstedRow = stanstedRecord ? rows.find((r) => r.airportSlug === "stansted") ?? null : null;
+  // First band, top band and maximum stay kept apart (the hub uses the same note).
+  const stanstedStep = stanstedRecord && stanstedRow ? dropOffStepUpNote(stanstedRecord, stanstedRow.airportName) : null;
 
   // Year-on-year movers (only rows that carry a verified prior-year figure).
   const movers = rows.filter((r) => r.yoy !== null && !r.yoy.startsWith("Unchanged"));
@@ -76,7 +78,7 @@ export default function PriceIndexPage() {
     records.map((r) => ({ name: nameFor(r.airportSlug), isFree: r.isFree, feePence: r.bands[0]?.totalPence ?? 0 }))
   );
 
-  const tableColumns = ["Rank", "Airport", "Drop-off fee", "Time included", "Max / over-stay", "£/min", "Penalty if unpaid", "Free alternative", "Verified", "Source"];
+  const tableColumns = ["Rank", "Airport", "Drop-off fee", "Time included", "Max stay", "Top charge", "£/min", "Penalty", "Free alternative", "Verified", "Source"];
 
   const fmtDate = (d: string) =>
     new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
@@ -91,7 +93,7 @@ export default function PriceIndexPage() {
     `${freeCount ? `, while ${freeCount} remain free` : ""}. ` +
     `${
       dearestOverstay && dearestOverstay.hasOverstayStep
-        ? `The dearest is ${dearestOverstay.airportName} at ${dearestOverstay.worstCaseLabel} if you stay past the included window (a ${dearestOverstay.fee} forecourt teaser); `
+        ? `The dearest is ${dearestOverstay.airportName} at ${dearestOverstay.worstCaseLabel} if you stay past the included window (its headline fee is ${dearestOverstay.fee}); `
         : dearest
           ? `The dearest headline charge is ${dearest.airportName} at ${dearest.fee}; `
           : ""
@@ -173,7 +175,7 @@ export default function PriceIndexPage() {
         <StatStrip
           stats={[
             // The real headline: the dearest WORST-CASE (over-stay) drop-off in the UK — the figure
-            // a headline-only ranking hides. Stansted's £28 leads, not its £10 forecourt teaser.
+            // a headline-only ranking hides (the longest published band, not the headline fee).
             ...(dearestOverstay
               ? [{ label: "Dearest drop-off (max)", value: dearestOverstay.worstCaseLabel, note: dearestOverstay.airportName }]
               : []),
@@ -205,31 +207,21 @@ export default function PriceIndexPage() {
               {dearestOverstay.airportName}
             </Link>
             , where a stay to the published maximum costs{" "}
-            <strong className="text-ink">{dearestOverstay.worstCaseLabel}</strong> (the forecourt
-            teaser is just {dearestOverstay.fee}). Tap the airport for the full breakdown.
+            <strong className="text-ink">{dearestOverstay.worstCaseLabel}</strong> (its headline fee
+            is {dearestOverstay.fee}). Tap the airport for the full breakdown.
           </p>
         </aside>
       ) : null}
 
       {/* Wedge callout #2 — the Stansted keystone / press hook, surfaced whenever Stansted carries a
           genuine over-stay step (its £10 headline → £28 over-15-min tier), independent of who tops
-          the max ranking. The £28 and the "from 19 March 2026" fact are read verbatim from the
-          dataset (row label + penaltyNotes), never fabricated. This is the flagship internal link to
-          the Stansted keystone. */}
-      {stanstedRow && stanstedRecord && stanstedRow.hasOverstayStep ? (
+          the max ranking. dropOffStepUpNote keeps the first band, the top band and the 30-minute
+          maximum stay apart (Dec 2026: it used to say "now charges £28 to drop off"). This is the
+          flagship internal link to the Stansted keystone. */}
+      {stanstedStep ? (
         <aside className="rounded-lg border border-amber-300/70 bg-amber-50/70 px-4 py-3 text-sm dark:border-amber-400/30 dark:bg-amber-400/[0.07]">
           <p className="text-ink">
-            <span className="font-semibold text-ink">
-              {stanstedRow.airportName} now charges {stanstedRow.worstCaseLabel} to drop off.
-            </span>{" "}
-            The {stanstedRow.fee} forecourt teaser
-            {stanstedRow.timeLabel ? ` (up to ${stanstedRow.timeLabel})` : ""} steps up to{" "}
-            <strong className="text-ink">{stanstedRow.worstCaseLabel}</strong> for stays over the
-            included window
-            {stanstedRecord.penaltyNotes && /19 March 2026/.test(stanstedRecord.penaltyNotes)
-              ? " (from 19 March 2026)"
-              : ""}
-            , while most guides still quote the old figure.{" "}
+            <span className="font-semibold text-ink">{stanstedStep.lead}</span> {stanstedStep.detail}{" "}
             <Link
               href="/drop-off-charges/stansted"
               className="font-semibold text-accent-strong underline underline-offset-4 hover:opacity-80"
@@ -292,20 +284,21 @@ export default function PriceIndexPage() {
 
         {/* Desktop full table */}
         <div className="hidden md:block overflow-x-auto rounded-lg border border-ink/10">
-          <table className="w-full min-w-[860px] border-collapse text-sm">
+          <table className="w-full min-w-[940px] border-collapse text-sm">
             <caption className="sr-only">
               UK Airport Drop-Off Price Index 2026 — every UK airport ranked cheapest to dearest, each
               figure verified against the airport&apos;s official page and date-stamped.
             </caption>
             <thead>
               <tr className="border-b border-ink/15 bg-surface-muted text-left">
-                <th scope="col" className="px-3 py-2 font-semibold text-ink">#</th>
+                <th scope="col" className="px-3 py-2 font-semibold text-ink">Rank</th>
                 <th scope="col" className="px-3 py-2 font-semibold text-ink">Airport</th>
                 <th scope="col" className="px-3 py-2 font-semibold text-ink">Drop-off fee</th>
                 <th scope="col" className="px-3 py-2 font-semibold text-ink">Time included</th>
-                <th scope="col" className="px-3 py-2 font-semibold text-ink">Max / over-stay</th>
+                <th scope="col" className="px-3 py-2 font-semibold text-ink">Max stay</th>
+                <th scope="col" className="px-3 py-2 font-semibold text-ink">Top charge</th>
                 <th scope="col" className="px-3 py-2 font-semibold text-ink">£/min</th>
-                <th scope="col" className="px-3 py-2 font-semibold text-ink">Penalty if unpaid</th>
+                <th scope="col" className="px-3 py-2 font-semibold text-ink">Penalty</th>
                 <th scope="col" className="px-3 py-2 font-semibold text-ink">Free alternative</th>
                 <th scope="col" className="px-3 py-2 font-semibold text-ink">Verified</th>
                 <th scope="col" className="px-3 py-2 font-semibold text-ink">Source</th>
@@ -323,6 +316,7 @@ export default function PriceIndexPage() {
                   </th>
                   <td className="px-3 py-2 font-semibold tabular-nums text-ink">{r.fee}</td>
                   <td className="px-3 py-2 tabular-nums text-ink-muted">{r.timeLabel}</td>
+                  <td className="px-3 py-2 tabular-nums text-ink-muted">{r.maxStayLabel}</td>
                   <td className="px-3 py-2 tabular-nums">
                     {r.hasOverstayStep ? (
                       <span className="font-semibold text-amber-700 dark:text-amber-400" title="Dearest published tier — costs more than the headline if you stay past the included window">
@@ -355,10 +349,13 @@ export default function PriceIndexPage() {
         </div>
         <p className="text-xs text-ink-muted">
           &ldquo;Drop-off fee&rdquo; is the standard headline charge for the shortest paid stay.
-          &ldquo;Max / over-stay&rdquo; is the dearest amount the airport itself publishes for the
-          drop-off forecourt &mdash; the highest tariff band, or its stated maximum charge where one is
-          given (highlighted where it&apos;s dearer than the headline, e.g. Stansted&apos;s £28 over-15-min
-          step). It is read straight from the dataset, never extrapolated. Per-minute overstay rates and
+          &ldquo;Time included&rdquo; is what that headline fee buys; &ldquo;Max stay&rdquo; is the longest
+          the airport lets you stay. &ldquo;Top charge&rdquo; is the dearest amount the airport itself
+          publishes for its drop-off area &mdash; the highest tariff band, or its stated maximum charge
+          where one is given (highlighted where it&apos;s dearer than the headline, e.g. Stansted&apos;s £28
+          for stays over 15 minutes). Where the airport charges by the minute after the first band and
+          publishes no cap, it shows the band plus the per-minute rate. It is read straight from the
+          dataset, never extrapolated. Per-minute overstay rates and
           Blue Badge concessions are covered on each airport&apos;s own page. £/min is the headline fee
           divided by the minutes it buys (shown only for time-based tariffs).
         </p>

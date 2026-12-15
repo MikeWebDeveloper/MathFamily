@@ -29,6 +29,11 @@ export const DropOffRecordSchema = z
     perMinuteAfterPence: z.number().int().positive().nullable(),
     maxChargePence: z.number().int().positive().nullable(),
     penaltyPence: z.number().int().positive().nullable(),
+    // What makes the airport issue `penaltyPence`, read from its own page: not paying by the deadline,
+    // staying past the maximum stay, or stopping on red routes outside the paid area. Required with a
+    // penalty amount (refine below), so no page calls a red-route or overstay charge a penalty for
+    // not paying (Dec 2026: Bristol's £100 red-route charge was labelled "penalty if unpaid").
+    penaltyTriggers: z.array(z.enum(["non-payment", "overstay", "red-route"])).min(1).optional(),
     penaltyNotes: z.string().nullable(),
     paymentDeadline: z.string().nullable(),
     blueBadgePolicy: z.string().min(1),
@@ -46,11 +51,62 @@ export const DropOffRecordSchema = z
         kind: z.enum(["car-park", "public-transport"]).optional(),
         minutesFree: z.number().int().positive().nullable(),
         details: z.string().min(1)
+        // No pick-up flag here: this block is about dropping off. A free place to collect from lives
+        // in `pickUp.freeOption`, read from the airport's pick-up guidance (Dec 2026).
       })
       .refine((a) => (a.kind === "public-transport" ? a.minutesFree === null : a.minutesFree !== null), {
         message: "car-park free alternatives need minutesFree; public-transport ones must have minutesFree null"
       })
       .nullable(),
+    // Where and how to COLLECT arriving passengers, read from the airport's own page. Separate from
+    // the drop-off fields above because many airports send pick-ups to a different zone, tariff and
+    // maximum stay (Manchester: Express Pick Up, £6.60 for 15 minutes, while picking up in the Drop
+    // Off Zone brings a £100 charge). Absent = not verified, and the site then says nothing about
+    // pick-up rather than assume it works like drop-off.
+    pickUp: z
+      .strictObject({
+        // true only when the official page says the same zone/car park serves pick-up AND drop-off.
+        sameZoneAsDropOff: z.boolean(),
+        // Tariff and maximum stay for collecting, in the airport's terms (per terminal if they differ).
+        summary: z.string().min(1),
+        // Where to go: zone / car park / signs / postcode, per terminal.
+        where: z.string().min(1),
+        // Pick-up-specific overstay or penalty rules and "don't collect in the drop-off zone" warnings.
+        notes: z.string().min(1).nullable(),
+        // A free place to collect from or wait in, as the airport's pick-up guidance describes it, with
+        // its conditions (how far from the terminal, how passengers get there, charges after the free
+        // period). Absent = none verified; copy never borrows the drop-off `freeAlternative` instead.
+        freeOption: z
+          .strictObject({
+            name: z.string().min(1),
+            minutesFree: z.number().int().positive(),
+            details: z.string().min(1),
+            // The airport page that states the free option's terms, when it isn't the pick-up page in
+            // `sourceUrl` below (Liverpool's Drop-off 2 and Newcastle's Waiting Zone each have their own
+            // page), so a reader can check every condition at its source.
+            sourceUrl: HttpUrl.optional()
+          })
+          .optional(),
+        sourceUrl: HttpUrl,
+        verifiedAt: IsoDate
+      })
+      .optional(),
+    // How to register for a Blue Badge drop-off exemption, for airports that require it in advance,
+    // read from the airport's own guidance (Gatwick: register by the day before you travel, each
+    // time you fly). Absent = the page falls back to the `blueBadgePolicy` prose alone. Rules here
+    // belong to this airport only and are never copied to another record.
+    blueBadgeRegistration: z
+      .strictObject({
+        // Where the airport's own page sends holders to register (its link followed to the end).
+        url: HttpUrl,
+        // The last day the airport accepts a registration, in its own terms.
+        deadline: z.string().min(1),
+        // Each rule as a full sentence, in the order a holder needs them.
+        details: z.array(z.string().min(1)).min(1),
+        sourceUrl: HttpUrl,
+        verifiedAt: IsoDate
+      })
+      .optional(),
     priorYearFeePence: z.number().int().nonnegative().nullable(),
     sourceUrl: HttpUrl,
     verifiedAt: IsoDate,
@@ -74,9 +130,15 @@ export const DropOffRecordSchema = z
     optionsSeoTitle: z.string().min(1).optional(),
     optionsSeoDescription: z.string().min(1).optional()
   })
-  .refine((r) => r.isFree || r.bands.length > 0, { message: "non-free airports need at least one tariff band" });
+  .refine((r) => r.isFree || r.bands.length > 0, { message: "non-free airports need at least one tariff band" })
+  .refine((r) => (r.penaltyPence === null ? r.penaltyTriggers === undefined : r.penaltyTriggers !== undefined), {
+    message: "a penalty amount needs penaltyTriggers (what the airport issues it for); no amount, no triggers"
+  });
 export type DropOffRecord = z.infer<typeof DropOffRecordSchema>;
+export type PenaltyTrigger = NonNullable<DropOffRecord["penaltyTriggers"]>[number];
 export type FreeAlternative = NonNullable<DropOffRecord["freeAlternative"]>;
+export type PickUpInfo = NonNullable<DropOffRecord["pickUp"]>;
+export type BlueBadgeRegistration = NonNullable<DropOffRecord["blueBadgeRegistration"]>;
 
 /** A free alternative is "public transport" (rail/DLR/tram to the terminal) when its kind says so.
  *  Absent kind is treated as the legacy default: a car park with free minutes. */

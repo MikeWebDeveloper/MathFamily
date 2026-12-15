@@ -4,7 +4,7 @@ import { loadAirports, loadDropOffDataset, loadParkingDataset } from "@mathfamil
 import { formatPence } from "@mathfamily/engine";
 import { breadcrumbLd, datasetLd, itemListLd, JsonLd } from "@mathfamily/geo";
 import { AnswerLead, Callout, FreshnessBadge, OpenDataBand, PageHeading, SourcesBlock } from "@mathfamily/ui";
-import { dropOffIndexSummary, trendNote } from "@/lib/content";
+import { andList, dropOffIndexSummary, tiedHeadline, trendNote } from "@/lib/content";
 import { parkingPageModel } from "@/lib/parking-content";
 import { HUB_META } from "@/lib/seo-meta";
 
@@ -23,11 +23,11 @@ export default function PriceIndexPage() {
     [...dropOff, ...parking].map((r) => r.verifiedAt).sort().at(-1) ?? new Date().toISOString().slice(0, 10);
 
   // Drop-off headline
-  const paidDropOff = dropOff
-    .filter((r) => !r.isFree && r.bands[0])
-    .map((r) => ({ name: name(r.airportSlug), pence: r.bands[0]!.totalPence }))
-    .sort((a, b) => a.pence - b.pence);
-  const dearestDropOff = paidDropOff.at(-1);
+  // Every airport tied on the dearest headline fee (London Gatwick and London Stansted both start at £10).
+  const dearestDropOffs = tiedHeadline(
+    dropOff.filter((r) => r.bands[0]).map((r) => ({ name: name(r.airportSlug), isFree: r.isFree, feePence: r.bands[0]!.totalPence })),
+    "dearest"
+  );
   const dropSummary = dropOffIndexSummary(
     dropOff.map((r) => ({ name: name(r.airportSlug), isFree: r.isFree, feePence: r.bands[0]?.totalPence ?? 0 }))
   );
@@ -50,7 +50,7 @@ export default function PriceIndexPage() {
     .filter((x): x is { name: string; note: string } => x.note !== null && !x.note.startsWith("Unchanged"));
 
   const keyFigures = [
-    dearestDropOff ? `Dearest drop-off: ${dearestDropOff.name} at ${formatPence(dearestDropOff.pence)}` : null,
+    dearestDropOffs.length ? `Dearest drop-off: ${andList(dearestDropOffs.map((d) => d.name))} at ${formatPence(dearestDropOffs[0]!.feePence)}${dearestDropOffs.length > 1 ? " each" : ""}` : null,
     cheapest7 ? `Cheapest 7-day pre-book parking: ${cheapest7.name} at ${formatPence(cheapest7.price)}` : null,
     dearest7 ? `Dearest 7-day pre-book parking: ${dearest7.name} at ${formatPence(dearest7.price)}` : null,
     biggestSaving && biggestSaving.saving > 0

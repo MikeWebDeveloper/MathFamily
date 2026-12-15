@@ -1,5 +1,6 @@
 import { formatPence } from "@mathfamily/engine";
 import type { DropOffRecord } from "@mathfamily/data";
+import { penaltyIsForNonPayment, penaltyTriggerSentence } from "./penalty";
 
 /*
  * Payment wording for drop-off charges, derived only from the record's `paymentDeadline` (the
@@ -66,17 +67,22 @@ export function payInstruction(record: Pick<DropOffRecord, "paymentDeadline">, a
   return `${airportName}'s payment wording: ${record.paymentDeadline.replace(/\.$/, "")}`;
 }
 
-/** " — missing it risks a £100 penalty" (pay-later: there is a deadline to miss) or " — the penalty is
- *  £50" (otherwise). Empty when the record has no penalty amount. */
-export function penaltyClause(record: Pick<DropOffRecord, "paymentDeadline" | "penaltyPence">): string {
+type PenaltyClauseFields = Pick<DropOffRecord, "paymentDeadline" | "penaltyPence" | "penaltyTriggers" | "maxStayMinutes">;
+
+/** " — missing it risks a £100 penalty" when there's a deadline to miss and the airport issues the
+ *  penalty for not paying; otherwise what the penalty is for (" — a £100 penalty applies for stopping on
+ *  the airport's red routes"). Empty when the record has no penalty amount. */
+export function penaltyClause(record: PenaltyClauseFields): string {
   if (record.penaltyPence === null) return "";
-  return dropOffPaymentMode(record) === "pay-later"
-    ? ` — missing it risks a ${formatPence(record.penaltyPence)} penalty`
-    : ` — the penalty is ${formatPence(record.penaltyPence)}`;
+  if (dropOffPaymentMode(record) === "pay-later" && penaltyIsForNonPayment(record)) {
+    return ` — missing it risks a ${formatPence(record.penaltyPence)} penalty`;
+  }
+  const when = penaltyTriggerSentence(record);
+  return ` — a ${formatPence(record.penaltyPence)} penalty applies${when ? ` ${when}` : ""}`;
 }
 
 /** The pay instruction as a sentence plus its penalty, for the "If a charge still applies" callouts. */
-export function payInstructionWithPenalty(record: Pick<DropOffRecord, "paymentDeadline" | "penaltyPence">, airportName: string): string | null {
+export function payInstructionWithPenalty(record: PenaltyClauseFields, airportName: string): string | null {
   const instruction = payInstruction(record, airportName);
   return instruction ? `${instruction}${penaltyClause(record)}.` : null;
 }

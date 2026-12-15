@@ -83,9 +83,9 @@ export function abroadModel(slug: string): AbroadModel | null {
       question: `What's the cheapest way to get to ${airport.name} for a trip abroad?`,
       answer:
         cheapestParkingPence !== null
-          ? `Pre-booked parking from ${cheapestParkingName} at ${formatPence(cheapestParkingPence)} for 7 days, or a drop-off ${dropOff.isFree ? "(free at the forecourt)" : dropOff.chargePence !== null ? `charge of ${formatPence(dropOff.chargePence)}` : ""}.`
+          ? `Pre-booked parking from ${cheapestParkingName} at ${formatPence(cheapestParkingPence)} for 7 days, or a drop-off ${dropOff.isFree ? "(free in the designated drop-off area)" : dropOff.chargePence !== null ? `charge of ${formatPence(dropOff.chargePence)}` : ""}.`
           : dropOff.isFree
-            ? `Drop-off is free at the forecourt; ${airport.name} parking prices aren't in our verified data yet.`
+            ? `Drop-off is free in the designated drop-off area; ${airport.name} parking prices aren't in our verified data yet.`
             : `A drop-off ${dropOff.chargePence !== null ? `charge of ${formatPence(dropOff.chargePence)}` : "fee applies"}.`
     },
     {

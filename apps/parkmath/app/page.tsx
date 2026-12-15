@@ -8,7 +8,7 @@ import { HomeAnswerHero } from "@/components/home-answer-hero";
 import { NearbyAirports } from "@/components/nearby-airports";
 import { AffiliateExtras } from "@/components/affiliate-extras";
 import { FamilyLinks } from "@/components/family-links";
-import { dearestDropOff } from "@/lib/content";
+import { andList, dearestDropOff } from "@/lib/content";
 import { CarIcon, ParkingIcon, LoungeIcon, PriceIndexIcon, NewsIcon, DataIcon, GlobeIcon } from "@/components/tile-icons";
 
 export default function HomePage() {
@@ -25,8 +25,15 @@ export default function HomePage() {
   // table/trendNote, which also key off bands[0], so e.g. Bristol's £60/120-min tier never headlines.)
   const dearest = dearestDropOff(records);
   const maxBandPence = dearest?.pence ?? 0;
-  const dearestName = dearest ? airportsBySlug.get(dearest.airportSlug)?.name ?? dearest.airportSlug : "";
-  const dearestMinutes = dearest?.upToMinutes ?? 0;
+  const dearestAirports = (dearest?.airports ?? [])
+    .map((a) => ({ name: airportsBySlug.get(a.airportSlug)?.name ?? a.airportSlug, minutes: a.upToMinutes }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const dearestName = andList(dearestAirports.map((a) => a.name));
+  // One airport: "Up to 10 minutes". Tied airports: what the same fee buys at each.
+  const dearestNote =
+    dearestAirports.length > 1
+      ? `The joint highest drop-off charge we track: up to ${andList(dearestAirports.map((a) => `${a.minutes} minutes at ${a.name}`))}.`
+      : `Up to ${dearestAirports[0]?.minutes ?? 0} minutes — the highest drop-off charge we track.`;
 
   // Biggest verified year-on-year rise — honest, only from real priorYearFeePence.
   let biggestRise: { name: string; prior: number; current: number } | null = null;
@@ -121,7 +128,7 @@ export default function HomePage() {
           <HomeAnswerHero
             label={`Most expensive drop-off · ${dearestName}`}
             pence={maxBandPence}
-            note={`Up to ${dearestMinutes} minutes at the barrier — the steepest single drop-off charge we track.`}
+            note={dearestNote}
             compareHref="/drop-off-charges"
             compareCount={records.length}
           />
