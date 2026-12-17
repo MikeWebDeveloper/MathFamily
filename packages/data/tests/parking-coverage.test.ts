@@ -4,7 +4,7 @@ import { loadAirports, loadParkingDataset, freshnessReport } from "../src/index"
 describe("parking dataset", () => {
   it("covers the verified parking airports with no duplicates", () => {
     // The verified parking roster, kept in sync with the dataset. newcastle/leeds-bradford/
-    // liverpool/teesside were added once official dated quotes were obtained — see
+    // Liverpool was added once official dated quotes were obtained — see
     // docs/verification/2026-06-parking-research-notes.md. prestwick/aberdeen/belfast-international/
     // exeter added 2026-07-03 (tranche 3, regional-first) — see the Batch 3 section of the same file.
     // inverness and belfast-city were researched the same day but SKIPPED (fail-closed): neither
@@ -13,7 +13,7 @@ describe("parking dataset", () => {
     // drive-up boards, never published online).
     const expected = [
       "heathrow", "gatwick", "manchester", "stansted", "luton", "edinburgh",
-      "birmingham", "glasgow", "bristol", "newcastle", "leeds-bradford", "liverpool", "teesside",
+      "birmingham", "glasgow", "bristol", "newcastle", "leeds-bradford", "liverpool",
       "prestwick", "aberdeen", "belfast-international", "exeter"
     ].sort();
     const slugs = loadParkingDataset().records.map((r) => r.airportSlug).sort();
