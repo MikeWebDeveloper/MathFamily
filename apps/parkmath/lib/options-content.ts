@@ -1,3 +1,4 @@
+import { TEESSIDE_PARKING_NOTICE, TEESSIDE_PARKING_SLUG } from "./unpublished-parking";
 import { formatPence } from "@mathfamily/engine";
 import { isPublicTransportAlt, loadDropOffDataset, loadParkingDataset, type DropOffRecord, type ParkingRecord } from "@mathfamily/data";
 import { gateParkingPence, REFERENCE_DAYS } from "./parking-vs-drop-off-content";
@@ -110,7 +111,9 @@ export function optionsAnswer(dropOff: DropOffRecord, parking: ParkingRecord | n
     const gate = gateParkingPence(parking, REFERENCE_DAYS);
     if (gate !== null) parts.push(`Drive-up gate parking is ${formatPence(gate)} for ${REFERENCE_DAYS} days.`);
   }
-  parts.push(`For a trip of more than a day, pre-booked Park & Ride or Meet & Greet is usually cheaper than parking at the gate.`);
+  parts.push(dropOff.airportSlug === TEESSIDE_PARKING_SLUG && !parking
+    ? TEESSIDE_PARKING_NOTICE
+    : "For a trip of more than a day, pre-booked Park & Ride or Meet & Greet is usually cheaper than parking at the gate.");
   parts.push(`Every price here is read from the airport's own published page and date-stamped; we never invent a "from £X".`);
   return parts.join(" ");
 }
@@ -124,6 +127,14 @@ export function buildOptionsFaqs(
 ): { question: string; answer: string }[] {
   const fee = dropOff.isFree ? null : dropOff.bands[0]?.totalPence ?? null;
   const faqs: { question: string; answer: string }[] = [];
+
+  if (dropOff.airportSlug === TEESSIDE_PARKING_SLUG && !parking) {
+    faqs.push({
+      question: `Is it cheaper to park or get dropped off at ${airportName}?`,
+      answer: optionsAnswer(dropOff, parking, airportName)
+    });
+    return faqs;
+  }
 
   // Lead FAQ targets the literal winnable decision query ("is it cheaper to park or get dropped
   // off at X") — the seam where Reddit/MSE/official rank, not the OTA "cheapest parking" fortress.

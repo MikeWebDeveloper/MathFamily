@@ -10,10 +10,13 @@ import { DURATION_SLUGS, buildParkingFaqs, coveredParkingDurations, parkingCtaMo
 import { airportHasParkingVsDropOff } from "@/lib/parking-vs-drop-off-content";
 import { parkingMeta } from "@/lib/seo-meta";
 
+import { UnpublishedParkingGuide } from "@/components/unpublished-parking-guide";
+import { TEESSIDE_PARKING_NOTICE, TEESSIDE_PARKING_SLUG } from "@/lib/unpublished-parking";
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return loadParkingDataset().records.map((r) => ({ airport: r.airportSlug }));
+  return [...loadParkingDataset().records.map((r) => ({ airport: r.airportSlug })), { airport: TEESSIDE_PARKING_SLUG }];
 }
 
 function getData(slug: string): { airport: Airport; record: ParkingRecord } | null {
@@ -24,6 +27,9 @@ function getData(slug: string): { airport: Airport; record: ParkingRecord } | nu
 
 export async function generateMetadata({ params }: { params: Promise<{ airport: string }> }): Promise<Metadata> {
   const { airport } = await params;
+  if (airport === TEESSIDE_PARKING_SLUG) {
+    return { title: "Teesside International airport parking", description: TEESSIDE_PARKING_NOTICE, alternates: { canonical: `/airport-parking/${airport}` } };
+  }
   const data = getData(airport);
   if (!data) return {};
   return {
@@ -34,6 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ airport: 
 
 export default async function ParkingHubPage({ params }: { params: Promise<{ airport: string }> }) {
   const { airport: slug } = await params;
+  if (slug === TEESSIDE_PARKING_SLUG) return <UnpublishedParkingGuide />;
   const data = getData(slug);
   if (!data) notFound();
   const { airport, record } = data;
