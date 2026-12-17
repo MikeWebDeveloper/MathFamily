@@ -918,3 +918,24 @@ Judged on the rolling branch `freshness/rolling-2026-12-04` (already up to date 
   - Manchester (15 Dec: new T3 Italian restaurant)
   - Highway works unchanged (Exeter M5 24–26 Dec, Liverpool A561 nights).
   - Not readable today: Glasgow, Edinburgh, Birmingham and Newcastle newsrooms (near-empty pages). None of their fee records is due.
+
+## 2026-12-17: daily ParkMath data check (read-only, 0 changed)
+
+Judged on the rolling branch `freshness/rolling-2026-12-04` (already up to date with `origin/main`). No dataset value changed and no `verifiedAt` was bumped.
+
+- **Staleness (46-day threshold):** only `parking:teesside` (verified 2026-10-07, now 71 days). Every other ParkMath drop-off, parking, lounge and Priority Pass record is from 2026-11-20 or later.
+  - Re-read https://www.teessideinternational.com/teesside-airport-parking/ via r.jina.ai. Still only the drop-off table (0–10 minutes £2.50, 10 to 60 minutes £5.00, £7 per hour thereafter) and the £5-spend free-parking offer; no turn-up-and-park table to check 8200 / 10500 / 21000 against. Value kept, not re-stamped.
+- **Standing target parking:newcastle** (https://www.newcastleairport.com/car-parking/car-parking-options/, via r.jina.ai): Long Stay up to 24 hours £50.00, 2 days £80.00, 3 days £120.00, 4 days £160.00, then £40.00 per day or part. Matches. Not re-stamped (verified 2026-11-20).
+- **Standing target drop-off:london-city** (https://www.londoncityairport.com/parking/drop-off, via r.jina.ai): 0–5 minutes £8.00, then £1 per minute, maximum stay 10 minutes, £100 enforcement charge past 10 minutes (£60 within 14 days). Matches. (The "£7.00 for 0-5 minutes" line applies to black-taxi drivers only.) Not re-stamped (verifiedAt 2026-12-14).
+- **Heathrow** drop-off page: £7 each time a vehicle enters a terminal drop-off zone, PCN £80 / £40. Matches.
+- **Gatwick** drop-off page: "£10 for 10 minutes", £1 per additional minute up to 20 minutes, £30 daily maximum. Matches.
+- **Stansted**: render showed the Short Stay pick-up table (£13 / £21 / £25 / £38) and £100 / £60 PCN, matching the record's `pickUp`; Set Down table not in render. Not due.
+- **pendingSince:** only the BA and Emirates baggage pages (RoamMath, out of daily scope).
+- **News sweep:** `watchdog:news` returned `changed: [], errors: []` (known blind). Newsrooms read directly; items new since 16 Dec are all out of scope:
+  - Aberdeen (16 Dec: Christmas passenger numbers)
+  - Manchester (16 Dec: winter-sun fares)
+  - Southampton (16 Dec: festive destinations)
+  - Teesside (16 Dec: destination blog posts)
+  - Highway works unchanged (Exeter M5 24–26 Dec, Liverpool A561 nights).
+  - Newcastle's newsroom was readable today (r.jina.ai browser engine): latest item 4 Dec, nothing in scope.
+  - Not readable today: Edinburgh and Birmingham (bot wall), Glasgow, Luton, Cardiff and Liverpool (render carried no headlines). None of their fee records is due.
