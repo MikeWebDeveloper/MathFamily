@@ -12,6 +12,8 @@ import { airportHasParkingVsDropOff } from "@/lib/parking-vs-drop-off-content";
 import { buildBreakEvenModel, buildOptionRows, buildOptionsFaqs, optionsAnswer, optionsInputs, type OptionRow } from "@/lib/options-content";
 import { latestDate, optionsMeta } from "@/lib/seo-meta";
 
+import { TEESSIDE_PARKING_NOTICE, TEESSIDE_PARKING_SLUG } from "@/lib/unpublished-parking";
+
 export const dynamicParams = false;
 
 /** One booking-intent options page per airport (every airport has a drop-off record). */
@@ -105,7 +107,9 @@ export default async function AirportParkingOptionsPage({ params }: { params: Pr
           // anchors it — otherwise the honest qualitative line, never a fabricated number.
           breakEven?.hasPrebookSnapshot
             ? `Pre-booking parking can cost far less than the drive-up gate — see the dated break-even below`
-            : "Longer trip: pre-booked parking usually beats the drive-up gate"
+            : airport.slug === TEESSIDE_PARKING_SLUG && !parking
+              ? TEESSIDE_PARKING_NOTICE
+              : "Longer trip: pre-booked parking usually beats the drive-up gate"
         ]}
       </AnswerLead>
       <MiniAnswerBar summary={`${airport.iata} · drop-off vs park & ride vs meet & greet`} verified />

@@ -9,11 +9,14 @@ import { BookingOptions } from "@/components/booking-options";
 import { DURATION_SLUGS, buildParkingFaqs, durationFromSlug, parkingPageModel } from "@/lib/parking-content";
 import { parkingDurationMeta } from "@/lib/seo-meta";
 
+import { UnpublishedParkingGuide } from "@/components/unpublished-parking-guide";
+import { TEESSIDE_PARKING_NOTICE, TEESSIDE_PARKING_SLUG } from "@/lib/unpublished-parking";
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return loadParkingDataset().records.flatMap((r) =>
-    DURATION_SLUGS.map((duration) => ({ airport: r.airportSlug, duration }))
+  return [...loadParkingDataset().records.map((r) => r.airportSlug), TEESSIDE_PARKING_SLUG].flatMap((airport) =>
+    DURATION_SLUGS.map((duration) => ({ airport, duration }))
   );
 }
 
@@ -29,8 +32,11 @@ export async function generateMetadata({
   params: Promise<{ airport: string; duration: string }>;
 }): Promise<Metadata> {
   const { airport, duration } = await params;
-  const data = getData(airport);
   const days = durationFromSlug(duration);
+  if (airport === TEESSIDE_PARKING_SLUG && days !== null) {
+    return { title: `${days}-day parking at Teesside International`, description: TEESSIDE_PARKING_NOTICE, alternates: { canonical: `/airport-parking/${airport}/${duration}` } };
+  }
+  const data = getData(airport);
   if (!data || days === null) return {};
   return {
     ...parkingDurationMeta(data.airport.name, data.record, days),
@@ -44,8 +50,9 @@ export default async function DurationPage({
   params: Promise<{ airport: string; duration: string }>;
 }) {
   const { airport: slug, duration } = await params;
-  const data = getData(slug);
   const days = durationFromSlug(duration);
+  if (slug === TEESSIDE_PARKING_SLUG && days !== null) return <UnpublishedParkingGuide days={days} />;
+  const data = getData(slug);
   if (!data || days === null) notFound();
   const { airport, record } = data;
   const m = parkingPageModel(record, days);

@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { loadDropOffDataset, loadParkingDataset, loadLoungeDataset, recentNews, loadNewsDataset } from "@mathfamily/data";
 import { abroadAirportSlugs } from "@/lib/abroad-content";
 
+import { TEESSIDE_PARKING_SLUG } from "@/lib/unpublished-parking";
+
 const DURATION_SLUGS = ["3-days", "7-days", "14-days"] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -74,6 +76,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.75
     })),
     { url: `${base}/airport-parking`, changeFrequency: "weekly" as const, priority: 0.9, lastModified: latestParkingModified },
+    ...["", ...DURATION_SLUGS.map((duration) => `/${duration}`)].map((suffix) => ({
+      url: `${base}/airport-parking/${TEESSIDE_PARKING_SLUG}${suffix}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7
+    })),
     ...parkingRecords.map((r) => ({
       url: `${base}/airport-parking/${r.airportSlug}`,
       lastModified: new Date(`${r.verifiedAt}T00:00:00Z`),

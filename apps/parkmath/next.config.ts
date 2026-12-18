@@ -113,6 +113,8 @@ const nextConfig: NextConfig = {
         destination: "/drop-off-charges/:airport",
         permanent: true,
       },
+      // The comparison has no verified multi-day tariff at present; preserve existing links.
+      { source: "/parking-vs-drop-off/teesside", destination: "/airport-parking-options/teesside", permanent: false },
       ...airportsWithoutAvoidPage().map((slug) => ({
         source: `/avoid-drop-off-charge/${slug}`,
         destination: `/drop-off-charges/${slug}`,
