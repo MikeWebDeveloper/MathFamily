@@ -824,3 +824,14 @@ montenegro|holafly|Montenegro Unlimited / 30 days (converted)|8225|8219|US$106.5
 **parking:teesside (ParkMath, 67 days).** https://www.teessideinternational.com/teesside-airport-parking/ re-read by curl: still only the drop-off tariff (0-10 min £2.50, 10-60 min £5.00, £7/hour thereafter) and the "2 hours free with £5 spend" offer. Value kept, not re-stamped.
 
 `hashes.json`: fresh watchdog-normaliser hashes (`contentFingerprint`) for the 40 Airalo pages. BA and Emirates stay `pendingSince`.
+
+## 2026-12-20 sweep: baggage records due (verifiedAt 2026-06-10, 193 days)
+
+No value changed and no `verifiedAt` was bumped. Pages read via r.jina.ai on 2026-12-20.
+
+- easyJet: £60 gate/bag-drop fee, £12/kg excess and free small cabin bag **confirmed**. The page no longer publishes the online "from £5.99 / £6.99" figures ("fees vary with demand"), so the record's minimums can't be re-verified. Kept, not re-stamped.
+- British Airways: hand baggage included confirmed; the £65 overweight figure is not on the fetched page. Not re-stamped.
+- Vueling: 15kg checked 10-95 EUR and 12 EUR/kg excess match; tiers for 20/25/30kg and the cabin-bag lines have changed, the oversized-cabin line is gone, and the stored FX rate is from 08 Jun. Not re-stamped (needs a rewrite plus a current rate).
+- Norwegian: 403 on every rung tried (r.jina.ai plain). Not verified.
+- Emirates: Economy Saver 25kg and 7kg cabin allowance confirmed; extra baggage remains Manage Booking only. Allowance text only, so not re-stamped.
+- Lufthansa: landing page only; no figures. Not verified.
