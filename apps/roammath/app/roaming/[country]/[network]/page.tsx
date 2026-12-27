@@ -71,7 +71,9 @@ export default async function NetworkPage({
 
   // eSIM affiliate provider (Airalo runs its affiliate program on Impact, not AWIN — inactive
   // until that Impact application is approved and a real deep link is set — falls back to official site)
-  const officialAiraloUrl = `https://www.airalo.com/${countrySlug}-esim`;
+  // Use the dataset's verified Airalo URL: Airalo slugs don't always match ours
+  // (czechia -> czech-republic, usa -> united-states, uae -> united-arab-emirates).
+  const officialAiraloUrl = esim?.sourceUrl ?? `https://www.airalo.com/${countrySlug}-esim`;
   const esimSlot = resolveSlot("airalo", countrySlug, officialAiraloUrl);
 
   // FAQ: just this network's question + eSIM question
