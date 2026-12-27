@@ -835,3 +835,103 @@ No value changed and no `verifiedAt` was bumped. Pages read via r.jina.ai on 202
 - Norwegian: 403 on every rung tried (r.jina.ai plain). Not verified.
 - Emirates: Economy Saver 25kg and 7kg cabin allowance confirmed; extra baggage remains Manage Booking only. Allowance text only, so not re-stamped.
 - Lufthansa: landing page only; no figures. Not verified.
+
+## 2026-12-27 freshness sweep (RoamMath + standing targets, rolling PR cycle from 2026-12-04)
+
+Weekly scheduled sweep, judged on `freshness/rolling-2026-12-04` after merging `origin/main` (5224964).
+
+**eSIM (esim.json 1.0.7 -> 1.0.8).** All 40 countries re-quoted, 94/94 bundles read, same bundle definitions. snapshotDate is 2026-12-27 on every bundle. verifiedAt is 2026-12-27 on 39 records; France stays at 2026-11-29 (still no Airalo 5GB/30-day tier).
+- **Airalo:** direct UK-egress `curl` (ipinfo = GB), parsed from `__NUXT_DATA__`, 40/40 pages. Every matched price has `currency.code: "GBP"` and `promotions: []`. 20 real changes, all rises of 50p except Greece and Germany 5GB/15 days (+£1).
+- **Airalo France:** 5GB is sold only as 7 days £7.50 or 15 days £8.50; 30-day tiers are 10GB £13.00, 20GB £18.00, 50GB £28.50, Unlimited £44.50. No bundle added.
+- **Holafly:** 40/40 read from the server-rendered `pdp-table`. Every USD list price is unchanged.
+- **Saily:** 15/15 read, 5 GB / 30 days. Eight via r.jina.ai; Spain, France, Portugal, Netherlands, India, Morocco and Tunisia returned a Cloudflare page there, so they were read in the in-app browser with the site's currency set to USD. **Two real USD changes:** Morocco US$21.99 -> US$16.99 and South Africa US$12.99 -> US$11.99. Both cards now show one price, with no "Save 20%" label. The rest are unchanged.
+- Observation: Saily shows UK visitors its own GBP prices (Spain 5GB £7.99, against £7.82 converted). The dataset still converts from USD, as with Holafly.
+- **FX:** 1 USD = **£0.78278** (Frankfurter/ECB, 2026-12-24; previous £0.77177, +1.4%).
+- Changes (country|provider|bundle|old pence|new pence|matched package / USD):
+```
+spain|airalo|Spain Unlimited / 5 days|1350|1400|guay-mobile-in-5days-UNL
+spain|holafly|Spain Unlimited / 30 days (converted)|5132|5205|US$66.50
+spain|saily|Spain 5GB / 30 days (converted)|771|782|US$9.99 (browser)
+france|holafly|France Unlimited / 30 days (converted)|5703|5785|US$73.90
+france|saily|France 5GB / 30 days (converted)|848|860|US$10.99 (browser)
+italy|airalo|Italy Unlimited / 5 days|1200|1250|mamma-mia-in-5days-UNL
+italy|holafly|Italy Unlimited / 30 days (converted)|4978|5049|US$64.50
+portugal|holafly|Portugal Unlimited / 30 days (converted)|5703|5785|US$73.90
+portugal|saily|Portugal 5GB / 30 days (converted)|771|782|US$9.99 (browser)
+greece|airalo|Greece 5GB / 15 days|800|900|meraki-mobile-in-15days-5gb
+greece|holafly|Greece Unlimited / 30 days (converted)|5904|5988|US$76.50
+greece|saily|Greece 5GB / 30 days (converted)|1080|1095|US$13.99
+germany|airalo|Germany 5GB / 15 days|800|900|hallo-mobil-15days-5gb
+germany|holafly|Germany Unlimited / 30 days (converted)|5904|5988|US$76.50
+germany|saily|Germany 5GB / 30 days (converted)|848|860|US$10.99
+ireland|holafly|Ireland Unlimited / 30 days (converted)|5703|5785|US$73.90
+netherlands|airalo|Netherlands Unlimited / 5 days|1200|1250|he-he-in-5days-unlimited
+netherlands|holafly|Netherlands Unlimited / 30 days (converted)|5703|5785|US$73.90
+netherlands|saily|Netherlands 5GB / 30 days (converted)|771|782|US$9.99 (browser)
+belgium|airalo|Belgium Unlimited / 5 days|1200|1250|belganet-5days-unlimited
+belgium|holafly|Belgium Unlimited / 30 days (converted)|5703|5785|US$73.90
+austria|holafly|Austria Unlimited / 30 days (converted)|5904|5988|US$76.50
+switzerland|airalo|Switzerland Unlimited / 5 days|1200|1250|pilatus-mobile-in-5days-unlimited
+switzerland|holafly|Switzerland Unlimited / 30 days (converted)|5904|5988|US$76.50
+poland|holafly|Poland Unlimited / 30 days (converted)|5703|5785|US$73.90
+croatia|airalo|Croatia 5GB / 15 days|800|850|cronet-15days-5gb
+croatia|holafly|Croatia Unlimited / 30 days (converted)|5904|5988|US$76.50
+cyprus|holafly|Cyprus Unlimited / 30 days (converted)|5703|5785|US$73.90
+malta|holafly|Malta Unlimited / 30 days (converted)|5904|5988|US$76.50
+turkey|airalo|Turkey Unlimited / 5 days|1200|1250|merhaba-5days-unlimited-x
+turkey|holafly|Turkey Unlimited / 30 days (converted)|5703|5785|US$73.90
+usa|holafly|United States Unlimited / 30 days (converted)|5703|5785|US$73.90
+canada|airalo|Canada Unlimited / 5 days|1850|1900|canada-mobile-5days-unlimited
+canada|holafly|Canada Unlimited / 30 days (converted)|7478|7585|US$96.90
+mexico|airalo|Mexico Unlimited / 5 days|1350|1400|chidon-fon-in-5days-unlimited
+mexico|holafly|Mexico Unlimited / 30 days (converted)|5132|5205|US$66.50
+australia|airalo|Australia Unlimited / 5 days|1200|1250|yes-go-in-5days-unlimited
+australia|holafly|Australia Unlimited / 30 days (converted)|5904|5988|US$76.50
+new-zealand|holafly|New Zealand Unlimited / 30 days (converted)|5904|5988|US$76.50
+new-zealand|saily|New Zealand 5GB / 30 days (converted)|1080|1095|US$13.99
+uae|holafly|United Arab Emirates Unlimited / 15 days (converted)|4314|4376|US$55.90
+uae|saily|United Arab Emirates 5GB / 30 days (converted)|925|939|US$11.99
+thailand|airalo|Thailand Unlimited / 5 days|1200|1250|maew-in-5days-UNL
+thailand|holafly|Thailand Unlimited / 30 days (converted)|5703|5785|US$73.90
+japan|airalo|Japan Unlimited / 5 days|1200|1250|moshi-moshi-5days-unlimited
+japan|holafly|Japan Unlimited / 30 days (converted)|5703|5785|US$73.90
+japan|saily|Japan 5GB / 30 days (converted)|848|860|US$10.99
+china|airalo|China Unlimited / 5 days|1350|1400|chinacom-5days-unlimited
+china|holafly|China Unlimited / 30 days (converted)|5904|5988|US$76.50
+china|saily|China 5GB / 30 days (converted)|1234|1252|US$15.99
+india|airalo|India Unlimited / 5 days|1750|1800|indicomm-in-5days-unlimited
+india|holafly|India Unlimited / 30 days (converted)|8636|8759|US$111.90
+india|saily|India 5GB / 30 days (converted)|1080|1095|US$13.99 (browser)
+south-africa|holafly|South Africa Unlimited / 30 days (converted)|8636|8759|US$111.90
+south-africa|saily|South Africa 5GB / 30 days (converted)|1003|939|US$11.99
+egypt|holafly|Egypt Unlimited / 30 days (converted)|7401|7507|US$95.90
+morocco|holafly|Morocco Unlimited / 30 days (converted)|6707|6802|US$86.90
+morocco|saily|Morocco 5GB / 30 days (converted)|1697|1330|US$16.99 (browser)
+tunisia|airalo|Tunisia Unlimited / 5 days|2250|2300|el-jem-comm-in-5days-unlimited
+tunisia|holafly|Tunisia Unlimited / 30 days (converted)|8790|8916|US$113.90
+tunisia|saily|Tunisia 5GB / 30 days (converted)|925|939|US$11.99 (browser)
+norway|holafly|Norway Unlimited / 30 days (converted)|5703|5785|US$73.90
+iceland|holafly|Iceland Unlimited / 30 days (converted)|5904|5988|US$76.50
+iceland|saily|Iceland 5GB / 30 days (converted)|925|939|US$11.99
+sweden|airalo|Sweden Unlimited / 5 days|1550|1600|van-in-5days-unlimited
+sweden|holafly|Sweden Unlimited / 30 days (converted)|5703|5785|US$73.90
+denmark|holafly|Denmark Unlimited / 30 days (converted)|5703|5785|US$73.90
+czechia|holafly|Czech Republic Unlimited / 30 days (converted)|5904|5988|US$76.50
+hungary|holafly|Hungary Unlimited / 30 days (converted)|5904|5988|US$76.50
+romania|holafly|Romania Unlimited / 30 days (converted)|5904|5988|US$76.50
+bulgaria|holafly|Bulgaria Unlimited / 30 days (converted)|5904|5988|US$76.50
+albania|airalo|Albania Unlimited / 5 days|2050|2100|hej-telecom-in-5days-unlimited
+albania|holafly|Albania Unlimited / 30 days (converted)|9717|9855|US$125.90
+montenegro|airalo|Montenegro Unlimited / 5 days|2200|2250|jezero-in-5days-unlimited
+montenegro|holafly|Montenegro Unlimited / 30 days (converted)|8219|8337|US$106.50
+```
+
+**Baggage (baggage.json 1.0.2 -> 1.0.3).** The six records dated 2026-06-10 were all read today and re-stamped. The in-app browser reached pages that blocked earlier sweeps.
+- **easyJet** (jina browser, fees-charges page): small bag free; large cabin bag "£60 - at the boarding gate"; hold bag "£60 - at bag drop desk"; excess £12/kg. The online column says "Fees vary with demand, route, flight date and time of booking", so the unpublished £5.99 / £6.99 minimums are now null.
+- **British Airways** (in-app browser, baggage-essentials, collapsed FAQ "What should I do if my bag weighs over 23kg?"): "We charge 65 GBP / 75 EUR / 100 USD / 100 CAD per overweight bag and one-way journey". £65 confirmed. First checked bag maxPence 0 -> null, because Basic fares have no checked bag and a 0/0 row renders as "free with every fare".
+- **Vueling** (in-app browser, supplementary-service-rates, currency GBP): the page now gives GBP figures, recorded as published with no conversion. One row per checked weight; the EUR 60-140 oversized-cabin row no longer exists and is replaced by the overhead cabin bag row (£8.79-£51.86 online). Excess £10.55/kg.
+- **Norwegian** (in-app browser): sourceUrl moved from the `/en/` page (now EUR) to the UK page, which publishes GBP. International: overhead cabin bag £13.90-£29.90, first checked bag £17.90-£43.90, second £28.90-£44.90, excess £12/kg. The under-seat bag for every ticket type was confirmed on https://www.norwegian.com/uk/travel-info/baggage/hand-baggage/.
+- **Emirates** (jina browser): checked allowance Special 20kg / Saver 25kg / Flex 30kg / Flex Plus 35kg, so "Saver+" was wrong. The cabin rules and the cabin FAQ give Economy one 7kg piece, with no separate personal item, so "+ personal item" was removed. Extra baggage is still only priced in Manage Booking.
+- **Lufthansa** (in-app browser): sourceUrl moved to the excess-baggage page https://www.lufthansa.com/gb/en/uebergepaeck. Within Europe: first bag on Basic/Light EUR 35-50 online, EUR 65 at check-in; overweight EUR 50; additional bag EUR 65-80 online, EUR 90 at check-in. Converted at 1 EUR = **£0.83718** (Frankfurter/ECB, 2026-12-24). Economy Basic on short and medium-haul has no 8kg carry-on (https://www.lufthansa.com/gb/en/carry-on-baggage and https://www.lufthansa.com/gb/en/prepare-for-your-trip/baggage/free-baggage), so "included on all fares" was wrong. The fare is now called Economy Comfort, not Classic.
+
+**hashes.json / watchlist.json.** Fresh hashes for the 40 Airalo pages, easyJet, BA, Vueling and Emirates; `pendingSince` is cleared on BA and Emirates. No hash stored for the new Lufthansa and Norwegian URLs: the watchdog's own fetcher gets a block page on Lufthansa and no price content on Norwegian. Watchlist regenerated.

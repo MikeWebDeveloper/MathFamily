@@ -1,6 +1,6 @@
 {
-  "version": "1.0.7",
-  "lastUpdated": "2026-12-13",
+  "version": "1.0.8",
+  "lastUpdated": "2026-12-27",
   "records": [
     {
       "countrySlug": "spain",
@@ -10,28 +10,28 @@
           "bundleName": "Spain Unlimited / 5 days",
           "dataGb": null,
           "validityDays": 5,
-          "totalPence": 1350,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1400,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Spain Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5132,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5205,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "saily",
           "bundleName": "Spain 5GB / 30 days (converted)",
           "dataGb": 5,
           "validityDays": 30,
-          "totalPence": 771,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 782,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/spain-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "france",
@@ -41,16 +41,16 @@
           "bundleName": "France Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5703,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5785,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "saily",
           "bundleName": "France 5GB / 30 days (converted)",
           "dataGb": 5,
           "validityDays": 30,
-          "totalPence": 848,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 860,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/france-esim",
@@ -64,20 +64,20 @@
           "bundleName": "Italy Unlimited / 5 days",
           "dataGb": null,
           "validityDays": 5,
-          "totalPence": 1200,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1250,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Italy Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 4978,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5049,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/italy-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "portugal",
@@ -88,27 +88,27 @@
           "dataGb": null,
           "validityDays": 5,
           "totalPence": 1550,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Portugal Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5703,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5785,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "saily",
           "bundleName": "Portugal 5GB / 30 days (converted)",
           "dataGb": 5,
           "validityDays": 30,
-          "totalPence": 771,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 782,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/portugal-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "greece",
@@ -118,28 +118,28 @@
           "bundleName": "Greece 5GB / 15 days",
           "dataGb": 5,
           "validityDays": 15,
-          "totalPence": 800,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 900,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Greece Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5904,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5988,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "saily",
           "bundleName": "Greece 5GB / 30 days (converted)",
           "dataGb": 5,
           "validityDays": 30,
-          "totalPence": 1080,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1095,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/greece-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "germany",
@@ -149,28 +149,28 @@
           "bundleName": "Germany 5GB / 15 days",
           "dataGb": 5,
           "validityDays": 15,
-          "totalPence": 800,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 900,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Germany Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5904,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5988,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "saily",
           "bundleName": "Germany 5GB / 30 days (converted)",
           "dataGb": 5,
           "validityDays": 30,
-          "totalPence": 848,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 860,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/germany-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "ireland",
@@ -181,19 +181,19 @@
           "dataGb": null,
           "validityDays": 5,
           "totalPence": 1550,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Ireland Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5703,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5785,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/ireland-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "netherlands",
@@ -203,28 +203,28 @@
           "bundleName": "Netherlands Unlimited / 5 days",
           "dataGb": null,
           "validityDays": 5,
-          "totalPence": 1200,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1250,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Netherlands Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5703,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5785,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "saily",
           "bundleName": "Netherlands 5GB / 30 days (converted)",
           "dataGb": 5,
           "validityDays": 30,
-          "totalPence": 771,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 782,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/netherlands-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "belgium",
@@ -234,20 +234,20 @@
           "bundleName": "Belgium Unlimited / 5 days",
           "dataGb": null,
           "validityDays": 5,
-          "totalPence": 1200,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1250,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Belgium Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5703,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5785,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/belgium-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "austria",
@@ -258,19 +258,19 @@
           "dataGb": 5,
           "validityDays": 30,
           "totalPence": 650,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Austria Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5904,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5988,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/austria-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "switzerland",
@@ -280,20 +280,20 @@
           "bundleName": "Switzerland Unlimited / 5 days",
           "dataGb": null,
           "validityDays": 5,
-          "totalPence": 1200,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1250,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Switzerland Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5904,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5988,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/switzerland-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "poland",
@@ -304,19 +304,19 @@
           "dataGb": null,
           "validityDays": 5,
           "totalPence": 1500,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Poland Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5703,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5785,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/poland-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "croatia",
@@ -326,20 +326,20 @@
           "bundleName": "Croatia 5GB / 15 days",
           "dataGb": 5,
           "validityDays": 15,
-          "totalPence": 800,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 850,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Croatia Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5904,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5988,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/croatia-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "cyprus",
@@ -350,19 +350,19 @@
           "dataGb": null,
           "validityDays": 5,
           "totalPence": 1500,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Cyprus Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5703,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5785,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/cyprus-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "malta",
@@ -373,19 +373,19 @@
           "dataGb": null,
           "validityDays": 5,
           "totalPence": 1500,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Malta Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5904,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5988,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/malta-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "turkey",
@@ -395,20 +395,20 @@
           "bundleName": "Turkey Unlimited / 5 days",
           "dataGb": null,
           "validityDays": 5,
-          "totalPence": 1200,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1250,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Turkey Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5703,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5785,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/turkey-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "usa",
@@ -419,19 +419,19 @@
           "dataGb": null,
           "validityDays": 5,
           "totalPence": 1450,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "United States Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5703,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5785,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/united-states-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "canada",
@@ -441,20 +441,20 @@
           "bundleName": "Canada Unlimited / 5 days",
           "dataGb": null,
           "validityDays": 5,
-          "totalPence": 1850,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1900,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Canada Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 7478,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 7585,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/canada-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "mexico",
@@ -464,20 +464,20 @@
           "bundleName": "Mexico Unlimited / 5 days",
           "dataGb": null,
           "validityDays": 5,
-          "totalPence": 1350,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1400,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Mexico Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5132,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5205,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/mexico-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "australia",
@@ -487,20 +487,20 @@
           "bundleName": "Australia Unlimited / 5 days",
           "dataGb": null,
           "validityDays": 5,
-          "totalPence": 1200,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1250,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Australia Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5904,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5988,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/australia-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "new-zealand",
@@ -511,27 +511,27 @@
           "dataGb": null,
           "validityDays": 5,
           "totalPence": 1500,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "New Zealand Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5904,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5988,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "saily",
           "bundleName": "New Zealand 5GB / 30 days (converted)",
           "dataGb": 5,
           "validityDays": 30,
-          "totalPence": 1080,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1095,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/new-zealand-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "uae",
@@ -542,27 +542,27 @@
           "dataGb": null,
           "validityDays": 5,
           "totalPence": 1550,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "United Arab Emirates Unlimited / 15 days (converted)",
           "dataGb": null,
           "validityDays": 15,
-          "totalPence": 4314,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 4376,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "saily",
           "bundleName": "United Arab Emirates 5GB / 30 days (converted)",
           "dataGb": 5,
           "validityDays": 30,
-          "totalPence": 925,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 939,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/united-arab-emirates-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "thailand",
@@ -572,20 +572,20 @@
           "bundleName": "Thailand Unlimited / 5 days",
           "dataGb": null,
           "validityDays": 5,
-          "totalPence": 1200,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1250,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Thailand Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5703,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5785,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/thailand-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "japan",
@@ -595,28 +595,28 @@
           "bundleName": "Japan Unlimited / 5 days",
           "dataGb": null,
           "validityDays": 5,
-          "totalPence": 1200,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1250,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Japan Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5703,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5785,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "saily",
           "bundleName": "Japan 5GB / 30 days (converted)",
           "dataGb": 5,
           "validityDays": 30,
-          "totalPence": 848,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 860,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/japan-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "china",
@@ -626,28 +626,28 @@
           "bundleName": "China Unlimited / 5 days",
           "dataGb": null,
           "validityDays": 5,
-          "totalPence": 1350,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1400,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "China Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5904,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5988,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "saily",
           "bundleName": "China 5GB / 30 days (converted)",
           "dataGb": 5,
           "validityDays": 30,
-          "totalPence": 1234,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1252,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/china-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "india",
@@ -657,28 +657,28 @@
           "bundleName": "India Unlimited / 5 days",
           "dataGb": null,
           "validityDays": 5,
-          "totalPence": 1750,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1800,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "India Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 8636,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 8759,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "saily",
           "bundleName": "India 5GB / 30 days (converted)",
           "dataGb": 5,
           "validityDays": 30,
-          "totalPence": 1080,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1095,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/india-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "south-africa",
@@ -689,27 +689,27 @@
           "dataGb": 5,
           "validityDays": 30,
           "totalPence": 1100,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "South Africa Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 8636,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 8759,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "saily",
           "bundleName": "South Africa 5GB / 30 days (converted)",
           "dataGb": 5,
           "validityDays": 30,
-          "totalPence": 1003,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 939,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/south-africa-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "egypt",
@@ -720,19 +720,19 @@
           "dataGb": null,
           "validityDays": 5,
           "totalPence": 2300,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Egypt Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 7401,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 7507,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/egypt-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "morocco",
@@ -743,27 +743,27 @@
           "dataGb": null,
           "validityDays": 5,
           "totalPence": 1450,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Morocco Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 6707,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 6802,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "saily",
           "bundleName": "Morocco 5GB / 30 days (converted)",
           "dataGb": 5,
           "validityDays": 30,
-          "totalPence": 1697,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1330,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/morocco-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "tunisia",
@@ -773,28 +773,28 @@
           "bundleName": "Tunisia Unlimited / 5 days",
           "dataGb": null,
           "validityDays": 5,
-          "totalPence": 2250,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 2300,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Tunisia Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 8790,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 8916,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "saily",
           "bundleName": "Tunisia 5GB / 30 days (converted)",
           "dataGb": 5,
           "validityDays": 30,
-          "totalPence": 925,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 939,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/tunisia-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "norway",
@@ -805,19 +805,19 @@
           "dataGb": null,
           "validityDays": 5,
           "totalPence": 1500,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Norway Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5703,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5785,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/norway-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "iceland",
@@ -828,27 +828,27 @@
           "dataGb": 5,
           "validityDays": 15,
           "totalPence": 950,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Iceland Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5904,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5988,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "saily",
           "bundleName": "Iceland 5GB / 30 days (converted)",
           "dataGb": 5,
           "validityDays": 30,
-          "totalPence": 925,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 939,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/iceland-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "sweden",
@@ -858,20 +858,20 @@
           "bundleName": "Sweden Unlimited / 5 days",
           "dataGb": null,
           "validityDays": 5,
-          "totalPence": 1550,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 1600,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Sweden Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5703,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5785,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/sweden-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "denmark",
@@ -882,19 +882,19 @@
           "dataGb": null,
           "validityDays": 5,
           "totalPence": 1500,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Denmark Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5703,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5785,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/denmark-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "czechia",
@@ -905,19 +905,19 @@
           "dataGb": null,
           "validityDays": 5,
           "totalPence": 1500,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Czech Republic Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5904,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5988,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/czech-republic-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "hungary",
@@ -928,19 +928,19 @@
           "dataGb": null,
           "validityDays": 5,
           "totalPence": 1500,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Hungary Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5904,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5988,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/hungary-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "romania",
@@ -951,19 +951,19 @@
           "dataGb": null,
           "validityDays": 5,
           "totalPence": 1500,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Romania Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5904,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5988,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/romania-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "bulgaria",
@@ -974,19 +974,19 @@
           "dataGb": 5,
           "validityDays": 7,
           "totalPence": 500,
-          "snapshotDate": "2026-12-13"
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Bulgaria Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 5904,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 5988,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/bulgaria-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "albania",
@@ -996,20 +996,20 @@
           "bundleName": "Albania Unlimited / 5 days",
           "dataGb": null,
           "validityDays": 5,
-          "totalPence": 2050,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 2100,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Albania Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 9717,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 9855,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/albania-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     },
     {
       "countrySlug": "montenegro",
@@ -1019,20 +1019,20 @@
           "bundleName": "Montenegro Unlimited / 5 days",
           "dataGb": null,
           "validityDays": 5,
-          "totalPence": 2200,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 2250,
+          "snapshotDate": "2026-12-27"
         },
         {
           "provider": "holafly",
           "bundleName": "Montenegro Unlimited / 30 days (converted)",
           "dataGb": null,
           "validityDays": 30,
-          "totalPence": 8219,
-          "snapshotDate": "2026-12-13"
+          "totalPence": 8337,
+          "snapshotDate": "2026-12-27"
         }
       ],
       "sourceUrl": "https://www.airalo.com/montenegro-esim",
-      "verifiedAt": "2026-12-13"
+      "verifiedAt": "2026-12-27"
     }
   ]
 }

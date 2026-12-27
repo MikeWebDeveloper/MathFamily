@@ -939,3 +939,14 @@ Judged on the rolling branch `freshness/rolling-2026-12-04` (already up to date 
   - Highway works unchanged (Exeter M5 24–26 Dec, Liverpool A561 nights).
   - Newcastle's newsroom was readable today (r.jina.ai browser engine): latest item 4 Dec, nothing in scope.
   - Not readable today: Edinburgh and Birmingham (bot wall), Glasgow, Luton, Cardiff and Liverpool (render carried no headlines). None of their fee records is due.
+
+## 2026-12-27 freshness sweep (rolling PR cycle from 2026-12-04)
+
+Three pre-book snapshots dated 2026-10-07 had passed 46 days. parking-tariffs.json 1.3.6 -> 1.3.7.
+
+- **Manchester** (https://www.manchesterairport.co.uk/parking/turn-up-and-park/, direct curl): "JetParks From £57.99 (8 days)", was £54.99. Gate tariff unchanged: £63.40 up to 24 hours and each 24 hours after.
+- **Stansted** (https://www.stanstedairport.com/parking/long-stay/, direct curl): "Prices from £59.99 (8 day stay in March 2027)", was £49.99 for a January 2027 sample. Mid Stay gate tariff unchanged at £48 (https://www.stanstedairport.com/parking/turn-up-and-park/).
+- **Aberdeen** (in-app browser): "1-week Long Stay parking starts at £49.99". Turn-up table £80 / £125 for 3 / 7 days, then £10 per day. Both unchanged.
+- **Newcastle** (standing target, jina browser): Long Stay £50 / £80 / £120 / £160, then £40 per day. Unchanged and re-stamped.
+- **London City drop-off** (standing target, in-app browser; jina returned a Cloudflare page): "0 - 5 minutes £8.00", "£1 per minute thereafter", "Maximum stay 10 minutes". Matches. Not re-stamped (verified 2026-12-14; the penalty amount was not in today's read).
+- **Teesside parking** is no longer in the dataset (main, #112), so it is no longer flagged.
