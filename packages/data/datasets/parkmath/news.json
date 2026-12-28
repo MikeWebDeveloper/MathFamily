@@ -1,6 +1,6 @@
 {
-  "version": "1.1.2",
-  "lastUpdated": "2026-11-20",
+  "version": "1.1.3",
+  "lastUpdated": "2026-12-28",
   "items": [
     {
       "id": "east-midlands-barrierless-anpr-may-2025",
@@ -181,6 +181,34 @@
       "publishedAt": "2026-09-28",
       "verifiedAt": "2026-11-20",
       "supersedes": "east-midlands-barrierless-anpr-may-2025"
+    },
+    {
+      "id": "bristol-parking-dec-2026",
+      "airportSlug": "bristol",
+      "category": "parking",
+      "title": "Bristol's free Waiting Zone reopens, now bigger",
+      "summary": "Bristol Airport has opened its enlarged free Waiting Zone, with more than 135 spaces and up to one hour of free waiting. The airport says it is four times the previous size. It sits between the car rental facilities and the Silver Zone car park and includes spaces for passengers with reduced mobility. Passengers dropped off there can walk to the car rental area for a free bus to the terminal. A dedicated bus stop directly outside is planned for late January 2027.",
+      "body": null,
+      "change": null,
+      "sourceUrl": "https://www.bristolairport.co.uk/corporate/news-and-media/news-and-media-centre/2026/12/new-waiting-zone-opens/",
+      "sourceLabel": "Bristol Airport — Newsroom (official)",
+      "publishedAt": "2026-12-21",
+      "verifiedAt": "2026-12-28",
+      "supersedes": null
+    },
+    {
+      "id": "manchester-terminal-works-dec-2026",
+      "airportSlug": "manchester",
+      "category": "terminal-works",
+      "title": "Manchester Airport completes new Terminal 2",
+      "summary": "Manchester Airport says its £1.5bn Terminal 2 project is complete. Terminal 1 has closed, and all passengers except those flying with Ryanair now use Terminal 2, so check your terminal before you set off for a drop-off or pick-up. The airport says work to improve Terminal 3 has started and will gather pace during 2027.",
+      "body": null,
+      "change": null,
+      "sourceUrl": "https://mediacentre.manchesterairport.co.uk/leaders-back-newly-completed-15bn-super-terminal-to-help-the-region-shine-on-the-world-stage-in-2027/",
+      "sourceLabel": "Manchester Airport Media Centre",
+      "publishedAt": "2026-12-23",
+      "verifiedAt": "2026-12-28",
+      "supersedes": null
     }
   ]
 }
