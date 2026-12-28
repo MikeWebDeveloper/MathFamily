@@ -1,6 +1,6 @@
 {
-  "version": "1.6.0",
-  "lastUpdated": "2026-12-14",
+  "version": "1.6.1",
+  "lastUpdated": "2026-12-28",
   "records": [
     {
       "airportSlug": "heathrow",
@@ -390,7 +390,7 @@
       "freeAlternative": {
         "name": "Waiting Zone",
         "minutesFree": 60,
-        "details": "Free for up to 1 hour, then £20 for 1–2 hours and £20 for each further hour or part. You can wait here before collecting from the Drop Off & Pick Up car park (charges apply there), and passengers travel between the terminal and the Waiting Zone on the Car Rental Centre bus. Number plates are recorded on entry and exit: a vehicle that returns within 30 minutes gets an automatic Parking Charge Notice. From 19 October to 18 December 2026 the Waiting Zone is temporarily relocated during refurbishment works"
+        "details": "Free for up to 1 hour, then £20 for 1–2 hours and £20 for each further hour or part. You can wait here before collecting from the Drop Off & Pick Up car park (charges apply there), and passengers travel between the terminal and the Waiting Zone on the Car Rental Centre bus. Number plates are recorded on entry and exit: a vehicle that returns within 30 minutes gets an automatic Parking Charge Notice. To get there, follow the signs to Silver Zone parking from the A38 roundabout, then take the third exit at the mini roundabout"
       },
       "pickUp": {
         "sameZoneAsDropOff": true,
@@ -400,14 +400,14 @@
         "freeOption": {
           "name": "Waiting Zone",
           "minutesFree": 60,
-          "details": "Bristol describes it as a place to wait before collecting from the Drop Off & Pick Up car park, where charges apply. It isn't at the terminal: a passenger who meets you there takes the Car Rental Centre bus from Bus Stop 1 in the Transport Interchange. After the first hour it's £20 for 1–2 hours, and a vehicle that returns within 30 minutes gets an automatic Parking Charge Notice. From 19 October to 18 December 2026 it's at a temporary site: follow the signs to Silver Zone parking and take the first left after Lulsgate House car park"
+          "details": "Bristol describes it as a place to wait before collecting from the Drop Off & Pick Up car park, where charges apply. It isn't at the terminal: a passenger who meets you there takes the Car Rental Centre bus from Bus Stop 1 in the Transport Interchange. After the first hour it's £20 for 1–2 hours, and a vehicle that returns within 30 minutes gets an automatic Parking Charge Notice. From 19 October to 18 December 2026 it's at a temporary site; since then it's back at its refurbished site: follow the signs to Silver Zone parking from the A38 roundabout, then take the third exit at the mini roundabout"
         },
         "sourceUrl": "https://www.bristolairport.co.uk/parking/drop-off-and-pick-up/",
-        "verifiedAt": "2026-12-14"
+        "verifiedAt": "2026-12-28"
       },
       "priorYearFeePence": 700,
       "sourceUrl": "https://www.bristolairport.co.uk/parking/drop-off-and-pick-up/",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-28",
       "seoTitle": "Bristol Airport drop-off charge 2026 — £8.50 fee",
       "seoDescription": "Bristol Airport drop-off: £8.50 for up to 10 minutes in the Drop Off & Pick Up car park, £100 penalty if unpaid. Free option: the Waiting Zone (1 hour)."
     },

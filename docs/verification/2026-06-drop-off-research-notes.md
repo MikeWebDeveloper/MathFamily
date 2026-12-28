@@ -726,3 +726,27 @@ no announced drop-off fee change, so the only drop-off target was the standing h
   Matches the stored record; not re-stamped (verified 2026-11-20 this cycle).
 - Incidental: Teesside parking page still shows the drop-off tariff 0–10 min £2.50, 10–60 min £5.00,
   £7 per hour thereafter (unchanged).
+
+## 2026-12-28 — daily ParkMath check (drop-off v1.6.1, Bristol only)
+
+Scope: no ParkMath price record is past 46 days (oldest: 2026-11-20) and nothing is `pendingSince`.
+The news sweep found Bristol's Waiting Zone reopening, which made two sentences in the record stale.
+
+- **bristol** — re-verified in full, re-stamped 2026-12-28 (record and `pickUp`). No price changed.
+  - https://www.bristolairport.co.uk/parking/drop-off-and-pick-up/ (jina): up to 10 min £8.50, 10–20
+    £10.50, 20–40 £13.00, 40–60 £30.00, 1–2 hours £60.00, maximum stay two hours; Blue Badge 40 min
+    for £8.50; Red Route charge £100 (£60 within 14 days). All match.
+  - https://www.bristolairport.co.uk/parking/waiting-zone/ (jina): 0–60 min free, 1–2 hours £20, each
+    further hour or part £20, no return within 30 minutes. All match. The temporary-site notice is gone;
+    directions are now "follow signs to Silver Zone parking, at the mini roundabout, take the third exit".
+  - Reopening: official newsroom, 21 Dec 2026 (…/2026/12/new-waiting-zone-opens/).
+  - `freeAlternative.details` and `pickUp.freeOption.details` updated. The second keeps the dated
+    "temporary site" sentence as history because `apps/parkmath/tests/drop-off-separation.test.ts`
+    asserts it and that test is outside this routine's bounds (flagged NEEDS-HUMAN).
+- **london-city** (standing target; in-app browser): 0–5 min £8.00, then £1 per minute, maximum stay
+  10 minutes. Matches. Not re-stamped (verified 2026-12-14; penalty amount not in today's read).
+- **Newcastle parking** (standing target; jina browser): Long Stay £50 / £80 / £120 / £160, then £40 per
+  day. Matches. Not re-stamped (verified 2026-12-27).
+- Spot reads that matched on headline price, none re-stamped: Heathrow, Gatwick, Manchester, Stansted,
+  Luton, Birmingham, Glasgow, Aberdeen, Belfast City, Belfast International, Newcastle, Liverpool,
+  East Midlands, Southampton, Cardiff, Exeter, Southend, Bournemouth, Norwich, Teesside, Prestwick.
