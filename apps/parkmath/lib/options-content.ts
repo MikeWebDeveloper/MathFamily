@@ -118,6 +118,17 @@ export function optionsAnswer(dropOff: DropOffRecord, parking: ParkingRecord | n
   return parts.join(" ");
 }
 
+/** Sources & method copy for the options page. Teesside is special-cased while its multi-day
+ *  drive-up tariff is unpublished, so the method note cannot imply a gate figure is shown. */
+export function optionsMethod(dropOff: DropOffRecord, parking: ParkingRecord | null): string {
+  const partnerPrices =
+    "Pre-booked Park & Ride and Meet & Greet prices come from our parking partner's live feed — we show them only when verifiable and never invent a 'from £X'.";
+  if (dropOff.airportSlug === TEESSIDE_PARKING_SLUG && !parking) {
+    return `The drop-off and free-alternative figures are read from the airport's official pages and date-stamped. No multi-day drive-up gate tariff is shown because Teesside Airport does not currently publish one online. ${partnerPrices}`;
+  }
+  return `The drop-off, free-alternative and drive-up gate-parking figures are read from the airport's official pages and date-stamped. ${partnerPrices}`;
+}
+
 /** FAQs for the options page — the booking-intent / "cheapest way" questions, answered only from
  *  verified data. No pre-book figure is ever asserted (affiliate-fed, dormant). Pure + tested. */
 export function buildOptionsFaqs(

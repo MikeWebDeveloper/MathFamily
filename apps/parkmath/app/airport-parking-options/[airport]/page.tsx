@@ -9,7 +9,7 @@ import { StickyBookingBar } from "@/components/sticky-booking-bar";
 import { parkingCtaModel } from "@/lib/parking-content";
 import { searchName } from "@/lib/content";
 import { airportHasParkingVsDropOff } from "@/lib/parking-vs-drop-off-content";
-import { buildBreakEvenModel, buildOptionRows, buildOptionsFaqs, optionsAnswer, optionsInputs, type OptionRow } from "@/lib/options-content";
+import { buildBreakEvenModel, buildOptionRows, buildOptionsFaqs, optionsAnswer, optionsInputs, optionsMethod, type OptionRow } from "@/lib/options-content";
 import { latestDate, optionsMeta } from "@/lib/seo-meta";
 
 import { TEESSIDE_PARKING_NOTICE, TEESSIDE_PARKING_SLUG } from "@/lib/unpublished-parking";
@@ -256,7 +256,7 @@ export default async function AirportParkingOptionsPage({ params }: { params: Pr
 
       <SourcesBlock
         sources={[{ label: `Official ${airport.name} drop-off page`, url: dropOff.sourceUrl, verifiedAt: dropOff.verifiedAt }]}
-        method="The drop-off, free-alternative and drive-up gate-parking figures are read from the airport's official pages and date-stamped. Pre-booked Park & Ride and Meet & Greet prices come from our parking partner's live feed — we show them only when verifiable and never invent a 'from £X'."
+        method={optionsMethod(dropOff, parking)}
       />
 
       <StickyBookingBar airportName={airport.name} targetId="mf-merchant-block" />
