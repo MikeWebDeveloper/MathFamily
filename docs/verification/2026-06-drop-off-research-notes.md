@@ -750,3 +750,32 @@ The news sweep found Bristol's Waiting Zone reopening, which made two sentences 
 - Spot reads that matched on headline price, none re-stamped: Heathrow, Gatwick, Manchester, Stansted,
   Luton, Birmingham, Glasgow, Aberdeen, Belfast City, Belfast International, Newcastle, Liverpool,
   East Midlands, Southampton, Cardiff, Exeter, Southend, Bournemouth, Norwich, Teesside, Prestwick.
+
+## 2026-12-29 — daily ParkMath check (drop-off v1.6.2, Birmingham only)
+
+Scope: no ParkMath price record is past 46 days (oldest: 2026-11-20) and nothing is `pendingSince`.
+Birmingham was re-read in full because its Premium Set Down price had moved.
+
+- **birmingham** — re-verified in full with the in-app browser, re-stamped 2026-12-29 (record and `pickUp`).
+  No stored value changed.
+  - https://www.birminghamairport.co.uk/parking/drop-off-and-pick-up/: Drop Off "free for up to 10 minutes",
+    no return within one hour; pick-up in Car Park 1, 2 or 3 from £12 for up to an hour; Red Route charge
+    £100 (£50 within 14 days). Premium Set Down "costs £8 for the first 15 minutes".
+  - https://www.birminghamairport.co.uk/parking/premium-set-down/ and /parking/turn-up-prices/: Premium Set
+    Down 0–15 min £8, 15–20 £13, 20–25 £19, 25–30 £25, rising to £61 at 55–60 min. The 2026-11-23 reading
+    was £7 for 15 minutes. This price is not a field in the record, so it is a news item only.
+  - https://www.birminghamairport.co.uk/parking/drop-off-car-park/: 0–10 min free, 10–15 £7, 15–20 £8,
+    20–25 £14, rising to £56 at 1 hour. Returning within the hour loses the free 10 minutes. Also advises
+    Car Park 5 for collecting.
+  - Blue Badge: the free first 30 minutes in Premium Set Down, validated at the Customer Service Cabin, is
+    stated on both car park pages. The 2026-11-23 run had found it absent and carried it over.
+- **london-city** (standing target; jina): 0–5 min £8.00, then £1 per minute, £100 charge past 10 minutes
+  (£60 within 14 days). Matches. Not re-stamped (verified 2026-12-14).
+- **Newcastle parking** (standing target; jina): Long Stay £50 / £80 / £120 / £160, then £40 per day.
+  Matches. Not re-stamped (verified 2026-12-27).
+- Spot reads that matched on headline price, none re-stamped: Heathrow, Gatwick, Manchester (including
+  £6.60 pick-up), Stansted, Luton, Glasgow, Bristol, Belfast International, Belfast City, Newcastle,
+  Liverpool, East Midlands, Aberdeen, Southampton, Cardiff, Exeter, Southend, Bournemouth, Norwich,
+  Teesside, Prestwick.
+- Prices not readable today: Edinburgh (bot wall), Leeds Bradford (no tariff in the page). Inverness's page
+  was fetched but shows no price.

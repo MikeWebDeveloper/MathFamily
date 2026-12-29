@@ -1,6 +1,6 @@
 {
-  "version": "1.6.1",
-  "lastUpdated": "2026-12-28",
+  "version": "1.6.2",
+  "lastUpdated": "2026-12-29",
   "records": [
     {
       "airportSlug": "heathrow",
@@ -299,11 +299,11 @@
         "where": "Follow the signs to Car Park 1, 2 or 3. Premium Set Down is only for dropping off, and the Drop Off car park page also advises Car Park 5 if you are collecting passengers",
         "notes": "Don't stop on the Red Routes: any vehicle flouting them faces a £100 enforcement charge (reduced to £50 if paid within 14 days)",
         "sourceUrl": "https://www.birminghamairport.co.uk/parking/drop-off-and-pick-up/",
-        "verifiedAt": "2026-12-12"
+        "verifiedAt": "2026-12-29"
       },
       "priorYearFeePence": null,
       "sourceUrl": "https://www.birminghamairport.co.uk/parking/drop-off-and-pick-up/",
-      "verifiedAt": "2026-11-23",
+      "verifiedAt": "2026-12-29",
       "blueBadgeSeoTitle": "Birmingham Blue Badge drop-off — 30 min free",
       "blueBadgeSeoDescription": "Blue Badge holders get the first 30 minutes free in Premium Set Down at Birmingham Airport: validate at the NCP cabin with the badge and registration."
     },

@@ -950,3 +950,9 @@ Three pre-book snapshots dated 2026-10-07 had passed 46 days. parking-tariffs.js
 - **Newcastle** (standing target, jina browser): Long Stay £50 / £80 / £120 / £160, then £40 per day. Unchanged and re-stamped.
 - **London City drop-off** (standing target, in-app browser; jina returned a Cloudflare page): "0 - 5 minutes £8.00", "£1 per minute thereafter", "Maximum stay 10 minutes". Matches. Not re-stamped (verified 2026-12-14; the penalty amount was not in today's read).
 - **Teesside parking** is no longer in the dataset (main, #112), so it is no longer flagged.
+
+## 2026-12-29 — daily ParkMath check (parking-tariffs v1.3.8, Birmingham only)
+
+- **birmingham** (https://www.birminghamairport.co.uk/parking/turn-up-prices/, in-app browser): Car Park 7
+  up to 24 hours £51.00, then £44.00 per day. Stored 3/7/14-day totals (£139 / £315 / £623) still follow.
+  Unchanged, re-stamped 2026-12-29.
