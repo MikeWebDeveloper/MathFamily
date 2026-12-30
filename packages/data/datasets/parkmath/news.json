@@ -1,6 +1,6 @@
 {
-  "version": "1.1.4",
-  "lastUpdated": "2026-12-29",
+  "version": "1.1.5",
+  "lastUpdated": "2026-12-30",
   "items": [
     {
       "id": "east-midlands-barrierless-anpr-may-2025",
@@ -222,6 +222,24 @@
       "sourceLabel": "Birmingham Airport - Premium Set Down (official)",
       "publishedAt": "2026-12-29",
       "verifiedAt": "2026-12-29",
+      "supersedes": null
+    },
+    {
+      "id": "bristol-fee-change-dec-2026",
+      "airportSlug": "bristol",
+      "category": "fee-change",
+      "title": "Bristol drop-off rises to £10 from 4 Jan 2027",
+      "summary": "From 4 January 2027, Bristol Airport's Drop Off & Pick Up car park will cost £10 for up to 10 minutes, up from £8.50. Longer stays rise too: £12 for up to 20 minutes, £15 for up to 40 minutes, £35 for up to an hour and £65 for 1 to 2 hours. The Blue Badge rate, which covers up to 40 minutes, also goes from £8.50 to £10. The Short Stay car park rises from £8.50 to £10 for up to 15 minutes. The Waiting Zone stays free for up to one hour.",
+      "body": null,
+      "change": {
+        "label": "Drop Off & Pick Up (10 min)",
+        "from": "£8.50",
+        "to": "£10"
+      },
+      "sourceUrl": "https://www.bristolairport.co.uk/parking/drop-off-and-pick-up/",
+      "sourceLabel": "Bristol Airport - Drop Off & Pick Up Car Park (official)",
+      "publishedAt": "2026-12-29",
+      "verifiedAt": "2026-12-30",
       "supersedes": null
     }
   ]
