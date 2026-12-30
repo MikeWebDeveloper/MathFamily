@@ -779,3 +779,31 @@ Birmingham was re-read in full because its Premium Set Down price had moved.
   Teesside, Prestwick.
 - Prices not readable today: Edinburgh (bot wall), Leeds Bradford (no tariff in the page). Inverness's page
   was fetched but shows no price.
+
+## 2026-12-30 — daily ParkMath check (drop-off v1.6.3, Bristol and Leeds Bradford)
+
+Scope: no ParkMath price record is past 46 days (oldest: 2026-11-20) and nothing is `pendingSince`.
+
+- **bristol** — a tariff rise is published for **4 January 2027**. Today's prices are unchanged, so `bands`
+  stay as they are and the rise is added to the text fields only. Re-stamped 2026-12-30 (record and `pickUp`).
+  - https://www.bristolairport.co.uk/parking/drop-off-and-pick-up/ and /parking/parking-prices/ (jina browser):
+    "Prices up to 4 January 2027" £8.50 / £10.50 / £13 / £30 / £60; "Prices from 4 January 2027"
+    £10 / £12 / £15 / £35 / £65 (up to 10, 20, 40, 60 minutes and 1–2 hours, maximum two hours).
+    Blue Badge, 40 minutes: £8.50, "£10.00 from 4 January 2027". Red Route charge £100 (£60 within 14 days).
+  - Newsroom, 29 Dec 2026 (…/2026/12/travel-options/): "stays of up to 10 minutes, which costs £10.
+    (price effective from 4 January 2027)".
+  - /parking/waiting-zone/: 0–60 min free, 1–2 hours £20, each further hour £20, no return within 30 minutes.
+  - `seoDescription` said "£100 penalty if unpaid". The £100 is for stopping on Red Routes, so that was removed.
+  - **TO DO on or after 2027-01-04:** re-read the page, then set bands to 1000 / 1200 / 1500 / 3500 / 6500,
+    `priorYearFeePence` to 850, and update `feeSummary`, `blueBadgePolicy`, `pickUp.summary`, `seoTitle` and
+    `seoDescription`. The fresh stamp means the staleness check will not raise this by itself.
+- **leeds-bradford** (in-app browser, all three accordions opened) — £8 / £10 / £13.50 / £16.50, then £16.50 per
+  further hour; Blue Badge 60 minutes for £8; One Hour Free Parking Zone in Mid Stay, about five minutes' walk.
+  All match. Re-stamped 2026-12-30 (record and `pickUp`).
+- **london-city** (standing target; jina) — 0–5 min £8.00, then £1 per minute, £100 charge past 10 minutes
+  (£60 within 14 days). Matches. Not re-stamped (verified 2026-12-14).
+- Spot reads that matched on headline price, none re-stamped: Heathrow, Gatwick, Manchester, Stansted, Luton,
+  Glasgow, Belfast International, Belfast City, Newcastle, Liverpool, East Midlands, Aberdeen, Southampton,
+  Cardiff, Exeter, Southend, Bournemouth, Norwich, Teesside, Prestwick.
+- Not read today: Edinburgh (bot wall), Birmingham (blocked to the fetcher; verified 2026-12-29). Inverness's
+  page was fetched but shows no price.

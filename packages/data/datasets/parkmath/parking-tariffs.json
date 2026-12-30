@@ -1,6 +1,6 @@
 {
-  "version": "1.3.8",
-  "lastUpdated": "2026-12-29",
+  "version": "1.3.9",
+  "lastUpdated": "2026-12-30",
   "records": [
     {
       "airportSlug": "heathrow",
@@ -162,7 +162,7 @@
         }
       ],
       "sourceUrl": "https://www.bristolairport.co.uk/parking/parking-prices/",
-      "verifiedAt": "2026-11-23"
+      "verifiedAt": "2026-12-30"
     },
     {
       "airportSlug": "glasgow",
@@ -225,7 +225,7 @@
         }
       ],
       "sourceUrl": "https://www.leedsbradfordairport.co.uk/parking",
-      "verifiedAt": "2026-11-23"
+      "verifiedAt": "2026-12-30"
     },
     {
       "airportSlug": "liverpool",

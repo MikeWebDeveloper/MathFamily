@@ -956,3 +956,13 @@ Three pre-book snapshots dated 2026-10-07 had passed 46 days. parking-tariffs.js
 - **birmingham** (https://www.birminghamairport.co.uk/parking/turn-up-prices/, in-app browser): Car Park 7
   up to 24 hours £51.00, then £44.00 per day. Stored 3/7/14-day totals (£139 / £315 / £623) still follow.
   Unchanged, re-stamped 2026-12-29.
+
+## 2026-12-30 — daily ParkMath check (parking-tariffs v1.3.9, Bristol and Leeds Bradford)
+
+- **bristol** (https://www.bristolairport.co.uk/parking/parking-prices/, jina browser): Silver Zone gate £100 / £135 /
+  £170 for 3 / 4 / 5 days, then £35 per day. Unchanged, with no January change listed. Re-stamped 2026-12-30.
+  Short Stay, not in the dataset, rises on 4 January 2027 for stays up to 12 hours (0–15 min £8.50 to £10).
+- **leeds-bradford** (https://www.leedsbradfordairport.co.uk/parking, in-app browser): Long Stay £57 first day, then
+  £18 per additional day. Stored totals (£93 / £165 / £291) still follow. Unchanged, re-stamped 2026-12-30.
+- **Newcastle** (standing target; jina): Long Stay £50 / £80 / £120 / £160, then £40 per day. Matches. Not
+  re-stamped (verified 2026-12-27).

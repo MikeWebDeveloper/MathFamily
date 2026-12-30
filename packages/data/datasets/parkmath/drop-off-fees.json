@@ -1,6 +1,6 @@
 {
-  "version": "1.6.2",
-  "lastUpdated": "2026-12-29",
+  "version": "1.6.3",
+  "lastUpdated": "2026-12-30",
   "records": [
     {
       "airportSlug": "heathrow",
@@ -354,7 +354,7 @@
     {
       "airportSlug": "bristol",
       "isFree": false,
-      "feeSummary": "£8.50 for up to 10 minutes (Drop Off & Pick Up car park)",
+      "feeSummary": "£8.50 for up to 10 minutes (Drop Off & Pick Up car park; £10 from 4 January 2027)",
       "bands": [
         {
           "upToMinutes": 10,
@@ -386,7 +386,7 @@
       ],
       "penaltyNotes": "Drivers mustn't stop, unload or park on Bristol Airport's roads or Red Routes, even to drop off or pick up; the £100 charge is reduced to £60 if paid within 14 days",
       "paymentDeadline": "Cashless and ticketless (ANPR): payment is taken at the exit barrier with contactless or Chip & PIN; Apple Pay and Google Pay are accepted",
-      "blueBadgePolicy": "Blue Badge holders: up to 40 minutes in the Drop Off & Pick Up car park for £8.50 — scan the badge at the exit barrier",
+      "blueBadgePolicy": "Blue Badge holders: up to 40 minutes in the Drop Off & Pick Up car park for £8.50 (£10 from 4 January 2027) — scan the badge at the exit barrier",
       "freeAlternative": {
         "name": "Waiting Zone",
         "minutesFree": 60,
@@ -394,7 +394,7 @@
       },
       "pickUp": {
         "sameZoneAsDropOff": true,
-        "summary": "Pick-up at Bristol uses the same Drop Off & Pick Up car park at the same tariff: £8.50 for up to 10 minutes, £10.50 up to 20 minutes, £13 up to 40 minutes, £30 up to 60 minutes and £60 for 1–2 hours (maximum stay two hours)",
+        "summary": "Pick-up at Bristol uses the same Drop Off & Pick Up car park at the same tariff: £8.50 for up to 10 minutes, £10.50 up to 20 minutes, £13 up to 40 minutes, £30 up to 60 minutes and £60 for 1–2 hours (maximum stay two hours). From 4 January 2027 these rise to £10, £12, £15, £35 and £65",
         "where": "The Drop Off & Pick Up car park is on the Transport Interchange close to the terminal, designed for express drop-offs and pick-ups. Payment is taken at the exit barrier with contactless or Chip & PIN (Apple Pay and Google Pay accepted)",
         "notes": "Don't stop on Bristol Airport's roads or Red Routes to collect anyone: that brings a £100 charge (£60 if paid within 14 days)",
         "freeOption": {
@@ -403,13 +403,13 @@
           "details": "Bristol describes it as a place to wait before collecting from the Drop Off & Pick Up car park, where charges apply. It isn't at the terminal: a passenger who meets you there takes the Car Rental Centre bus from Bus Stop 1 in the Transport Interchange. After the first hour it's £20 for 1–2 hours, and a vehicle that returns within 30 minutes gets an automatic Parking Charge Notice. From 19 October to 18 December 2026 it's at a temporary site; since then it's back at its refurbished site: follow the signs to Silver Zone parking from the A38 roundabout, then take the third exit at the mini roundabout"
         },
         "sourceUrl": "https://www.bristolairport.co.uk/parking/drop-off-and-pick-up/",
-        "verifiedAt": "2026-12-28"
+        "verifiedAt": "2026-12-30"
       },
       "priorYearFeePence": 700,
       "sourceUrl": "https://www.bristolairport.co.uk/parking/drop-off-and-pick-up/",
-      "verifiedAt": "2026-12-28",
+      "verifiedAt": "2026-12-30",
       "seoTitle": "Bristol Airport drop-off charge 2026 — £8.50 fee",
-      "seoDescription": "Bristol Airport drop-off: £8.50 for up to 10 minutes in the Drop Off & Pick Up car park, £100 penalty if unpaid. Free option: the Waiting Zone (1 hour)."
+      "seoDescription": "Bristol Airport drop-off: £8.50 for up to 10 minutes, rising to £10 on 4 January 2027. Free option: the Waiting Zone (1 hour, bus to the terminal)."
     },
     {
       "airportSlug": "belfast-international",
@@ -653,11 +653,11 @@
           "details": "Leeds Bradford says it's ideal for picking up or dropping off. It's in the Mid Stay car park: follow the red signs for 'Mid Stay & 1 Hour Free' from Whitehouse Lane, and if the zone is full, park in any Mid Stay bay. The terminal is about a five-minute walk, including a slight incline. It's free for one visit of up to an hour: stay longer, or exit and re-enter within the hour, and the standard Mid Stay hourly tariff applies"
         },
         "sourceUrl": "https://www.leedsbradfordairport.co.uk/parking",
-        "verifiedAt": "2026-12-14"
+        "verifiedAt": "2026-12-30"
       },
       "priorYearFeePence": 700,
       "sourceUrl": "https://www.leedsbradfordairport.co.uk/parking",
-      "verifiedAt": "2026-11-20",
+      "verifiedAt": "2026-12-30",
       "optionsSeoTitle": "Leeds Bradford drop-off charge 2026 — £8 or free",
       "optionsSeoDescription": "How much does Leeds Bradford Airport charge for drop-off? £8 for up to 10 minutes, or free in the One Hour Free Parking Zone. Compared with parking."
     },
