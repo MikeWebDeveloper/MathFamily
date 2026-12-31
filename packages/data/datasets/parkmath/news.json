@@ -1,6 +1,6 @@
 {
-  "version": "1.1.5",
-  "lastUpdated": "2026-12-30",
+  "version": "1.1.6",
+  "lastUpdated": "2026-12-31",
   "items": [
     {
       "id": "east-midlands-barrierless-anpr-may-2025",
@@ -240,6 +240,20 @@
       "sourceLabel": "Bristol Airport - Drop Off & Pick Up Car Park (official)",
       "publishedAt": "2026-12-29",
       "verifiedAt": "2026-12-30",
+      "supersedes": null
+    },
+    {
+      "id": "london-city-lounge-dec-2026",
+      "airportSlug": "london-city",
+      "category": "lounge",
+      "title": "London City's first lounge opens in early 2027",
+      "summary": "London City Airport's first and only passenger lounge, the 09:LDN Suite run by Aspire, is due to open in early 2027. It isn't open yet, but pre-booking is. The airport gives introductory pricing from £55 per person for entry before midday, and says the lounge will be open to all passengers.",
+      "body": null,
+      "change": null,
+      "sourceUrl": "https://www.londoncityairport.com/media-centre/press-releases/bookings-open-for-aspire-pre-flight-hospitalitys-09-ldn-suite-at-london-city-airport",
+      "sourceLabel": "London City Airport Media Centre",
+      "publishedAt": "2026-12-08",
+      "verifiedAt": "2026-12-31",
       "supersedes": null
     }
   ]
