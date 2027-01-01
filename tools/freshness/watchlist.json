@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29",
+  "generatedAt": "2026-12-27",
   "entries": [
     {
       "url": "https://binaries.vodafone.co.uk/gbnnsauqav4t/3ynRZJ6BvgpyYyPmoIAHX0/ff9c9463c41c25d0cbf8f5d27f955afb/evo-paym-charges-guide.pdf",
@@ -524,7 +524,7 @@
       "watchable": true
     },
     {
-      "url": "https://www.eastmidlandsairport.com/parking/pick-up-and-drop-off/",
+      "url": "https://www.eastmidlandsairport.com/getting-to-and-from/pick-up-and-drop-off/",
       "refs": [
         "drop-off:east-midlands"
       ],
@@ -711,7 +711,7 @@
       "watchable": false
     },
     {
-      "url": "https://www.lufthansa.com/gb/en/baggage",
+      "url": "https://www.lufthansa.com/gb/en/uebergepaeck",
       "refs": [
         "baggage:lufthansa"
       ],
@@ -753,7 +753,7 @@
       "watchable": true
     },
     {
-      "url": "https://www.norwegian.com/en/booking/booking-information/optional-charges/",
+      "url": "https://www.norwegian.com/uk/booking/booking-information/optional-charges/",
       "refs": [
         "baggage:norwegian"
       ],
@@ -839,8 +839,7 @@
     {
       "url": "https://www.teessideinternational.com/teesside-airport-parking/",
       "refs": [
-        "drop-off:teesside",
-        "parking:teesside"
+        "drop-off:teesside"
       ],
       "watchable": true
     },

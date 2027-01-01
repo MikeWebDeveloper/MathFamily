@@ -1,6 +1,6 @@
 {
-  "version": "1.1.4",
-  "lastUpdated": "2026-11-23",
+  "version": "1.1.5",
+  "lastUpdated": "2027-01-01",
   "records": [
     {
       "airportSlug": "heathrow",
@@ -23,11 +23,11 @@
     {
       "airportSlug": "manchester",
       "lounges": [
-        { "name": "Escape Lounge (Terminal 2)", "walkInPence": 3699, "priorityPass": true, "notes": "Operator Escape Lounges; from-price per adult. Priority Pass accepted (prioritypass.com directory)." },
-        { "name": "Escape Lounge (Terminal 3)", "walkInPence": 3199, "priorityPass": true, "notes": "Operator Escape Lounges; from-price per adult." }
+        { "name": "Escape Lounge (Terminal 2)", "walkInPence": 3299, "priorityPass": true, "notes": "Operator Escape Lounges; from-price per adult. Priority Pass accepted (prioritypass.com directory)." },
+        { "name": "Escape Lounge (Terminal 3)", "walkInPence": 2799, "priorityPass": true, "notes": "Operator Escape Lounges; from-price per adult." }
       ],
       "sourceUrl": "https://escapelounges.com/uk/airport-lounges/",
-      "verifiedAt": "2026-11-23"
+      "verifiedAt": "2027-01-01"
     },
     {
       "airportSlug": "stansted",

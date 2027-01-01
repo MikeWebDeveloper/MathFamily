@@ -726,3 +726,96 @@ no announced drop-off fee change, so the only drop-off target was the standing h
   Matches the stored record; not re-stamped (verified 2026-11-20 this cycle).
 - Incidental: Teesside parking page still shows the drop-off tariff 0–10 min £2.50, 10–60 min £5.00,
   £7 per hour thereafter (unchanged).
+
+## 2026-12-28 — daily ParkMath check (drop-off v1.6.1, Bristol only)
+
+Scope: no ParkMath price record is past 46 days (oldest: 2026-11-20) and nothing is `pendingSince`.
+The news sweep found Bristol's Waiting Zone reopening, which made two sentences in the record stale.
+
+- **bristol** — re-verified in full, re-stamped 2026-12-28 (record and `pickUp`). No price changed.
+  - https://www.bristolairport.co.uk/parking/drop-off-and-pick-up/ (jina): up to 10 min £8.50, 10–20
+    £10.50, 20–40 £13.00, 40–60 £30.00, 1–2 hours £60.00, maximum stay two hours; Blue Badge 40 min
+    for £8.50; Red Route charge £100 (£60 within 14 days). All match.
+  - https://www.bristolairport.co.uk/parking/waiting-zone/ (jina): 0–60 min free, 1–2 hours £20, each
+    further hour or part £20, no return within 30 minutes. All match. The temporary-site notice is gone;
+    directions are now "follow signs to Silver Zone parking, at the mini roundabout, take the third exit".
+  - Reopening: official newsroom, 21 Dec 2026 (…/2026/12/new-waiting-zone-opens/).
+  - `freeAlternative.details` and `pickUp.freeOption.details` updated. The second keeps the dated
+    "temporary site" sentence as history because `apps/parkmath/tests/drop-off-separation.test.ts`
+    asserts it and that test is outside this routine's bounds (flagged NEEDS-HUMAN).
+- **london-city** (standing target; in-app browser): 0–5 min £8.00, then £1 per minute, maximum stay
+  10 minutes. Matches. Not re-stamped (verified 2026-12-14; penalty amount not in today's read).
+- **Newcastle parking** (standing target; jina browser): Long Stay £50 / £80 / £120 / £160, then £40 per
+  day. Matches. Not re-stamped (verified 2026-12-27).
+- Spot reads that matched on headline price, none re-stamped: Heathrow, Gatwick, Manchester, Stansted,
+  Luton, Birmingham, Glasgow, Aberdeen, Belfast City, Belfast International, Newcastle, Liverpool,
+  East Midlands, Southampton, Cardiff, Exeter, Southend, Bournemouth, Norwich, Teesside, Prestwick.
+
+## 2026-12-29 — daily ParkMath check (drop-off v1.6.2, Birmingham only)
+
+Scope: no ParkMath price record is past 46 days (oldest: 2026-11-20) and nothing is `pendingSince`.
+Birmingham was re-read in full because its Premium Set Down price had moved.
+
+- **birmingham** — re-verified in full with the in-app browser, re-stamped 2026-12-29 (record and `pickUp`).
+  No stored value changed.
+  - https://www.birminghamairport.co.uk/parking/drop-off-and-pick-up/: Drop Off "free for up to 10 minutes",
+    no return within one hour; pick-up in Car Park 1, 2 or 3 from £12 for up to an hour; Red Route charge
+    £100 (£50 within 14 days). Premium Set Down "costs £8 for the first 15 minutes".
+  - https://www.birminghamairport.co.uk/parking/premium-set-down/ and /parking/turn-up-prices/: Premium Set
+    Down 0–15 min £8, 15–20 £13, 20–25 £19, 25–30 £25, rising to £61 at 55–60 min. The 2026-11-23 reading
+    was £7 for 15 minutes. This price is not a field in the record, so it is a news item only.
+  - https://www.birminghamairport.co.uk/parking/drop-off-car-park/: 0–10 min free, 10–15 £7, 15–20 £8,
+    20–25 £14, rising to £56 at 1 hour. Returning within the hour loses the free 10 minutes. Also advises
+    Car Park 5 for collecting.
+  - Blue Badge: the free first 30 minutes in Premium Set Down, validated at the Customer Service Cabin, is
+    stated on both car park pages. The 2026-11-23 run had found it absent and carried it over.
+- **london-city** (standing target; jina): 0–5 min £8.00, then £1 per minute, £100 charge past 10 minutes
+  (£60 within 14 days). Matches. Not re-stamped (verified 2026-12-14).
+- **Newcastle parking** (standing target; jina): Long Stay £50 / £80 / £120 / £160, then £40 per day.
+  Matches. Not re-stamped (verified 2026-12-27).
+- Spot reads that matched on headline price, none re-stamped: Heathrow, Gatwick, Manchester (including
+  £6.60 pick-up), Stansted, Luton, Glasgow, Bristol, Belfast International, Belfast City, Newcastle,
+  Liverpool, East Midlands, Aberdeen, Southampton, Cardiff, Exeter, Southend, Bournemouth, Norwich,
+  Teesside, Prestwick.
+- Prices not readable today: Edinburgh (bot wall), Leeds Bradford (no tariff in the page). Inverness's page
+  was fetched but shows no price.
+
+## 2026-12-30 — daily ParkMath check (drop-off v1.6.3, Bristol and Leeds Bradford)
+
+Scope: no ParkMath price record is past 46 days (oldest: 2026-11-20) and nothing is `pendingSince`.
+
+- **bristol** — a tariff rise is published for **4 January 2027**. Today's prices are unchanged, so `bands`
+  stay as they are and the rise is added to the text fields only. Re-stamped 2026-12-30 (record and `pickUp`).
+  - https://www.bristolairport.co.uk/parking/drop-off-and-pick-up/ and /parking/parking-prices/ (jina browser):
+    "Prices up to 4 January 2027" £8.50 / £10.50 / £13 / £30 / £60; "Prices from 4 January 2027"
+    £10 / £12 / £15 / £35 / £65 (up to 10, 20, 40, 60 minutes and 1–2 hours, maximum two hours).
+    Blue Badge, 40 minutes: £8.50, "£10.00 from 4 January 2027". Red Route charge £100 (£60 within 14 days).
+  - Newsroom, 29 Dec 2026 (…/2026/12/travel-options/): "stays of up to 10 minutes, which costs £10.
+    (price effective from 4 January 2027)".
+  - /parking/waiting-zone/: 0–60 min free, 1–2 hours £20, each further hour £20, no return within 30 minutes.
+  - `seoDescription` said "£100 penalty if unpaid". The £100 is for stopping on Red Routes, so that was removed.
+  - **TO DO on or after 2027-01-04:** re-read the page, then set bands to 1000 / 1200 / 1500 / 3500 / 6500,
+    `priorYearFeePence` to 850, and update `feeSummary`, `blueBadgePolicy`, `pickUp.summary`, `seoTitle` and
+    `seoDescription`. The fresh stamp means the staleness check will not raise this by itself.
+- **leeds-bradford** (in-app browser, all three accordions opened) — £8 / £10 / £13.50 / £16.50, then £16.50 per
+  further hour; Blue Badge 60 minutes for £8; One Hour Free Parking Zone in Mid Stay, about five minutes' walk.
+  All match. Re-stamped 2026-12-30 (record and `pickUp`).
+- **london-city** (standing target; jina) — 0–5 min £8.00, then £1 per minute, £100 charge past 10 minutes
+  (£60 within 14 days). Matches. Not re-stamped (verified 2026-12-14).
+- Spot reads that matched on headline price, none re-stamped: Heathrow, Gatwick, Manchester, Stansted, Luton,
+  Glasgow, Belfast International, Belfast City, Newcastle, Liverpool, East Midlands, Aberdeen, Southampton,
+  Cardiff, Exeter, Southend, Bournemouth, Norwich, Teesside, Prestwick.
+- Not read today: Edinburgh (bot wall), Birmingham (blocked to the fetcher; verified 2026-12-29). Inverness's
+  page was fetched but shows no price.
+
+## 2027-01-01 — daily ParkMath check (drop-off, read-only, 0 changed)
+
+- **london-city** (standing target; jina): 0–5 min £8.00, then £1 per minute, £100 charge past 10 minutes (£60 within 14
+  days). Matches. Not re-stamped (verified 2026-12-14).
+- **bristol**: still £8.50, with £10 from 4 January 2027. The 2026-12-30 TO DO still stands.
+- Headline prices that match, none re-stamped: Heathrow, Gatwick, Manchester, Stansted, Luton, Belfast International,
+  Belfast City, Newcastle, Liverpool, East Midlands, Aberdeen, Southampton, Cardiff, Exeter, Southend, Bournemouth,
+  Norwich, Teesside, Prestwick.
+- Southampton's page still carries an unlabelled table with "Up to 20 minutes £10.00" beside the "£7 fee for 20 minutes"
+  text (the conflict flagged earlier in these notes). £7 kept.
+- Not read: Edinburgh, Birmingham, Glasgow, Leeds Bradford (no priced content). Inverness's page shows no drop-off price.

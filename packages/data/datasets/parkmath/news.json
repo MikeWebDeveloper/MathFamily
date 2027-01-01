@@ -1,6 +1,6 @@
 {
-  "version": "1.1.2",
-  "lastUpdated": "2026-11-20",
+  "version": "1.1.6",
+  "lastUpdated": "2026-12-31",
   "items": [
     {
       "id": "east-midlands-barrierless-anpr-may-2025",
@@ -181,6 +181,80 @@
       "publishedAt": "2026-09-28",
       "verifiedAt": "2026-11-20",
       "supersedes": "east-midlands-barrierless-anpr-may-2025"
+    },
+    {
+      "id": "bristol-parking-dec-2026",
+      "airportSlug": "bristol",
+      "category": "parking",
+      "title": "Bristol's free Waiting Zone reopens, now bigger",
+      "summary": "Bristol Airport has opened its enlarged free Waiting Zone, with more than 135 spaces and up to one hour of free waiting. The airport says it is four times the previous size. It sits between the car rental facilities and the Silver Zone car park and includes spaces for passengers with reduced mobility. Passengers dropped off there can walk to the car rental area for a free bus to the terminal. A dedicated bus stop directly outside is planned for late January 2027.",
+      "body": null,
+      "change": null,
+      "sourceUrl": "https://www.bristolairport.co.uk/corporate/news-and-media/news-and-media-centre/2026/12/new-waiting-zone-opens/",
+      "sourceLabel": "Bristol Airport — Newsroom (official)",
+      "publishedAt": "2026-12-21",
+      "verifiedAt": "2026-12-28",
+      "supersedes": null
+    },
+    {
+      "id": "manchester-terminal-works-dec-2026",
+      "airportSlug": "manchester",
+      "category": "terminal-works",
+      "title": "Manchester Airport completes new Terminal 2",
+      "summary": "Manchester Airport says its £1.5bn Terminal 2 project is complete. Terminal 1 has closed, and all passengers except those flying with Ryanair now use Terminal 2, so check your terminal before you set off for a drop-off or pick-up. The airport says work to improve Terminal 3 has started and will gather pace during 2027.",
+      "body": null,
+      "change": null,
+      "sourceUrl": "https://mediacentre.manchesterairport.co.uk/leaders-back-newly-completed-15bn-super-terminal-to-help-the-region-shine-on-the-world-stage-in-2027/",
+      "sourceLabel": "Manchester Airport Media Centre",
+      "publishedAt": "2026-12-23",
+      "verifiedAt": "2026-12-28",
+      "supersedes": null
+    },
+    {
+      "id": "birmingham-fee-change-dec-2026",
+      "airportSlug": "birmingham",
+      "category": "fee-change",
+      "title": "Birmingham Premium Set Down now £8 for 15 min",
+      "summary": "Birmingham Airport's official pages now list Premium Set Down, the drop-off area right outside the terminal, at £8 for the first 15 minutes. Longer stays cost £13 for up to 20 minutes and £25 for up to 30 minutes. ParkMath's previous official reading, on 23 November 2026, was £7 for 15 minutes. The Drop Off car park, a 5 to 10 minute walk away, is still free for the first 10 minutes. Blue Badge holders still get the first 30 minutes free in Premium Set Down.",
+      "body": null,
+      "change": null,
+      "sourceUrl": "https://www.birminghamairport.co.uk/parking/premium-set-down/",
+      "sourceLabel": "Birmingham Airport - Premium Set Down (official)",
+      "publishedAt": "2026-12-29",
+      "verifiedAt": "2026-12-29",
+      "supersedes": null
+    },
+    {
+      "id": "bristol-fee-change-dec-2026",
+      "airportSlug": "bristol",
+      "category": "fee-change",
+      "title": "Bristol drop-off rises to £10 from 4 Jan 2027",
+      "summary": "From 4 January 2027, Bristol Airport's Drop Off & Pick Up car park will cost £10 for up to 10 minutes, up from £8.50. Longer stays rise too: £12 for up to 20 minutes, £15 for up to 40 minutes, £35 for up to an hour and £65 for 1 to 2 hours. The Blue Badge rate, which covers up to 40 minutes, also goes from £8.50 to £10. The Short Stay car park rises from £8.50 to £10 for up to 15 minutes. The Waiting Zone stays free for up to one hour.",
+      "body": null,
+      "change": {
+        "label": "Drop Off & Pick Up (10 min)",
+        "from": "£8.50",
+        "to": "£10"
+      },
+      "sourceUrl": "https://www.bristolairport.co.uk/parking/drop-off-and-pick-up/",
+      "sourceLabel": "Bristol Airport - Drop Off & Pick Up Car Park (official)",
+      "publishedAt": "2026-12-29",
+      "verifiedAt": "2026-12-30",
+      "supersedes": null
+    },
+    {
+      "id": "london-city-lounge-dec-2026",
+      "airportSlug": "london-city",
+      "category": "lounge",
+      "title": "London City's first lounge opens in early 2027",
+      "summary": "London City Airport's first and only passenger lounge, the 09:LDN Suite run by Aspire, is due to open in early 2027. It isn't open yet, but pre-booking is. The airport gives introductory pricing from £55 per person for entry before midday, and says the lounge will be open to all passengers.",
+      "body": null,
+      "change": null,
+      "sourceUrl": "https://www.londoncityairport.com/media-centre/press-releases/bookings-open-for-aspire-pre-flight-hospitalitys-09-ldn-suite-at-london-city-airport",
+      "sourceLabel": "London City Airport Media Centre",
+      "publishedAt": "2026-12-08",
+      "verifiedAt": "2026-12-31",
+      "supersedes": null
     }
   ]
 }

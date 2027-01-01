@@ -1,6 +1,6 @@
 {
-  "version": "1.3.6",
-  "lastUpdated": "2026-12-17",
+  "version": "1.3.9",
+  "lastUpdated": "2026-12-30",
   "records": [
     {
       "airportSlug": "heathrow",
@@ -56,14 +56,14 @@
           "productType": "prebook",
           "name": "JetParks (pre-book only) — published 'from' price",
           "prices": [
-            { "days": 8, "totalPence": 5499 }
+            { "days": 8, "totalPence": 5799 }
           ],
-          "snapshotDate": "2026-10-07",
-          "notes": "Officially published pre-book 'from' price on the Turn Up & Park page: 'JetParks — From £54.99 (8 days)'. JetParks is pre-book only. Single published 'from' point; not a live-quoted 3/7/14-day ladder — gate product above provides the 3/7/14 coverage."
+          "snapshotDate": "2026-12-27",
+          "notes": "Officially published pre-book 'from' price on the Turn Up & Park page: 'JetParks — From £57.99 (8 days)' (read 2026-12-27; previously £54.99). JetParks is pre-book only. Single published 'from' point; not a live-quoted 3/7/14-day ladder — gate product above provides the 3/7/14 coverage."
         }
       ],
       "sourceUrl": "https://www.manchesterairport.co.uk/parking/turn-up-and-park/",
-      "verifiedAt": "2026-11-23"
+      "verifiedAt": "2026-12-27"
     },
     {
       "airportSlug": "stansted",
@@ -83,14 +83,14 @@
           "productType": "prebook",
           "name": "Long Stay (pre-book) — published 'from' price",
           "prices": [
-            { "days": 8, "totalPence": 4999 }
+            { "days": 8, "totalPence": 5999 }
           ],
-          "snapshotDate": "2026-10-07",
-          "notes": "Officially published pre-book 'from' price: 'Prices from £49.99 (8 day stay in January 2027)' on the Long Stay page (read 2026-10-07; previously £71.99 for an October 2026 sample). The sample stay date moves with the page, so this is a date-dependent 'from' point. Single published 'from' point; gate product above provides the 3/7/14 coverage."
+          "snapshotDate": "2026-12-27",
+          "notes": "Officially published pre-book 'from' price: 'Prices from £59.99 (8 day stay in March 2027)' on the Long Stay page (read 2026-12-27; previously £49.99 for a January 2027 sample). The sample stay date moves with the page, so this is a date-dependent 'from' point. Single published 'from' point; gate product above provides the 3/7/14 coverage."
         }
       ],
       "sourceUrl": "https://www.stanstedairport.com/parking/long-stay/",
-      "verifiedAt": "2026-11-23"
+      "verifiedAt": "2026-12-27"
     },
     {
       "airportSlug": "luton",
@@ -144,7 +144,7 @@
         }
       ],
       "sourceUrl": "https://www.birminghamairport.co.uk/parking/turn-up-prices/",
-      "verifiedAt": "2026-11-23"
+      "verifiedAt": "2026-12-29"
     },
     {
       "airportSlug": "bristol",
@@ -162,7 +162,7 @@
         }
       ],
       "sourceUrl": "https://www.bristolairport.co.uk/parking/parking-prices/",
-      "verifiedAt": "2026-11-23"
+      "verifiedAt": "2026-12-30"
     },
     {
       "airportSlug": "glasgow",
@@ -203,11 +203,11 @@
             { "days": 14, "totalPence": 56000 }
           ],
           "snapshotDate": null,
-          "notes": "Official 'Turn Up & Park price' table for the Long Stay car park: up to 24h £50.00, 2 days £80.00, 3 days £120.00, 4 days £160.00, then £40.00 per day (or part) thereafter. Published 3-day total used directly (£120). 7-day computed from the published 4-day base plus the official £40/day (£160 + 3x£40 = £280); 14-day from the 7-day plus 7x£40 (£280 + £280 = £560). Re-verified 2026-11-20 against the official newcastleairport.com parking-options page."
+          "notes": "Official 'Turn Up & Park price' table for the Long Stay car park: up to 24h £50.00, 2 days £80.00, 3 days £120.00, 4 days £160.00, then £40.00 per day (or part) thereafter. Published 3-day total used directly (£120). 7-day computed from the published 4-day base plus the official £40/day (£160 + 3x£40 = £280); 14-day from the 7-day plus 7x£40 (£280 + £280 = £560). Re-verified 2026-12-27 against the official newcastleairport.com parking-options page."
         }
       ],
       "sourceUrl": "https://www.newcastleairport.com/car-parking/car-parking-options/",
-      "verifiedAt": "2026-11-20"
+      "verifiedAt": "2026-12-27"
     },
     {
       "airportSlug": "leeds-bradford",
@@ -225,7 +225,7 @@
         }
       ],
       "sourceUrl": "https://www.leedsbradfordairport.co.uk/parking",
-      "verifiedAt": "2026-11-23"
+      "verifiedAt": "2026-12-30"
     },
     {
       "airportSlug": "liverpool",
@@ -281,12 +281,12 @@
           "productType": "prebook",
           "name": "Long Stay (pre-book) — published 'from' price",
           "prices": [{ "days": 7, "totalPence": 4999 }],
-          "snapshotDate": "2026-10-07",
-          "notes": "Officially published pre-book 'from' price on the Long Stay page: '1-week Long Stay parking starts at £49.99' (read 2026-07-03). Single published 'from' point; the gate product above provides the 3/7/14 coverage. The page separately states turn-up prices can be undercut 'up to 60%' by booking ahead, consistent with this snapshot."
+          "snapshotDate": "2026-12-27",
+          "notes": "Officially published pre-book 'from' price on the Long Stay page: '1-week Long Stay parking starts at £49.99' (read 2026-12-27). Single published 'from' point; the gate product above provides the 3/7/14 coverage. The page separately states turn-up prices can be undercut 'up to 60%' by booking ahead, consistent with this snapshot."
         }
       ],
       "sourceUrl": "https://www.aberdeenairport.com/transport-and-directions/aberdeen-airport-parking/long-stay-parking/",
-      "verifiedAt": "2026-11-23"
+      "verifiedAt": "2026-12-27"
     },
     {
       "airportSlug": "belfast-international",

@@ -1,6 +1,6 @@
 {
-  "version": "1.0.2",
-  "lastUpdated": "2026-11-29",
+  "version": "1.0.3",
+  "lastUpdated": "2026-12-27",
   "records": [
     {
       "airlineSlug": "ryanair",
@@ -22,13 +22,13 @@
       "airlineName": "easyJet",
       "fees": [
         { "item": "Small cabin bag (45x36x20cm, up to 15kg)", "minPence": 0, "maxPence": 0, "note": "Free with every fare" },
-        { "item": "Large cabin bag (56x45x25cm)", "minPence": 599, "maxPence": 6000, "note": "From £5.99 online; £60 at the boarding gate" },
-        { "item": "Hold bag (up to 23kg)", "minPence": 699, "maxPence": 6000, "note": "From £6.99 online; £60 at airport bag drop" },
+        { "item": "Large cabin bag (56x45x25cm), at the boarding gate", "minPence": null, "maxPence": 6000, "note": "£60 is the charge at the boarding gate; bought online the price varies by demand, route and date, with no minimum published" },
+        { "item": "Hold bag (up to 23kg), at airport bag drop", "minPence": null, "maxPence": 6000, "note": "£60 is the charge at airport bag drop; bought online the price varies by demand, route and date, with no minimum published" },
         { "item": "Excess weight per kg", "minPence": 1200, "maxPence": 1200, "note": "£12 per kilo, fixed" }
       ],
-      "dynamicPricingNote": "easyJet prices cabin and hold bags dynamically by demand, route, date and time of booking; online floor prices and airport caps shown",
+      "dynamicPricingNote": "easyJet prices cabin and hold bags dynamically by demand, route, date and time of booking and no longer publishes online minimums; the fixed airport charges are shown",
       "sourceUrl": "https://www.easyjet.com/en/help-centre/policy-terms-and-conditions/fees-charges",
-      "verifiedAt": "2026-06-10"
+      "verifiedAt": "2026-12-27"
     },
     {
       "airlineSlug": "jet2",
@@ -47,12 +47,12 @@
       "airlineName": "British Airways",
       "fees": [
         { "item": "Hand baggage (56x45x25cm) + personal item", "minPence": 0, "maxPence": 0, "note": "Included on all fares including Basic" },
-        { "item": "First checked bag (23kg)", "minPence": 0, "maxPence": 0, "note": "Included on standard fares; not included on hand-baggage-only (Basic) fares, where extra hold bags are charged dynamically by route" },
-        { "item": "Overweight bag (23-32kg)", "minPence": 6500, "maxPence": 6500, "note": "£65 per overweight bag, fixed" }
+        { "item": "First checked bag (23kg), except Basic fares", "minPence": 0, "maxPence": null, "note": "Included on standard fares; not included on hand-baggage-only (Basic) fares, where extra hold bags are charged dynamically by route" },
+        { "item": "Overweight bag (23-32kg)", "minPence": 6500, "maxPence": 6500, "note": "£65 per overweight bag and one-way journey, fixed" }
       ],
       "dynamicPricingNote": "BA includes hand baggage on all fares and a 23kg checked bag on standard fares; extra and Basic-fare hold bags are priced dynamically via the baggage calculator",
       "sourceUrl": "https://www.britishairways.com/content/en/gb/information/baggage-essentials",
-      "verifiedAt": "2026-06-10"
+      "verifiedAt": "2026-12-27"
     },
     {
       "airlineSlug": "wizz-air",
@@ -86,7 +86,7 @@
       "airlineName": "Virgin Atlantic",
       "fees": [
         { "item": "Hand baggage (23x36x56cm)", "minPence": 0, "maxPence": 0, "note": "Included on all tickets" },
-        { "item": "First checked bag (23kg)", "minPence": 0, "maxPence": 8000, "note": "Included free on Economy Classic/Delight, Premium and Upper Class; £80 on Economy Light" },
+        { "item": "First checked bag (23kg), except Basic fares", "minPence": 0, "maxPence": 8000, "note": "Included free on Economy Classic/Delight, Premium and Upper Class; £80 on Economy Light" },
         { "item": "Second checked bag (23kg)", "minPence": 0, "maxPence": 8000, "note": "Included on Premium/Upper Class; £80 on Economy Light/Classic/Delight" },
         { "item": "Overweight bag", "minPence": 6500, "maxPence": 6500, "note": "£65 per overweight bag, fixed" },
         { "item": "Oversized bag", "minPence": 20000, "maxPence": 20000, "note": "£200 per oversized bag, fixed" }
@@ -112,50 +112,56 @@
       "airlineName": "Vueling",
       "fees": [
         { "item": "Under-seat cabin bag (40x30x20cm)", "minPence": 0, "maxPence": 0, "note": "Free with every fare" },
-        { "item": "Checked bag (15/20/25/30kg, converted)", "minPence": 864, "maxPence": 8208, "note": "Published as EUR 10-95; converted at 1 EUR = 0.864 GBP (08 Jun 2026)" },
-        { "item": "Oversized cabin bag (over 40x30x20cm, converted)", "minPence": 5184, "maxPence": 12096, "note": "Published as EUR 60-140; converted at 1 EUR = 0.864 GBP (08 Jun 2026)" },
-        { "item": "Excess baggage per kg over 25kg (converted)", "minPence": 1037, "maxPence": 1037, "note": "Published as EUR 12/kg; converted at 1 EUR = 0.864 GBP (08 Jun 2026)" }
+        { "item": "Checked bag up to 15kg", "minPence": 879, "maxPence": 8351, "note": "Online price per item and flight" },
+        { "item": "Checked bag up to 20kg", "minPence": 1231, "maxPence": 8439, "note": "Online price per item and flight" },
+        { "item": "Checked bag up to 25kg", "minPence": 1582, "maxPence": 8702, "note": "Online price per item and flight; £43.95-£105.48 at the check-in desk (£87.90-£140.65 on Africa and Middle East flights)" },
+        { "item": "Checked bag up to 30kg", "minPence": 2198, "maxPence": 10548, "note": "Online price per item and flight" },
+        { "item": "Overhead cabin bag (55x40x20cm)", "minPence": 879, "maxPence": 5186, "note": "Up to 10kg; online price per item and flight; £39.56-£65.93 at the check-in desk" },
+        { "item": "Excess baggage per kg", "minPence": 1055, "maxPence": 1055, "note": "£10.55/kg at the check-in desk; £96.69-£123.07 per item at the boarding gate" }
       ],
-      "dynamicPricingNote": "Vueling publishes EUR price ranges for checked and oversized bags; all figures recorded converted to GBP at 1 EUR = 0.864 GBP",
+      "dynamicPricingNote": "Vueling prices bags dynamically by demand, route, date and booking channel; ranges are the minimum and maximum on its official fee page with the currency set to GBP",
       "sourceUrl": "https://www.vueling.com/en/vueling-services/supplementary-service-rates",
-      "verifiedAt": "2026-06-10"
+      "verifiedAt": "2026-12-27"
     },
     {
       "airlineSlug": "norwegian",
       "airlineName": "Norwegian",
       "fees": [
-        { "item": "Small under-seat cabin bag (30x40x20cm)", "minPence": 0, "maxPence": 0, "note": "Free with LowFare" },
-        { "item": "Overhead cabin bag (55x40x23cm)", "minPence": 500, "maxPence": 900, "note": "From £5-£9; varies by route and date" },
-        { "item": "Checked bag (up to 23kg)", "minPence": null, "maxPence": null, "note": "Priced dynamically by route; no fixed published GBP figure" },
-        { "item": "Excess baggage per kg over 23kg (converted)", "minPence": 1110, "maxPence": 1110, "note": "Published as USD 15/kg; converted at 1 USD = 0.74 GBP (Jun 2026)" }
+        { "item": "Small under-seat cabin bag (30x40x20cm)", "minPence": 0, "maxPence": 0, "note": "Free with every ticket type" },
+        { "item": "Overhead cabin bag (55x40x23cm)", "minPence": 1390, "maxPence": 2990, "note": "International flights, LowFare tickets, bought online; £12.90-£15.90 on domestic flights; included with LowFare+ and Flex" },
+        { "item": "First checked bag (up to 23kg)", "minPence": 1790, "maxPence": 4390, "note": "International flights, bought before check-in; £14.90-£19.90 on domestic flights; £50-£70 on direct flights if bought during or after check-in; included with LowFare+ and Flex" },
+        { "item": "Second checked bag (up to 23kg)", "minPence": 2890, "maxPence": 4490, "note": "International flights, bought before check-in; £26.90-£37.90 on domestic flights; included with Flex" },
+        { "item": "Excess baggage per kg over 23kg", "minPence": 1200, "maxPence": 1200, "note": "£12 per kilo, per flight leg" }
       ],
-      "dynamicPricingNote": "Norwegian prices the overhead cabin bag and checked bags dynamically; cabin bag floor is published in GBP, checked/excess rates in USD (excess recorded converted)",
-      "sourceUrl": "https://www.norwegian.com/en/booking/booking-information/optional-charges/",
-      "verifiedAt": "2026-06-10"
+      "dynamicPricingNote": "Norwegian's bag prices vary by itinerary; ranges are the official GBP minimum and maximum on its UK fee page",
+      "sourceUrl": "https://www.norwegian.com/uk/booking/booking-information/optional-charges/",
+      "verifiedAt": "2026-12-27"
     },
     {
       "airlineSlug": "emirates",
       "airlineName": "Emirates",
       "fees": [
-        { "item": "Cabin baggage (up to 7kg) + personal item", "minPence": 0, "maxPence": 0, "note": "Included in Economy on all fares" },
-        { "item": "First checked bag (25kg, Saver+)", "minPence": 0, "maxPence": 0, "note": "Included free in Economy from Saver fare upwards (weight concept; 23kg piece concept to/from the Americas/Africa)" },
+        { "item": "Cabin baggage (one piece, up to 7kg)", "minPence": 0, "maxPence": 0, "note": "Economy allowance is one carry-on piece, max 55x38x22cm; no separate personal item is listed" },
+        { "item": "Checked baggage (20-35kg by fare)", "minPence": 0, "maxPence": 0, "note": "Included in Economy: Special 20kg, Saver 25kg, Flex 30kg, Flex Plus 35kg in total; flights to/from the Americas and Africa allow one or two 23kg bags instead" },
         { "item": "Extra/additional checked baggage", "minPence": null, "maxPence": null, "note": "Priced dynamically by route, fare and Skywards tier via Manage Booking; no fixed published GBP table" }
       ],
-      "dynamicPricingNote": "Emirates includes generous cabin and checked allowance on Economy fares; extra baggage is priced dynamically online (cheaper than airport)",
+      "dynamicPricingNote": "Emirates includes cabin and checked allowance on every Economy fare; extra baggage is priced per journey via Manage Booking, with no fixed published GBP table",
       "sourceUrl": "https://www.emirates.com/english/before-you-fly/baggage/checked-baggage/",
-      "verifiedAt": "2026-06-10"
+      "verifiedAt": "2026-12-27"
     },
     {
       "airlineSlug": "lufthansa",
       "airlineName": "Lufthansa",
       "fees": [
-        { "item": "Carry-on baggage (55x40x23cm, up to 8kg) + personal item", "minPence": 0, "maxPence": 0, "note": "Included in Economy on all fares" },
-        { "item": "First checked bag (23kg, Economy Classic+)", "minPence": 0, "maxPence": null, "note": "Included free on Economy Classic and above; Economy Light has no free checked bag and charges one bag up to 23kg dynamically" },
-        { "item": "Extra/excess checked baggage", "minPence": null, "maxPence": null, "note": "Flat rates apply but are route/fare-specific via the baggage calculator; no fixed published GBP table" }
+        { "item": "Personal item (under seat, 40x30x15cm)", "minPence": 0, "maxPence": 0, "note": "Included on all fares" },
+        { "item": "Carry-on cabin bag (55x40x23cm, up to 8kg), Economy Light and above", "minPence": 0, "maxPence": null, "note": "Included from Economy Light upwards; not included on Economy Basic (short and medium-haul), where it must be booked in advance for a charge and cannot be bought at the airport" },
+        { "item": "First checked bag (23kg) on Economy Basic or Light, Europe (converted)", "minPence": 2930, "maxPence": 4186, "note": "Published as EUR 35-50 online, EUR 65 at check-in; converted at 1 EUR = 0.83718 GBP (ECB reference rate, 24 Dec 2026); included from Economy Comfort upwards" },
+        { "item": "Overweight bag (23-32kg), Europe (converted)", "minPence": 4186, "maxPence": 4186, "note": "Published as EUR 50 within Europe; converted at 1 EUR = 0.83718 GBP (ECB reference rate, 24 Dec 2026); higher on longer routes" },
+        { "item": "Additional bag (up to 23kg), Europe (converted)", "minPence": 5442, "maxPence": 6697, "note": "Published as EUR 65-80 online, EUR 90 at check-in; converted at 1 EUR = 0.83718 GBP (ECB reference rate, 24 Dec 2026); higher on longer routes" }
       ],
-      "dynamicPricingNote": "Lufthansa includes carry-on on all Economy fares and a 23kg checked bag from Economy Classic up; Economy Light and extra/excess bags are priced via the baggage calculator",
-      "sourceUrl": "https://www.lufthansa.com/gb/en/baggage",
-      "verifiedAt": "2026-06-10"
+      "dynamicPricingNote": "Lufthansa publishes route-band prices in EUR; the within-Europe band (which includes the UK) is shown, converted to GBP. Intercontinental bags cost more",
+      "sourceUrl": "https://www.lufthansa.com/gb/en/uebergepaeck",
+      "verifiedAt": "2026-12-27"
     }
   ]
 }
