@@ -807,3 +807,15 @@ Scope: no ParkMath price record is past 46 days (oldest: 2026-11-20) and nothing
   Cardiff, Exeter, Southend, Bournemouth, Norwich, Teesside, Prestwick.
 - Not read today: Edinburgh (bot wall), Birmingham (blocked to the fetcher; verified 2026-12-29). Inverness's
   page was fetched but shows no price.
+
+## 2027-01-01 — daily ParkMath check (drop-off, read-only, 0 changed)
+
+- **london-city** (standing target; jina): 0–5 min £8.00, then £1 per minute, £100 charge past 10 minutes (£60 within 14
+  days). Matches. Not re-stamped (verified 2026-12-14).
+- **bristol**: still £8.50, with £10 from 4 January 2027. The 2026-12-30 TO DO still stands.
+- Headline prices that match, none re-stamped: Heathrow, Gatwick, Manchester, Stansted, Luton, Belfast International,
+  Belfast City, Newcastle, Liverpool, East Midlands, Aberdeen, Southampton, Cardiff, Exeter, Southend, Bournemouth,
+  Norwich, Teesside, Prestwick.
+- Southampton's page still carries an unlabelled table with "Up to 20 minutes £10.00" beside the "£7 fee for 20 minutes"
+  text (the conflict flagged earlier in these notes). £7 kept.
+- Not read: Edinburgh, Birmingham, Glasgow, Leeds Bradford (no priced content). Inverness's page shows no drop-off price.

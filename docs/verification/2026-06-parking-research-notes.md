@@ -966,3 +966,24 @@ Three pre-book snapshots dated 2026-10-07 had passed 46 days. parking-tariffs.js
   £18 per additional day. Stored totals (£93 / £165 / £291) still follow. Unchanged, re-stamped 2026-12-30.
 - **Newcastle** (standing target; jina): Long Stay £50 / £80 / £120 / £160, then £40 per day. Matches. Not
   re-stamped (verified 2026-12-27).
+
+## 2027-01-01 — daily ParkMath check (lounges v1.1.5, Manchester; Belfast International parking found changed, not stored)
+
+- **lounges:manchester** (https://escapelounges.com/uk/airport-lounges/, direct curl, read twice): "Manchester Terminal 2 -
+  Escape Lounges From £32.99 per person" (was £36.99) and "Manchester Terminal 3 – Escape Lounges From £27.99 per person"
+  (was £31.99). Stored and re-stamped 2027-01-01. Priority Pass flags were not re-checked. The same page still shows
+  Stansted £28.99, Edinburgh £36.99 and Bristol £39.99 / £35, all as stored (not re-stamped).
+- **parking:belfast-international — CHANGED, NOT STORED** (https://www.belfastairport.com/parking/long-stay-car-park, jina
+  browser, read twice, once uncached). "Long Stay Pricing", gate rate: one to eight days £32 / £48 / £60 / £70 / £80 / £90 /
+  £100 / £112, then + £10.00 per day. Was £30 / £45 / £55, then + £10. New totals: 3 days £60, 7 days £100 (both published),
+  14 days £172 (112 + 6x10). `apps/parkmath/tests/parking-vs-drop-off-content.test.ts:275` asserts the old 7-day figure
+  (9500), so storing the new one fails the gate, and that test is outside this routine's bounds. Record left as it was,
+  including its 2026-11-23 stamp.
+- **Newcastle** (standing target; jina browser, car-parking-options page): Long Stay £50 / £80 / £120 / £160, then £40 per
+  day. Matches. Not re-stamped (verified 2026-12-27). The pick-up/drop-off page's £50 / £90 / £130 / £170 table is Short
+  Stay 2, a different car park.
+- Lounges listed but not stored: "No1 Lounge at Heathrow T2, Prices from: £42" (no1lounges.com/locations/london-heathrow/)
+  and a No1 Lounge from £38.00 on Luton's lounge page. Priority Pass acceptance not checked, so neither was added.
+- Parking prices not read: Edinburgh, Glasgow, Birmingham, Leeds Bradford.
+- Gate prices that also match, not re-stamped: Heathrow, Gatwick, Manchester, Stansted pre-book, Luton, Liverpool,
+  Prestwick, Aberdeen, Exeter P2.
